@@ -337,6 +337,13 @@
     #hud { font-size: 13px; padding: 10px 12px; }
     #hud .lives { font-size: 15px; letter-spacing: 2px; }
   }
+
+  /* === Pause-Overlay vereinheitlicht + Beenden-Link === */
+  .pz-title { font-family: var(--mono); font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 6px; color: var(--paper); text-transform: uppercase; }
+  .pz-line { margin-top: 26px; font-family: var(--sans); font-size: clamp(15px, 3.4vw, 20px); font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--paper); max-width: 520px; line-height: 1.55; }
+  .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .exitlink:hover { color: #ffffff; }
+  #pausedNote { flex-direction: column; }
 </style>
 </head>
 <body>
@@ -350,7 +357,7 @@
       <button id="pauseBtn" type="button">⏸ Pause</button>
     </div>
 
-    <div id="pausedNote">Pause</div>
+    <div id="pausedNote"><div class="pz-title">Pause</div><p class="pz-line">Die Lawine hält kurz den Atem an.</p><button class="bigbtn" id="resumeBtn" type="button">▶&nbsp; Weiter</button><a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a></div>
 
     <!-- START SCREEN -->
     <div class="screen" id="startScreen">
@@ -382,6 +389,7 @@
       <p class="finalscore">Deine Punkte: <b id="finalScore">0</b></p>
       <p class="bestline" id="bestLine"></p>
       <button class="bigbtn" id="againBtn" type="button">↻ Nochmal</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
     </div>
@@ -907,6 +915,10 @@
   updateHUD();
   requestAnimationFrame(loop);
 })();
+</script>
+
+<script>
+(function(){var b=document.getElementById("resumeBtn");if(b)b.addEventListener("click",function(e){e.stopPropagation();togglePause();});})();
 </script>
 </body>
 </html>

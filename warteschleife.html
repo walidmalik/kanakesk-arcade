@@ -189,6 +189,17 @@
     #pauseBtn { padding:5px 9px; font-size:11px; }
     #hud { padding:9px 10px 8px; }
   }
+
+  /* === Pause-Overlay vereinheitlicht + Beenden-Link === */
+  .pz-title { font-family: var(--mono); font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 6px; color: var(--paper); text-transform: uppercase; }
+  .pz-line { margin-top: 26px; font-family: var(--sans); font-size: clamp(15px, 3.4vw, 20px); font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--paper); max-width: 520px; line-height: 1.55; }
+  .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .exitlink:hover { color: #ffffff; }
+  #pauseScreen { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(20,21,25,0.94); padding: 28px; }
+  #pauseScreen.hidden { display: none; }
+  .bigbtn { margin-top: 36px; background: var(--paper); color: var(--ink); border: 1px solid var(--paper); border-radius: 3px; padding: 15px 44px; font-family: var(--mono); font-size: clamp(16px, 3.8vw, 21px); font-weight: 700; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; box-shadow: 0 5px 0 rgba(0,0,0,0.45), 0 0 16px rgba(194,47,39,0.26); transition: transform 0.18s ease, background-color 0.25s ease, box-shadow 0.18s ease; }
+  .bigbtn:hover { background: #dcd6c6; transform: translateY(2px); }
+  .bigbtn:active { transform: translateY(4px); }
 </style>
 </head>
 <body>
@@ -254,6 +265,7 @@
   <p id="winText">… Der zuständige Kollege ist im Urlaub. Versuchen Sie es nächste Woche wieder.</p>
   <div id="winScore">Punkte: 0</div>
   <button class="bigBtn" id="winBtn">↻&nbsp; Nochmal anrufen</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
   <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
   <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
 </div>
@@ -265,6 +277,7 @@
   <p id="overText">Das Amt ist jetzt geschlossen. Öffnungszeiten: Montag bis Donnerstag, 9:00 bis 9:04 Uhr.</p>
   <div id="overScore">Punkte: 0</div>
   <button class="bigBtn" id="againBtn">↻&nbsp; Nochmal anrufen</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
   <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
   <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
 </div>
@@ -876,6 +889,7 @@ window.addEventListener("keydown", function (e) {
 function togglePause() {
   if (mode !== M_MENU && mode !== M_CONNECT && mode !== M_HOLD) return;
   paused = !paused;
+  document.getElementById("pauseScreen").classList.toggle("hidden", !paused);
 }
 document.getElementById("pauseBtn").addEventListener("click", function (e) {
   e.stopPropagation(); togglePause();
@@ -902,6 +916,18 @@ document.getElementById("startBtn").addEventListener("click", startGame);
 document.getElementById("winBtn").addEventListener("click", startGame);
 document.getElementById("againBtn").addEventListener("click", startGame);
 updateHUD();
+</script>
+
+  <div id="pauseScreen" class="hidden">
+    <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: WL-08 / Warteschleife</span><span>Vorgang angehalten</span></div>
+    <div class="pz-title">Pause</div>
+    <p class="pz-line">Bitte halten Sie die Linie … Die Musik pausiert.</p>
+    <button class="bigbtn" id="resumeBtn" type="button">▶&nbsp; Weiter</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
+  </div>
+
+<script>
+(function(){var ps=document.getElementById("pauseScreen");var b=document.getElementById("resumeBtn");if(b)b.addEventListener("click",function(e){e.stopPropagation();togglePause();});["startBtn","againBtn","winBtn"].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener("click",function(){ps.classList.add("hidden");});});})();
 </script>
 </body>
 </html>

@@ -286,6 +286,12 @@
     #hud .lives { font-size: 14px; letter-spacing: 2px; }
     #pauseBtn { padding: 6px 10px; font-size: 11px; }
   }
+
+  /* === Pause-Overlay vereinheitlicht + Beenden-Link === */
+  .pz-title { font-family: var(--mono); font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 6px; color: var(--paper); text-transform: uppercase; }
+  .pz-line { margin-top: 26px; font-family: var(--sans); font-size: clamp(15px, 3.4vw, 20px); font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--paper); max-width: 520px; line-height: 1.55; }
+  .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .exitlink:hover { color: #ffffff; }
 </style>
 </head>
 <body>
@@ -326,6 +332,7 @@
       Erreichte Etage: <b id="finalFloor">1</b>
     </div>
     <button class="bigbtn" id="againBtn" type="button">↻&nbsp; Nochmal</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
     <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
     <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
   </div>
@@ -335,6 +342,7 @@
     <div class="gameover-title">Pause</div>
     <p class="instruction">Die Treppe wartet. Geduldig. Wie ein Amt.</p>
     <button class="bigbtn" id="resumeBtn" type="button">▶&nbsp; Weiter</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
   </div>
 </div>
 

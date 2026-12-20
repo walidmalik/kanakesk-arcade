@@ -455,6 +455,15 @@
     .quote { font-size: 16px; }
     .narrative, .momentCard p { font-size: 15px; }
   }
+
+  /* === Pause-Overlay vereinheitlicht + Beenden-Link === */
+  .pz-title { font-family: var(--mono); font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 6px; color: var(--paper); text-transform: uppercase; }
+  .pz-line { margin-top: 26px; font-family: var(--sans); font-size: clamp(15px, 3.4vw, 20px); font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--paper); max-width: 520px; line-height: 1.55; }
+  .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .exitlink:hover { color: #ffffff; }
+  #pauseScreen { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(20,21,25,0.94); padding: 28px; }
+  #pauseScreen.hidden { display: none; }
+  #pauseBtn { pointer-events: auto; flex: 0 0 auto; white-space: nowrap; background: transparent; border: 1px solid rgba(233,229,218,0.55); color: var(--paper); border-radius: 3px; padding: 7px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -468,6 +477,7 @@
         <div class="exhTrack"><div class="exhFill" id="exhFill"></div></div>
         <span class="exhVal" id="exhVal">0&nbsp;%</span>
       </div>
+      <button id="pauseBtn" type="button">⏸ Pause</button>
     </div>
 
     <div id="gameScreen">
@@ -503,6 +513,7 @@
       <div class="finalScore">Erschöpfung bei Dienstende: <span id="finalScore">0&nbsp;%</span>
       <span id="bestLine">Vermerk: Vorgang geschlossen. Eine Entschuldigung wurde nicht vermerkt.</span></div>
       <button class="bigbtn" id="againBtn" type="button">↻ &nbsp;Noch ein Dienst</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
     </div>
@@ -763,6 +774,18 @@ function startGame() {
 
 document.getElementById("startBtn").addEventListener("click", startGame);
 document.getElementById("againBtn").addEventListener("click", startGame);
+</script>
+
+  <div id="pauseScreen" class="hidden">
+    <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: RP-09 / Schule</span><span>Vorgang angehalten</span></div>
+    <div class="pz-title">Pause</div>
+    <p class="pz-line">Pause auf dem Schulhof. Kurz durchatmen.</p>
+    <button class="bigbtn" id="resumeBtn" type="button">▶&nbsp; Weiter</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
+  </div>
+
+<script>
+(function(){var ps=document.getElementById("pauseScreen"),pb=document.getElementById("pauseBtn"),rb=document.getElementById("resumeBtn"),pz=false;function togglePause(){pz=!pz;ps.classList.toggle("hidden",!pz);pb.textContent=pz?"▶ Weiter":"⏸ Pause";}pb.addEventListener("click",togglePause);rb.addEventListener("click",togglePause);["startBtn","againBtn"].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener("click",function(){if(pz)togglePause();});});})();
 </script>
 </body>
 </html>

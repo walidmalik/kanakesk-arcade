@@ -264,6 +264,13 @@
     .overlay { padding:64px 16px 20px; }
     .subtitle { letter-spacing:6px; }
   }
+
+  /* === Pause-Overlay vereinheitlicht + Beenden-Link === */
+  .pz-title { font-family: var(--mono); font-size: clamp(28px, 7vw, 44px); font-weight: 700; letter-spacing: 6px; color: var(--paper); text-transform: uppercase; }
+  .pz-line { margin-top: 26px; font-family: var(--sans); font-size: clamp(15px, 3.4vw, 20px); font-weight: 400; letter-spacing: normal; text-transform: none; color: var(--paper); max-width: 520px; line-height: 1.55; }
+  .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .exitlink:hover { color: #ffffff; }
+  #pausedTag { flex-direction: column; }
 </style>
 </head>
 <body>
@@ -303,7 +310,7 @@
 
 <div id="flash"></div>
 <div id="bigstamp"><div class="in" id="bigstampText">UNVOLLSTÄNDIG</div></div>
-<div id="pausedTag">⏸ PAUSE</div>
+<div id="pausedTag"><div class="pz-title">Pause</div><p class="pz-line">Das Formular wartet. Feld 12 bleibt leer.</p><button class="bigbtn" id="resumeBtn" type="button">▶&nbsp; Weiter</button><a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a></div>
 
 <div class="overlay" id="startScreen">
   <div class="card">
@@ -333,6 +340,7 @@
     <h2 class="gameover">Antrag abgelehnt. Grund: Ja.</h2>
     <p class="finalscore">Deine Punkte: <b id="finalScore">0</b></p>
     <button class="bigbtn" id="againBtn">↻ Nochmal</button>
+    <a class="exitlink" href="index.html">✕ Beenden – zur Spiele-Übersicht</a>
     <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
     <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
   </div>
@@ -609,6 +617,10 @@ document.addEventListener("keydown", function(e){
 document.getElementById("startBtn").addEventListener("click", start);
 document.getElementById("againBtn").addEventListener("click", start);
 updateHud();
+</script>
+
+<script>
+(function(){var b=document.getElementById("resumeBtn");if(b)b.addEventListener("click",function(e){e.stopPropagation();togglePause();});})();
 </script>
 </body>
 </html>

@@ -356,6 +356,19 @@
   .exitlink:hover { color: #ffffff; }
   #pausedNote { flex-direction: column; }
 </style>
+<style>
+/* wm-pause-fix */
+#pausedNote { z-index: 200; pointer-events: auto; overflow-y: auto; }
+#pausedNote > * { flex-shrink: 0; }
+#pausedNote > *:first-child { margin-top: auto; }
+#pausedNote > *:last-child { margin-bottom: auto; }
+.screen { overflow-y: auto; }
+.screen > * { flex-shrink: 0; }
+.screen > *:first-child { margin-top: auto; }
+.screen > *:last-child { margin-bottom: auto; }
+.bigbtn, .bigBtn, .exitlink { touch-action: manipulation; }
+.exitlink { padding: 10px 16px; }
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -1167,6 +1180,41 @@
 
 <script>
 (function(){var b=document.getElementById("resumeBtn");if(b)b.addEventListener("click",function(e){e.stopPropagation();togglePause();});})();
+</script>
+<script>
+/* wm-touchfix */
+(function () {
+  var lastTouch = 0;
+  var firing = false;
+  var handled = [];
+  function isHandled(el) {
+    while (el) { if (handled.indexOf(el) !== -1) return true; el = el.parentNode; }
+    return false;
+  }
+  document.addEventListener("click", function (e) {
+    if (!firing && lastTouch && Date.now() - lastTouch < 500 && isHandled(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  function bind(el, action) {
+    if (!el) return;
+    handled.push(el);
+    el.addEventListener("touchend", function (e) {
+      e.preventDefault();
+      lastTouch = Date.now();
+      action();
+    }, { passive: false });
+  }
+  var rb = document.getElementById("resumeBtn");
+  if (rb) bind(rb, function () { firing = true; rb.click(); firing = false; });
+  var links = document.querySelectorAll("a.exitlink");
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      bind(a, function () { window.location.href = a.getAttribute("href"); });
+    })(links[i]);
+  }
+})();
 </script>
 </body>
 </html>

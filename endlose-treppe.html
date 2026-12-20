@@ -293,6 +293,19 @@
   .exitlink { display: inline-block; margin-top: 30px; color: var(--paper); font-family: var(--mono); font-size: 14px; font-weight: 400; letter-spacing: 1px; text-transform: none; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
   .exitlink:hover { color: #ffffff; }
 </style>
+<style>
+/* wm-pause-fix */
+#pauseScreen { z-index: 200; pointer-events: auto; overflow-y: auto; }
+#pauseScreen > * { flex-shrink: 0; }
+#pauseScreen > *:first-child { margin-top: auto; }
+#pauseScreen > *:last-child { margin-bottom: auto; }
+.screen { overflow-y: auto; }
+.screen > * { flex-shrink: 0; }
+.screen > *:first-child { margin-top: auto; }
+.screen > *:last-child { margin-bottom: auto; }
+.bigbtn, .bigBtn, .exitlink { touch-action: manipulation; }
+.exitlink { padding: 10px 16px; }
+</style>
 </head>
 <body>
 <div id="stage">
@@ -950,6 +963,41 @@ document.addEventListener("visibilitychange", () => {
 // Pre-render a calm backdrop behind the start screen
 reset();
 state = "start";
+</script>
+<script>
+/* wm-touchfix */
+(function () {
+  var lastTouch = 0;
+  var firing = false;
+  var handled = [];
+  function isHandled(el) {
+    while (el) { if (handled.indexOf(el) !== -1) return true; el = el.parentNode; }
+    return false;
+  }
+  document.addEventListener("click", function (e) {
+    if (!firing && lastTouch && Date.now() - lastTouch < 500 && isHandled(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  function bind(el, action) {
+    if (!el) return;
+    handled.push(el);
+    el.addEventListener("touchend", function (e) {
+      e.preventDefault();
+      lastTouch = Date.now();
+      action();
+    }, { passive: false });
+  }
+  var rb = document.getElementById("resumeBtn");
+  if (rb) bind(rb, function () { firing = true; rb.click(); firing = false; });
+  var links = document.querySelectorAll("a.exitlink");
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      bind(a, function () { window.location.href = a.getAttribute("href"); });
+    })(links[i]);
+  }
+})();
 </script>
 </body>
 </html>

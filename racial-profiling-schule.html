@@ -465,6 +465,19 @@
   #pauseScreen.hidden { display: none; }
   #pauseBtn { pointer-events: auto; flex: 0 0 auto; white-space: nowrap; background: transparent; border: 1px solid rgba(233,229,218,0.55); color: var(--paper); border-radius: 3px; padding: 7px 14px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
 </style>
+<style>
+/* wm-pause-fix */
+#pauseScreen { z-index: 200; pointer-events: auto; overflow-y: auto; }
+#pauseScreen > * { flex-shrink: 0; }
+#pauseScreen > *:first-child { margin-top: auto; }
+#pauseScreen > *:last-child { margin-bottom: auto; }
+.screen { overflow-y: auto; }
+.screen > * { flex-shrink: 0; }
+.screen > *:first-child { margin-top: auto; }
+.screen > *:last-child { margin-bottom: auto; }
+.bigbtn, .bigBtn, .exitlink { touch-action: manipulation; }
+.exitlink { padding: 10px 16px; }
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -786,6 +799,41 @@ document.getElementById("againBtn").addEventListener("click", startGame);
 
 <script>
 (function(){var ps=document.getElementById("pauseScreen"),pb=document.getElementById("pauseBtn"),rb=document.getElementById("resumeBtn"),pz=false;function togglePause(){pz=!pz;ps.classList.toggle("hidden",!pz);pb.textContent=pz?"▶ Weiter":"⏸ Pause";}pb.addEventListener("click",togglePause);rb.addEventListener("click",togglePause);["startBtn","againBtn"].forEach(function(id){var x=document.getElementById(id);if(x)x.addEventListener("click",function(){if(pz)togglePause();});});})();
+</script>
+<script>
+/* wm-touchfix */
+(function () {
+  var lastTouch = 0;
+  var firing = false;
+  var handled = [];
+  function isHandled(el) {
+    while (el) { if (handled.indexOf(el) !== -1) return true; el = el.parentNode; }
+    return false;
+  }
+  document.addEventListener("click", function (e) {
+    if (!firing && lastTouch && Date.now() - lastTouch < 500 && isHandled(e.target)) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+  function bind(el, action) {
+    if (!el) return;
+    handled.push(el);
+    el.addEventListener("touchend", function (e) {
+      e.preventDefault();
+      lastTouch = Date.now();
+      action();
+    }, { passive: false });
+  }
+  var rb = document.getElementById("resumeBtn");
+  if (rb) bind(rb, function () { firing = true; rb.click(); firing = false; });
+  var links = document.querySelectorAll("a.exitlink");
+  for (var i = 0; i < links.length; i++) {
+    (function (a) {
+      bind(a, function () { window.location.href = a.getAttribute("href"); });
+    })(links[i]);
+  }
+})();
 </script>
 </body>
 </html>

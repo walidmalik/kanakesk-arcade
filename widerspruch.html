@@ -352,6 +352,11 @@
 .footerLine, .footerline { position: static; margin-top: 26px; }
 .contactLine, .contactline { position: static; margin-top: 6px; }
 </style>
+<style>
+/* wm-optik-fix 2026-12-21: Spielflaeche scheint nicht mehr durch; Steuerungs-Hinweis wie bei den anderen Spielen */
+.screen { background: radial-gradient(ellipse at center, #1b1c22 0%, #141519 75%); }
+.controls-hint { margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.5px; color: var(--paper-faint); line-height: 1.7; }
+</style>
 </head>
 <body>
 <div id="wrap">
@@ -386,6 +391,7 @@
         ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat
       </p>
       <div class="hayat-note">Hayat heißt Leben.</div>
+      <p class="controls-hint">Steuerung: Maus oder Finger – tippe auf die richtige Antwort &nbsp;·&nbsp; Pause: P</p>
       <button class="bigbtn" id="startBtn" type="button">▶ &nbsp;Start</button>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>

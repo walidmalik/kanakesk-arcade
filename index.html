@@ -6,6 +6,16 @@
 <title>KANAKESK Arcade – von Walid Malik</title>
 <meta name="description" content="Die Kanakesk Arcade von Walid Malik: acht kleine Spiele über Bürokratie, Widerspruch und Hayat.">
 <style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('poppins-600.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('poppins-700.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('poppins-800.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('poppins-900.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url('poppins-700-italic.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:900;font-display:swap;src:url('poppins-900-italic.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url('roboto-400.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-display:swap;src:url('roboto-500.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url('roboto-700.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:400;font-display:swap;src:url('roboto-400-italic.woff2') format('woff2');}
   :root{
     --ink:#141519;
     --ink-2:#1b1c22;
@@ -15,7 +25,8 @@
     --paper-faint:#8a8578;
     --stamp:#c22f27;
     --mono:"IBM Plex Mono", ui-monospace, "Courier New", Courier, monospace;
-    --sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --head: "Poppins", "Roboto", Arial, sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   html{-webkit-text-size-adjust:100%;}
@@ -85,7 +96,7 @@
     box-shadow:0 18px 44px rgba(0,0,0,.55);
     margin-bottom:30px;background:var(--ink-2);
   }
-  h1.title{
+  h1.title{font-family:var(--head);
     font-size:clamp(48px, 13vw, 110px);
     font-weight:900;
     letter-spacing:2px;
@@ -95,7 +106,7 @@
   h1.title .esk{color:var(--stamp);font-style:italic;}
   .subtitle{
     margin-top:12px;
-    font-family:var(--mono);
+    font-family:var(--head);
     font-size:clamp(20px, 5.6vw, 40px);
     font-weight:700;
     letter-spacing:10px;
@@ -131,7 +142,7 @@
     display:flex;flex-direction:column;gap:10px;
     background:var(--ink-2);
     border:1px solid rgba(233,229,218,.28);
-    border-radius:3px;
+    border-radius:10px;
     padding:24px 22px 22px;
     text-decoration:none;color:var(--paper);
     box-shadow:0 5px 0 rgba(0,0,0,.45);
@@ -166,12 +177,12 @@
   }
   .card:hover .icon, .card:focus-visible .icon{color:var(--ink);background:var(--paper);}
   .card .icon svg{width:26px;height:26px;}
-  .card h2{font-size:1.3rem;font-weight:800;line-height:1.2;color:var(--paper);}
-  .card p{font-size:.98rem;line-height:1.5;color:var(--paper-mute);}
+  .card h2{font-family:var(--head);font-size:1.3rem;font-weight:800;line-height:1.2;color:var(--paper);}
+  .card p{font-size:.98rem;line-height:1.6;color:var(--paper-mute);}
   .card .play{
+    font-family:var(--head);
     margin-top:auto;padding-top:12px;
     border-top:1px dashed rgba(233,229,218,.25);
-    font-family:var(--mono);
     font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
     color:var(--paper-dim);
   }
@@ -294,7 +305,7 @@
   </div>
 </main>
 
-<section style="max-width:760px;margin:30px auto 4px;padding:22px;background:#1b1c22;border:1px solid #33343e;border-radius:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center"><div style="flex:1 1 260px;min-width:240px"><p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d9a441;font-weight:700">Zum Mitnehmen</p><p style="margin:0;color:#e9e5da;font-size:16px;line-height:1.55">In der Bahn weiterspielen oder Freunden schicken? Einfach den QR-Code mit dem Handy scannen – die Arcade öffnet sich direkt im Browser, ganz ohne App.</p></div><div style="background:#ffffff;border-radius:12px;padding:12px 14px 10px;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="120" height="120" role="img" aria-label="QR-Code zur Kanakesk Arcade"><rect width="37" height="37" fill="#ffffff"/><path fill="#14121B" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM19 4h6v1h-6zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM20 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h4v1h-4zM21 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h6v1h-6zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h2v1h-2zM21 12h1v1h-1zM26 12h5v1h-5zM8 13h2v1h-2zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h2v1h-2zM22 13h7v1h-7zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM13 14h2v1h-2zM16 14h1v1h-1zM24 14h1v1h-1zM27 14h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM25 15h1v1h-1zM28 15h2v1h-2zM31 15h1v1h-1zM4 16h1v1h-1zM6 16h5v1h-5zM13 16h3v1h-3zM20 16h2v1h-2zM23 16h1v1h-1zM29 16h2v1h-2zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h4v1h-4zM17 17h3v1h-3zM22 17h7v1h-7zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h4v1h-4zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM5 19h2v1h-2zM13 19h2v1h-2zM16 19h2v1h-2zM19 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM18 20h2v1h-2zM21 20h2v1h-2zM25 20h1v1h-1zM29 20h2v1h-2zM4 21h4v1h-4zM12 21h5v1h-5zM19 21h10v1h-10zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h2v1h-2zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM14 23h3v1h-3zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h4v1h-4zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM12 24h3v1h-3zM20 24h1v1h-1zM22 24h7v1h-7zM30 24h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM17 25h3v1h-3zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h1v1h-1zM15 26h7v1h-7zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h2v1h-2zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h2v1h-2zM24 28h5v1h-5zM30 28h3v1h-3zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM19 29h2v1h-2zM22 29h2v1h-2zM27 29h1v1h-1zM29 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h2v1h-2zM22 30h1v1h-1zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h4v1h-4zM18 31h1v1h-1zM20 31h1v1h-1zM24 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h2v1h-2zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg><p style="margin:8px 0 0;font-size:12px;color:#14121B">Auf dem Handy öffnen oder teilen</p></div></section>
+<section style="max-width:760px;margin:30px auto 4px;padding:22px;background:#1b1c22;border:1px solid #33343e;border-radius:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center"><div style="flex:1 1 260px;min-width:240px"><p style="margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#d9a441;font-weight:700">Zum Mitnehmen</p><p style="margin:0;color:#e9e5da;font-size:16px;line-height:1.55">In der Bahn weiterspielen oder Freunden schicken? Einfach den QR-Code mit dem Handy scannen – die Arcade öffnet sich direkt im Browser, ganz ohne App.</p></div><div style="background:#ffffff;border-radius:12px;padding:6px;line-height:0;text-align:center"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" width="100" height="100" role="img" aria-label="QR-Code zur Kanakesk Arcade"><rect width="37" height="37" fill="#ffffff"/><path fill="#14121B" d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h1v1h-1zM19 4h6v1h-6zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h3v1h-3zM21 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h3v1h-3zM18 6h1v1h-1zM20 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h2v1h-2zM20 7h3v1h-3zM24 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h4v1h-4zM21 8h4v1h-4zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM16 9h6v1h-6zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h1v1h-1zM15 12h2v1h-2zM18 12h2v1h-2zM21 12h1v1h-1zM26 12h5v1h-5zM8 13h2v1h-2zM12 13h1v1h-1zM14 13h3v1h-3zM19 13h2v1h-2zM22 13h7v1h-7zM32 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM9 14h3v1h-3zM13 14h2v1h-2zM16 14h1v1h-1zM24 14h1v1h-1zM27 14h2v1h-2zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM13 15h2v1h-2zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM22 15h2v1h-2zM25 15h1v1h-1zM28 15h2v1h-2zM31 15h1v1h-1zM4 16h1v1h-1zM6 16h5v1h-5zM13 16h3v1h-3zM20 16h2v1h-2zM23 16h1v1h-1zM29 16h2v1h-2zM5 17h1v1h-1zM9 17h1v1h-1zM11 17h4v1h-4zM17 17h3v1h-3zM22 17h7v1h-7zM32 17h1v1h-1zM4 18h1v1h-1zM7 18h1v1h-1zM9 18h2v1h-2zM12 18h1v1h-1zM14 18h2v1h-2zM17 18h4v1h-4zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM5 19h2v1h-2zM13 19h2v1h-2zM16 19h2v1h-2zM19 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM7 20h2v1h-2zM10 20h1v1h-1zM12 20h1v1h-1zM14 20h3v1h-3zM18 20h2v1h-2zM21 20h2v1h-2zM25 20h1v1h-1zM29 20h2v1h-2zM4 21h4v1h-4zM12 21h5v1h-5zM19 21h10v1h-10zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h2v1h-2zM14 22h1v1h-1zM16 22h1v1h-1zM21 22h1v1h-1zM26 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM14 23h3v1h-3zM18 23h1v1h-1zM20 23h1v1h-1zM23 23h4v1h-4zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h1v1h-1zM12 24h3v1h-3zM20 24h1v1h-1zM22 24h7v1h-7zM30 24h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM17 25h3v1h-3zM21 25h2v1h-2zM24 25h1v1h-1zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h1v1h-1zM15 26h7v1h-7zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM16 27h2v1h-2zM19 27h1v1h-1zM21 27h4v1h-4zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM15 28h1v1h-1zM18 28h2v1h-2zM24 28h5v1h-5zM30 28h3v1h-3zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h1v1h-1zM15 29h1v1h-1zM19 29h2v1h-2zM22 29h2v1h-2zM27 29h1v1h-1zM29 29h2v1h-2zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM15 30h1v1h-1zM17 30h2v1h-2zM22 30h1v1h-1zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h4v1h-4zM18 31h1v1h-1zM20 31h1v1h-1zM24 31h6v1h-6zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM18 32h1v1h-1zM20 32h1v1h-1zM22 32h2v1h-2zM26 32h1v1h-1zM28 32h1v1h-1zM30 32h1v1h-1z"/></svg></div></section>
 
 <section class="prota">
   <h2 class="prota-title">DER PROTAGONIST – WALID MALIK</h2>
@@ -320,7 +331,7 @@
 </section>
 <style>
   .prota { max-width: 1080px; margin: 56px auto 8px; padding: 0 20px; text-align: center; }
-  .prota-title { color: #e9e5da; font-size: 1.35rem; letter-spacing: .18em; margin-bottom: 22px; }
+  .prota-title { font-family: var(--head); color: #e9e5da; font-size: 1.35rem; letter-spacing: .18em; margin-bottom: 22px; }
   .prota-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
   .prota-fig { margin: 0; flex: 1 1 200px; max-width: 320px; }
   .prota-fig img { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid #3a3b44; }

@@ -400,7 +400,7 @@
       <div class="credit">von Walid Malik</div>
       <p class="instruction">Weiche den deutschen Stempeln aus. Sammle Chai und Katzen für mehr Hayat.</p>
       <p class="hayat-note">Hayat heißt Leben.</p>
-      <p class="controls-hint">Steuerung: ← → oder A / D · Maus · Finger wischen · Pause mit P</p>
+      <p class="controls-hint">Steuerung: <span class="kbhint" style="display:none">← → oder A / D · </span>Maus · Finger wischen<span class="kbhint" style="display:none"> · Pause mit P</span></p>
       <button class="bigbtn" id="startBtn" type="button">▶ Start</button>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
@@ -1225,6 +1225,16 @@
       bind(a, function () { window.location.href = a.getAttribute("href"); });
     })(links[i]);
   }
+})();
+</script>
+
+<script>
+/* Tastatur-Hinweise nur auf Geraeten ohne Touch anzeigen (gleiche Erkennung wie im Warteraum) */
+(function () {
+  var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+  if (isTouch) return;
+  var kb = document.querySelectorAll(".kbhint");
+  for (var i = 0; i < kb.length; i++) kb[i].style.display = "inline";
 })();
 </script>
 </body>

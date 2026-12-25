@@ -393,7 +393,7 @@
       </div>
       <p class="special">☕ Ein Chai passt in jede Ablage: +50 Punkte, und danach fällt alles kurz langsamer.<br>🐱 Nasha &amp; Layla auch: +100 Punkte und +1 Hayat. Katzen sind nie ein Fehler!</p>
       <p class="hayat-note">Hayat heißt Leben.</p>
-      <p class="controls-hint">Steuerung: ← → oder A / D · Maus · Finger ziehen · Pause mit P</p>
+      <p class="controls-hint">Steuerung: <span class="kbhint" style="display:none">← → oder A / D · </span>Maus · Finger ziehen<span class="kbhint" style="display:none"> · Pause mit P</span></p>
       <button class="bigbtn" id="startBtn" type="button">▶ Start</button>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
@@ -971,6 +971,16 @@
       bind(a, function () { window.location.href = a.getAttribute("href"); });
     })(links[i]);
   }
+})();
+</script>
+
+<script>
+/* Tastatur-Hinweise nur auf Geraeten ohne Touch anzeigen (gleiche Erkennung wie im Warteraum) */
+(function () {
+  var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+  if (isTouch) return;
+  var kb = document.querySelectorAll(".kbhint");
+  for (var i = 0; i < kb.length; i++) kb[i].style.display = "inline";
 })();
 </script>
 </body>

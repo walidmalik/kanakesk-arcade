@@ -391,7 +391,7 @@
         ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat
       </p>
       <div class="hayat-note">Hayat heißt Leben.</div>
-      <p class="controls-hint">Steuerung: Maus oder Finger – tippe auf die richtige Antwort &nbsp;·&nbsp; Pause: P</p>
+      <p class="controls-hint">Steuerung: Maus oder Finger – tippe auf die richtige Antwort<span class="kbhint" style="display:none"> &nbsp;·&nbsp; Pause: P</span></p>
       <button class="bigbtn" id="startBtn" type="button">▶ &nbsp;Start</button>
       <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
       <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
@@ -987,6 +987,16 @@ requestAnimationFrame(frame);
       bind(a, function () { window.location.href = a.getAttribute("href"); });
     })(links[i]);
   }
+})();
+</script>
+
+<script>
+/* Tastatur-Hinweise nur auf Geraeten ohne Touch anzeigen (gleiche Erkennung wie im Warteraum) */
+(function () {
+  var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+  if (isTouch) return;
+  var kb = document.querySelectorAll(".kbhint");
+  for (var i = 0; i < kb.length; i++) kb[i].style.display = "inline";
 })();
 </script>
 </body>

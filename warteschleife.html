@@ -270,7 +270,7 @@
     falsche Tasten kosten Zeit, und dein Akku ist deine Hayat.
     Nasha, Layla und ein Chai zwischendurch halten dich am Leben.</p>
   <p class="hayat-note">Hayat heißt Leben.</p>
-  <div class="controls-hint">Auswahl: Buttons antippen oder Tasten 1–3 &nbsp;·&nbsp; Pause: P</div>
+  <div class="controls-hint">Auswahl: Buttons antippen<span class="kbhint" style="display:none"> oder Tasten 1–3 &nbsp;·&nbsp; Pause: P</span></div>
   <button class="bigBtn" id="startBtn">📞&nbsp; Amt anrufen</button>
   
   <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
@@ -981,6 +981,16 @@ updateHUD();
       bind(a, function () { window.location.href = a.getAttribute("href"); });
     })(links[i]);
   }
+})();
+</script>
+
+<script>
+/* Tastatur-Hinweise nur auf Geraeten ohne Touch anzeigen (gleiche Erkennung wie im Warteraum) */
+(function () {
+  var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+  if (isTouch) return;
+  var kb = document.querySelectorAll(".kbhint");
+  for (var i = 0; i < kb.length; i++) kb[i].style.display = "inline";
 })();
 </script>
 </body>

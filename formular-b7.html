@@ -346,7 +346,7 @@ h1.title { font-size: clamp(38px, 12vw, 80px); }
        <b>Abgabefrist</b> überschreitet – sonst knallt der Stempel. ☕ Chai gibt +50,
        Nasha &amp; Layla geben +100 und +1 Hayat.</p>
     <p class="hayat-note">Hayat heißt Leben.</p>
-    <p class="controls-hint">Steuerung: Antwort antippen · Pause mit P</p>
+    <p class="controls-hint">Steuerung: Antwort antippen<span class="kbhint" style="display:none"> · Pause mit P</span></p>
     <button class="bigbtn" id="startBtn">▶ Antrag starten</button>
     <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
     <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
@@ -677,6 +677,16 @@ updateHud();
       bind(a, function () { window.location.href = a.getAttribute("href"); });
     })(links[i]);
   }
+})();
+</script>
+
+<script>
+/* Tastatur-Hinweise nur auf Geraeten ohne Touch anzeigen (gleiche Erkennung wie im Warteraum) */
+(function () {
+  var isTouch = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
+  if (isTouch) return;
+  var kb = document.querySelectorAll(".kbhint");
+  for (var i = 0; i < kb.length; i++) kb[i].style.display = "inline";
 })();
 </script>
 </body>

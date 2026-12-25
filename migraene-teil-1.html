@@ -398,8 +398,8 @@ body.mode-touch .rkey{display:none;}
         <span class="rkey">3</span><span class="rname">🌬️ Durchatmen</span>
         <span class="rsub">Pegel −6</span>
       </button>
-      <button class="rbtn" id="btnSchatten" type="button">
-        <span class="rkey">4</span><span class="rname">🌳 Schatten</span>
+      <button class="rbtn" id="btnDattel" type="button">
+        <span class="rkey">4</span><span class="rname">🌴 Dattel essen</span>
         <span class="rsub">Pegel −10</span>
       </button>
       <button class="rbtn" id="btnKuehl" type="button">
@@ -563,8 +563,8 @@ var level = 0, hayat = 3, stageIdx = 0, stageT = 0, score = 0, attacks = 0;
 var activeCards = [];           // { id, el, barEl, tLeft, dur }
 var spawnTimer = 2.5;
 var kopfT = 0, kopfCD = 0, medSlowT = 0, catT = 0, diaryT = 0, attackT = 0;
-var cds = { wasser:0, atem:0, schatten:0, kuehl:0, katzen:0, tagebuch:0 };
-var uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
+var cds = { wasser:0, atem:0, dattel:0, kuehl:0, katzen:0, tagebuch:0 };
+var uses = { kuehl:2, katzen:2, tagebuch:2, med:1, dattel:2 };
 var running = false, paused = false, finished = false;
 var lastTs = 0, uiTimer = 0;
 
@@ -766,7 +766,7 @@ function dropLevel(v){
   levelBarEl.style.width = level + "%";
   updatePortrait();
 }
-var SUBDEF = { kopf:"Geräusche −55 %, 25 Sek.", wasser:"Pegel −8", atem:"Pegel −6", schatten:"Pegel −10" };
+var SUBDEF = { kopf:"Geräusche −55 %, 25 Sek.", wasser:"Pegel −8", atem:"Pegel −6" };
 function setSub(id, txt){ var s = $(id).querySelector(".rsub"); if (s) s.textContent = txt; }
 function cdText(sec){ return "Bereit in " + Math.ceil(sec) + " s"; }
 function simpleBtn(id, key, def, locked){
@@ -789,7 +789,7 @@ function refreshButtons(){
   else { bk.disabled = locked; setSub("btnKopf", SUBDEF.kopf); }
   simpleBtn("btnWasser", "wasser", SUBDEF.wasser, locked);
   simpleBtn("btnAtem", "atem", SUBDEF.atem, locked);
-  simpleBtn("btnSchatten", "schatten", SUBDEF.schatten, locked);
+  usesBtn("btnDattel", "dattel", "Pegel −15", locked);
   usesBtn("btnKuehl", "kuehl", "Pegel −22", locked);
   usesBtn("btnKatzen", "katzen", "Pegel −18", locked);
   usesBtn("btnTagebuch", "tagebuch", "Pegel −16", locked);
@@ -806,6 +806,10 @@ function useKopf(){
 function useSimple(key, val, cd, label){
   if (!canAct() || cds[key] > 0) return;
   cds[key] = cd; dropLevel(val); setFx(label); refreshButtons();
+}
+function useDattel(){
+  if (!canAct() || uses.dattel <= 0 || cds.dattel > 0) return;
+  uses.dattel--; cds.dattel = 25; dropLevel(15); setFx("Dattel gegessen: Pegel −15"); refreshButtons();
 }
 function useKuehl(){
   if (!canAct() || uses.kuehl <= 0 || cds.kuehl > 0) return;
@@ -833,8 +837,8 @@ function useMed(){
 function resetGame(){
   level = 0; hayat = 3; stageIdx = 0; stageT = 0; score = 0; attacks = 0;
   spawnTimer = 2.5; kopfT = 0; kopfCD = 0; medSlowT = 0; catT = 0; diaryT = 0; attackT = 0;
-  cds = { wasser:0, atem:0, schatten:0, kuehl:0, katzen:0, tagebuch:0 };
-  uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
+  cds = { wasser:0, atem:0, dattel:0, kuehl:0, katzen:0, tagebuch:0 };
+  uses = { kuehl:2, katzen:2, tagebuch:2, med:1, dattel:2 };
   clearCards(); updateHearts(); setStage(0);
   levelValEl.textContent = "0 %"; levelBarEl.style.width = "0%"; scoreValEl.textContent = "0";
   catCardEl.classList.add("hidden");
@@ -976,7 +980,7 @@ window.addEventListener("keydown", function(e){
   var order = [useKopf,
     function(){ useSimple("wasser", 8, 12, "Wasser getrunken: Pegel −8"); },
     function(){ useSimple("atem", 6, 7, "Einmal tief durchatmen: Pegel −6"); },
-    function(){ useSimple("schatten", 10, 16, "Kurz in den Schatten: Pegel −10"); },
+    useDattel,
     useKuehl, useKatzen, useTagebuch, useMed];
   var n = parseInt(e.key, 10);
   if (n >= 1 && n <= 8) order[n - 1]();
@@ -993,7 +997,7 @@ $("soundBtn").addEventListener("click", toggleSound);
 $("btnKopf").addEventListener("click", useKopf);
 $("btnWasser").addEventListener("click", function(){ useSimple("wasser", 8, 12, "Wasser getrunken: Pegel −8"); });
 $("btnAtem").addEventListener("click", function(){ useSimple("atem", 6, 7, "Einmal tief durchatmen: Pegel −6"); });
-$("btnSchatten").addEventListener("click", function(){ useSimple("schatten", 10, 16, "Kurz in den Schatten: Pegel −10"); });
+$("btnDattel").addEventListener("click", useDattel);
 $("btnKuehl").addEventListener("click", useKuehl);
 $("btnKatzen").addEventListener("click", useKatzen);
 $("btnTagebuch").addEventListener("click", useTagebuch);

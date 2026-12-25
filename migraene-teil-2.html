@@ -228,8 +228,8 @@ footer a{ color:var(--paper-dim); }
           <span class="rkey">3</span><span class="rname">&#127788;&#65038; Durchatmen</span>
           <span class="rsub">Pegel &minus;6</span>
         </button>
-        <button class="rbtn" id="btnSchatten" type="button">
-          <span class="rkey">4</span><span class="rname">&#9968;&#65038; Schatten</span>
+        <button class="rbtn" id="btnDattel" type="button">
+          <span class="rkey">4</span><span class="rname">&#127796; Dattel essen</span>
           <span class="rsub">Pegel &minus;10</span>
         </button>
         <button class="rbtn" id="btnKuehl" type="button">
@@ -386,8 +386,8 @@ var SCENES = [
 var level = 0, hayat = 3, points = 0, sceneIdx = 0;
 var running = false, paused = false, decided = true;
 var kopfT = 0, freezeT = 0, driftAcc = 0;
-var uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1 };
-var cds = { wasser: 0, atem: 0, schatten: 0 };
+var uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1, dattel: 2 };
+var cds = { wasser: 0, atem: 0, dattel: 0 };
 var tickTimer = null, fxTimer = null;
 
 var lastInput = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window) ? "touch" : "keys";
@@ -452,7 +452,7 @@ function refreshHUD(){
   var img = $("portrait");
   if (img.getAttribute("src") !== p.src) { img.src = p.src; img.alt = p.alt; }
 }
-var SUBDEF = { kopf: "Anstiege halbiert, 25 Sek.", wasser: "Pegel \u22128", atem: "Pegel \u22126", schatten: "Pegel \u221210" };
+var SUBDEF = { kopf: "Anstiege halbiert, 25 Sek.", wasser: "Pegel \u22128", atem: "Pegel \u22126" };
 function setSub(btn, txt){ btn.querySelector(".rsub").textContent = txt; }
 function refreshButtons(){
   var locked = !running || paused || !decided === false;
@@ -464,7 +464,9 @@ function refreshButtons(){
   }
   simpleBtn("btnWasser", "wasser", SUBDEF.wasser);
   simpleBtn("btnAtem", "atem", SUBDEF.atem);
-  simpleBtn("btnSchatten", "schatten", SUBDEF.schatten);
+  var da = $("btnDattel");
+  da.disabled = locked || uses.dattel <= 0 || cds.dattel > 0;
+  setSub(da, cds.dattel > 0 ? "Bereit in " + Math.ceil(cds.dattel) + " Sek." : "Pegel \u221215 \u00B7 noch " + uses.dattel + "\u00D7");
   var bk = $("btnKopf");
   bk.disabled = locked;
   bk.classList.toggle("active", kopfT > 0);
@@ -550,7 +552,7 @@ function tick(){
   if (!running || paused) return;
   if (kopfT > 0) kopfT = Math.max(0, kopfT - 1);
   if (freezeT > 0) freezeT = Math.max(0, freezeT - 1);
-  var keys = ["wasser", "atem", "schatten"];
+  var keys = ["wasser", "atem", "dattel"];
   for (var i = 0; i < keys.length; i++) if (cds[keys[i]] > 0) cds[keys[i]] = Math.max(0, cds[keys[i]] - 1);
   if (freezeT <= 0) {
     driftAcc += 1;
@@ -561,8 +563,8 @@ function tick(){
 function startGame(){
   level = 0; hayat = 3; points = 0; sceneIdx = 0;
   kopfT = 0; freezeT = 0; driftAcc = 0;
-  uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1 };
-  cds = { wasser: 0, atem: 0, schatten: 0 };
+  uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1, dattel: 2 };
+  cds = { wasser: 0, atem: 0, dattel: 0 };
   running = true; paused = false; decided = true;
   $("startScreen").classList.add("hidden");
   $("endScreen").classList.add("hidden");
@@ -625,7 +627,10 @@ function useSimple(key, amount, cd, label){
 }
 $("btnWasser").addEventListener("click", function(){ useSimple("wasser", 8, 20, "Wasser getrunken: Pegel \u22128"); });
 $("btnAtem").addEventListener("click", function(){ useSimple("atem", 6, 14, "Durchgeatmet: Pegel \u22126"); });
-$("btnSchatten").addEventListener("click", function(){ useSimple("schatten", 10, 26, "Kurz in den Schatten: Pegel \u221210"); });
+$("btnDattel").addEventListener("click", function(){
+  if (!running || paused || uses.dattel <= 0 || cds.dattel > 0) return;
+  uses.dattel -= 1; cds.dattel = 25; applyDelta(-15); fxMsg("Dattel gegessen: Pegel \u221215"); refreshButtons();
+});
 $("btnKopf").addEventListener("click", function(){
   if (!running || paused) return;
   kopfT = kopfT > 0 ? 0 : 25;
@@ -670,7 +675,7 @@ document.addEventListener("keydown", function(e){
     return;
   }
   if (e.altKey) {
-    var map = { "1": "btnKopf", "2": "btnWasser", "3": "btnAtem", "4": "btnSchatten", "5": "btnKuehl", "6": "btnKatzen", "7": "btnTagebuch", "8": "btnMed" };
+    var map = { "1": "btnKopf", "2": "btnWasser", "3": "btnAtem", "4": "btnDattel", "5": "btnKuehl", "6": "btnKatzen", "7": "btnTagebuch", "8": "btnMed" };
     if (map[e.key]) { e.preventDefault(); $(map[e.key]).click(); }
   }
 });

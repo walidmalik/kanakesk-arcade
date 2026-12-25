@@ -59,7 +59,8 @@
   #sleepLabel { font-family:var(--mono); font-size:10px; letter-spacing:2px; color:var(--paper-faint); text-transform:uppercase; }
 
   /* ---------- Banner (Durchsagen / Aufruf) ---------- */
-  #banner { position:fixed; left:50%; transform:translateX(-50%); top:19%;
+  #banner { position:fixed; left:50%; transform:translateX(-50%);
+    top:calc(max(5.5vh, 92px) + min(17.5vh, 150px) + 14px);
     max-width:92%; text-align:center; z-index:6; pointer-events:none;
     font-family:var(--mono); font-size:clamp(13px, 3.2vw, 19px); font-weight:700; color:var(--paper);
     background:rgba(27,28,34,.92); border:1px dashed rgba(233,229,218,.42);
@@ -80,6 +81,17 @@
   @keyframes pulse { from { transform:translateX(-50%) scale(1);    box-shadow:0 5px 0 rgba(0,0,0,.45), 0 0 0 0 rgba(194,47,39,.55), 0 10px 34px rgba(0,0,0,.55); }
                      to   { transform:translateX(-50%) scale(1.07); box-shadow:0 5px 0 rgba(0,0,0,.45), 0 0 0 16px rgba(194,47,39,0),  0 10px 34px rgba(0,0,0,.55); } }
   #rushBtn:active { transform:translateX(-50%) scale(.96); }
+
+  /* ---------- Beine-Wippen-Button (unten rechts, nie am Bildschirmrand) ---------- */
+  #wiggleBtn { position:fixed; right:14px; bottom:36px; z-index:7; display:none;
+    cursor:pointer; border:1px solid rgba(233,229,218,.55); border-radius:3px;
+    background:var(--ink-2); color:var(--paper); font-family:var(--mono);
+    padding:10px 16px 9px; text-align:center; letter-spacing:1.5px;
+    box-shadow:0 4px 14px rgba(0,0,0,.45); touch-action:manipulation; }
+  #wiggleBtn .wb-main { display:block; font-size:clamp(13px, 3.4vw, 16px); font-weight:700; text-transform:uppercase; }
+  #wiggleBtn .wb-sub { display:block; margin-top:3px; font-size:10px; letter-spacing:1px; color:var(--paper-mute); text-transform:none; }
+  #wiggleBtn:active { transform:scale(.95); background:#26272f; }
+  #wiggleBtn:focus-visible { outline:2px dashed rgba(233,229,218,.75); outline-offset:3px; }
 
   /* ---------- Overlays ---------- */
   .overlay { position:fixed; inset:0; z-index:10; display:flex; flex-direction:column;
@@ -188,6 +200,7 @@
 
 <div id="banner"></div>
 <button id="rushBtn">🏃&nbsp; ZUM SCHALTER!</button>
+<button id="wiggleBtn" type="button"><span class="wb-main">🦵 Beine wippen</span><span class="wb-sub">tippen – senkt die Müdigkeit ein bisschen</span></button>
 
 <div class="overlay" id="startScreen">
   <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: WR-04 / Warteraum</span><span>Blatt 1 von 1</span></div>
@@ -196,13 +209,14 @@
   <h1 class="title"><span class="kanak">KANAK</span><span class="esk">ESK</span></h1>
   <div class="subtitle">DER WARTERAUM</div>
   <div class="credit">von Walid Malik</div>
-  <p class="instruction">Du hast eine Nummer gezogen – jetzt heisst es warten.
+  <p class="instruction">Du hast eine Nummer gezogen – jetzt heißt es warten.
     Die Anzeige springt vor, zurück und manchmal gar nicht. Bleib wach:
     Trinke Chai gegen die Müdigkeit, streichle Nasha &amp; Layla –
     und renne zum Schalter, sobald DEINE Nummer aufgerufen wird!</p>
   <p class="subline">Hayat heißt Leben.</p>
-  <div class="controls">Chai: Tasse antippen oder SPACE &nbsp;·&nbsp; Katze: antippen (+100)<br>
-    Aufruf: Button „ZUM SCHALTER!" oder Figur antippen &nbsp;·&nbsp; Pause: P</div>
+  <div class="controls" id="controlsLine">☕ Chai: Tasse antippen oder SPACE<br>
+    🐱 Katze: antippen (+100) &nbsp;·&nbsp; 🦵 Beine wippen: Button unten rechts<br>
+    🔔 Aufruf: Button „ZUM SCHALTER!" oder Figur antippen &nbsp;·&nbsp; Pause: P</div>
   <button class="bigBtn" id="startBtn">🎟️&nbsp; Nummer ziehen</button>
   
   <div class="footerLine">Ein Kanakesk-Spiel von Walid Malik</div>
@@ -254,6 +268,7 @@ var hayatBox  = document.getElementById("hayatBox");
 var sleepBar  = document.getElementById("sleepBar");
 var bannerEl  = document.getElementById("banner");
 var rushBtn   = document.getElementById("rushBtn");
+var wiggleBtn = document.getElementById("wiggleBtn");
 var startScr  = document.getElementById("startScreen");
 var overScr   = document.getElementById("overScreen");
 var overScore = document.getElementById("overScore");
@@ -281,6 +296,9 @@ var nextCatIsNasha = true; // Katzen strikt abwechselnd
 var floaters = [];       // { x, y, text, color, t }
 var timeSec = 0;         // Gesamtspielzeit (für Animationen)
 var celebrate = 0;       // Restzeit Erfolgs-Feier
+var walk = null;         // Lauf-Animation zum Schalter: { phase: 0 hin, 1 Erledigt, 2 zurück, t }
+var wiggleT = 0;         // Restzeit Beine-Wippen-Animation (0.45 s)
+var IS_TOUCH = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window);
 
 var ANNOUNCEMENTS = [
   "Schalter 3 macht jetzt Mittagspause.",
@@ -349,22 +367,31 @@ function startCall() {
   callTimer = 3.0;
   showBanner("NUMMER " + ticket + " – BITTE ZU SCHALTER 3!", "call", 3.0);
   rushBtn.style.display = "block";
+  wiggleBtn.style.display = "none";
 }
-function endCallSuccess() {
+/* Erfolg in zwei Schritten: Punkte gibt es bei Ankunft am Schalter (arriveAtCounter),
+   die neue Runde startet erst, wenn die Figur wieder sitzt (finishAfterWalk). */
+function arriveAtCounter() {
   var bonus = Math.round((100 - sleepiness) * 2);
   var gain = 500 + bonus;
   score += gain;
-  rushBtn.style.display = "none";
   hideBanner();
   celebrate = 1.4;
+  var cpos = counterStandPos();
+  addFloater(Math.min(cpos.x, W - 72), cpos.topY, "ERLEDIGT ✓", "#d9a441");
   addFloater(W * 0.5, H * 0.30, "ZUSTÄNDIG! +" + gain, "#e9e5da");
+  updateHUD();
+}
+function finishAfterWalk() {
   mode = MODE_WAIT;
   sleepiness = Math.max(0, sleepiness - 25);
   display = ticket;
+  wiggleBtn.style.display = "block";
   startRound(false);
 }
 function endCallMissed() {
   rushBtn.style.display = "none";
+  wiggleBtn.style.display = "block";
   hideBanner();
   bigStamp("AUFRUF VERPASST");
   hayat--;
@@ -383,6 +410,7 @@ function fallAsleep() {
   if (hayat <= 0) { gameOver(); return; }
   if (mode === MODE_CALL) { // Aufruf im Schlaf verpasst
     rushBtn.style.display = "none";
+    wiggleBtn.style.display = "block";
     hideBanner();
     mode = MODE_WAIT;
     recallAt = display + 4 + Math.floor(Math.random() * 3);
@@ -392,6 +420,8 @@ function fallAsleep() {
 function gameOver() {
   mode = MODE_OVER;
   rushBtn.style.display = "none";
+  wiggleBtn.style.display = "none";
+  walk = null;
   hideBanner();
   overScore.innerHTML = "Punkte: " + score + "<br>Runden geschafft: " + (round - 1);
   overScr.classList.remove("hidden");
@@ -439,6 +469,18 @@ function update(dt) {
     stamp.t += dt;
     if (stamp.t > 1.35) stamp = null;
   }
+  if (wiggleT > 0) wiggleT -= dt;
+  /* Lauf-Animation: Aufruf-Uhr und Müdigkeit halten derweil an */
+  if (walk) {
+    walk.t += dt;
+    var wdur = walk.phase === 0 ? 1.05 : (walk.phase === 1 ? 0.4 : 0.95);
+    if (walk.t >= wdur) {
+      if (walk.phase === 0) { arriveAtCounter(); walk = { phase: 1, t: 0 }; }
+      else if (walk.phase === 1) { walk = { phase: 2, t: 0 }; }
+      else { walk = null; finishAfterWalk(); }
+    }
+    return;
+  }
   if (paused || (mode !== MODE_WAIT && mode !== MODE_CALL)) return;
 
   /* Müdigkeit steigt stetig */
@@ -471,8 +513,15 @@ function update(dt) {
   if (chaiTimer <= 0) {
     if (!chai) {
       var fx = figureX();
-      var cx;
-      do { cx = W * (0.14 + Math.random() * 0.72); } while (Math.abs(cx - fx) < 90);
+      var cx, ok, tries = 0;
+      do {
+        cx = W * (0.14 + Math.random() * 0.72);
+        ok = Math.abs(cx - fx) >= 90;
+        for (var ni = 0; ni < NPCS.length && ok; ni++) {
+          if (Math.abs(cx - W * NPCS[ni].fx) < 70) ok = false;
+        }
+        tries++;
+      } while (!ok && tries < 12);
       chai = { x: cx, t: 0, life: 10 };
     }
     chaiTimer = 7 + Math.random() * 5;
@@ -509,6 +558,18 @@ function update(dt) {
 /* ================= Zeichnen ================= */
 function figureX() { return W * 0.40; }
 function benchY() { return H * 0.70; }
+/* Stehpunkt vor Schalter 3 (für die Lauf-Animation) */
+function counterStandPos() {
+  var w = Math.min(W * 0.21, 230), h = Math.min(H * 0.34, 300);
+  var x = W * 0.965 - w, y = H * 0.16;
+  return { x: x + w / 2, ground: y + h + 16, topY: y - 14 };
+}
+/* Poster beginnen immer unterhalb der grossen Anzeige (keine Überlappung) */
+function posterY() {
+  var dispBottom = Math.max(H * 0.055, 92) + Math.min(H * 0.175, 150);
+  /* Poster beginnen unterhalb von Anzeige UND Durchsage-Banner (Banner: dispBottom + 14, bis ~62 hoch) */
+  return Math.max(H * 0.30, Math.min(dispBottom + 84, H * 0.52));
+}
 
 function drawRoom() {
   /* Wand */
@@ -557,7 +618,7 @@ function drawClock() {
 }
 
 function drawPoster() {
-  var x = W * 0.135, y = H * 0.30, w = Math.min(W * 0.17, 190), h = w * 0.72;
+  var x = W * 0.135, y = posterY(), w = Math.min(W * 0.17, 190), h = w * 0.72;
   ctx.save();
   ctx.fillStyle = "#1b1c22";
   ctx.strokeStyle = "rgba(233,229,218,.4)"; ctx.lineWidth = 2;
@@ -574,7 +635,7 @@ function drawPoster() {
 }
 
 function drawHayatPoster() {
-  var x = W * 0.405, y = H * 0.285, w = Math.min(W * 0.15, 165), h = w * 0.72;
+  var x = W * 0.405, y = posterY(), w = Math.min(W * 0.15, 165), h = w * 0.72;
   ctx.save();
   ctx.fillStyle = "#1b1c22";
   ctx.strokeStyle = "rgba(233,229,218,.4)"; ctx.lineWidth = 2;
@@ -660,25 +721,69 @@ function drawBench() {
 }
 
 function drawFigure() {
-  var fx = figureX(), by = benchY();
   var u = Math.min(W, H);
   var headR = u * 0.052;
+  var seatX = figureX(), by = benchY();
+  var fx = seatX, groundY = by + H * 0.085, stand = 0, step = 0, bob = 0;
+  if (walk) {
+    var cp = counterStandPos();
+    var dur = walk.phase === 0 ? 1.05 : (walk.phase === 1 ? 0.4 : 0.95);
+    var k = Math.min(1, walk.t / dur);
+    var e = k * k * (3 - 2 * k); // smoothstep
+    var p = walk.phase === 0 ? e : (walk.phase === 1 ? 1 : 1 - e);
+    fx = seatX + (cp.x - seatX) * p;
+    groundY = (by + H * 0.085) + (cp.ground - (by + H * 0.085)) * p;
+    stand = walk.phase === 0 ? Math.min(1, k / 0.18)
+          : (walk.phase === 1 ? 1 : Math.max(0, Math.min(1, (1 - k) / 0.18)));
+    step = walk.t * 11;
+    bob = walk.phase === 1 ? 0 : Math.abs(Math.sin(step)) * 3 * stand;
+  }
+  drawFigureAt(fx, by, groundY, stand, step, bob, headR);
+}
+
+/* Figur zeichnen: stand 0 = sitzend auf der Bank, 1 = stehend/laufend (Übergang wird gemischt) */
+function drawFigureAt(fx, by, groundY, stand, step, bob, headR) {
   var excited = (mode === MODE_CALL) || celebrate > 0;
-  var bounce = excited ? Math.abs(Math.sin(timeSec * 10)) * 5 : Math.sin(timeSec * 1.6) * 1.2;
+  var bounce = stand === 0 ? (excited ? Math.abs(Math.sin(timeSec * 10)) * 5 : Math.sin(timeSec * 1.6) * 1.2) : 0;
   var seatY = by - bounce;
-  var hipY = seatY - headR * 0.15;
+  /* Beine wippen (nur sitzend): Unterschenkel/Schuhe schwingen gegenläufig */
+  var wig = 0;
+  if (wiggleT > 0 && stand === 0) {
+    var kk = (0.45 - wiggleT) / 0.45;
+    wig = Math.sin(timeSec * 38) * Math.sin(kk * Math.PI) * headR * 0.17;
+  }
+  /* Sitz-Punkte (wie bisher) */
+  var hipSeatY = seatY - headR * 0.15;
+  var kneeSL = { x: fx - headR * 0.40, y: hipSeatY + headR * 0.85 };
+  var kneeSR = { x: fx + headR * 0.44, y: hipSeatY + headR * 0.85 };
+  var footSL = { x: fx - headR * 0.38 + wig, y: by + H * 0.085 };
+  var footSR = { x: fx + headR * 0.46 - wig, y: by + H * 0.085 };
+  /* Steh-/Lauf-Punkte */
+  var hipStandY = groundY - headR * 1.52 - bob;
+  var swing = Math.sin(step) * headR * 0.34;
+  var kneeTL = { x: fx - headR * 0.30 + swing * 0.45, y: hipStandY + headR * 0.78 };
+  var kneeTR = { x: fx + headR * 0.30 - swing * 0.45, y: hipStandY + headR * 0.78 };
+  var footTL = { x: fx - headR * 0.28 + swing, y: groundY - Math.max(0, Math.sin(step)) * headR * 0.22 };
+  var footTR = { x: fx + headR * 0.28 - swing, y: groundY - Math.max(0, -Math.sin(step)) * headR * 0.22 };
+  /* Mischen */
+  function L(a, b) { return a + (b - a) * stand; }
+  var hipY = L(hipSeatY, hipStandY);
+  var kneeL = { x: L(kneeSL.x, kneeTL.x), y: L(kneeSL.y, kneeTL.y) };
+  var kneeR = { x: L(kneeSR.x, kneeTR.x), y: L(kneeSR.y, kneeTR.y) };
+  var footL = { x: L(footSL.x, footTL.x), y: L(footSL.y, footTL.y) };
+  var footR = { x: L(footSR.x, footTR.x), y: L(footSR.y, footTR.y) };
   ctx.save();
-  /* Beine (sitzend): Oberschenkel nach vorn, Unterschenkel nach unten */
+  /* Beine: Oberschenkel Hüfte→Knie, Unterschenkel Knie→Fuss */
   ctx.strokeStyle = "#22232a"; ctx.lineWidth = headR * 0.42; ctx.lineCap = "round";
-  ctx.beginPath(); ctx.moveTo(fx - headR * 0.42, hipY); ctx.lineTo(fx - headR * 0.40, hipY + headR * 0.85); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(fx + headR * 0.42, hipY); ctx.lineTo(fx + headR * 0.44, hipY + headR * 0.85); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx - headR * 0.42, hipY); ctx.lineTo(kneeL.x, kneeL.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx + headR * 0.42, hipY); ctx.lineTo(kneeR.x, kneeR.y); ctx.stroke();
   ctx.strokeStyle = "#1b1c22";
-  ctx.beginPath(); ctx.moveTo(fx - headR * 0.40, hipY + headR * 0.85); ctx.lineTo(fx - headR * 0.38, by + H * 0.085); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(fx + headR * 0.44, hipY + headR * 0.85); ctx.lineTo(fx + headR * 0.46, by + H * 0.085); ctx.stroke();
-  /* Schuhe */
+  ctx.beginPath(); ctx.moveTo(kneeL.x, kneeL.y); ctx.lineTo(footL.x, footL.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(kneeR.x, kneeR.y); ctx.lineTo(footR.x, footR.y); ctx.stroke();
+  /* Schuhe an den Füssen */
   ctx.fillStyle = "#101114";
-  roundRect(fx - headR * 0.62, by + H * 0.082, headR * 0.55, headR * 0.22, 4); ctx.fill();
-  roundRect(fx + headR * 0.22, by + H * 0.082, headR * 0.55, headR * 0.22, 4); ctx.fill();
+  roundRect(footL.x - headR * 0.24, footL.y - headR * 0.05, headR * 0.55, headR * 0.22, 4); ctx.fill();
+  roundRect(footR.x - headR * 0.24, footR.y - headR * 0.05, headR * 0.55, headR * 0.22, 4); ctx.fill();
   /* Torso: gelbes Hemd */
   ctx.fillStyle = "#22232a";
   roundRect(fx - headR * 0.78, hipY - headR * 1.25, headR * 1.56, headR * 1.30, headR * 0.3); ctx.fill();
@@ -686,22 +791,24 @@ function drawFigure() {
   roundRect(fx - headR * 0.78, hipY - headR * 1.25, headR * 0.30, headR * 1.30, headR * 0.3); ctx.fill();
   ctx.strokeStyle = "rgba(233,229,218,0.45)"; ctx.lineWidth = 1.5;
   roundRect(fx - headR * 0.78, hipY - headR * 1.25, headR * 1.56, headR * 1.30, headR * 0.3); ctx.stroke();
-  /* Arme */
+  /* Arme (Endpunkte sitzend/stehend gemischt) */
+  var armL = { x: L(fx - headR * 1.02, fx - headR * 0.98), y: L(hipY + headR * 0.25, hipY + headR * 0.55) };
+  var armR = { x: L(fx + headR * 1.05, fx + headR * 1.00), y: L(hipY + headR * 0.10, hipY + headR * 0.55) };
   ctx.strokeStyle = "#22232a"; ctx.lineWidth = headR * 0.34;
-  ctx.beginPath(); ctx.moveTo(fx - headR * 0.72, hipY - headR * 1.05); ctx.lineTo(fx - headR * 1.02, hipY + headR * 0.25); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(fx + headR * 0.72, hipY - headR * 1.05); ctx.lineTo(fx + headR * 1.05, hipY + headR * 0.10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx - headR * 0.72, hipY - headR * 1.05); ctx.lineTo(armL.x, armL.y); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(fx + headR * 0.72, hipY - headR * 1.05); ctx.lineTo(armR.x, armR.y); ctx.stroke();
   /* Hand mit Wartenummer-Zettel */
   ctx.fillStyle = "#e9e5da";
   ctx.save();
-  ctx.translate(fx + headR * 1.10, hipY + headR * 0.06);
+  ctx.translate(L(fx + headR * 1.10, fx + headR * 1.04), L(hipY + headR * 0.06, hipY + headR * 0.52));
   ctx.rotate(0.18 + Math.sin(timeSec * 1.6) * 0.04);
   ctx.fillRect(-headR * 0.20, -headR * 0.30, headR * 0.42, headR * 0.56);
   ctx.fillStyle = "#c22f27";
   ctx.font = "900 " + headR * 0.34 + "px Arial"; ctx.textAlign = "center";
   ctx.fillText(String(ticket), 0, headR * 0.10);
   ctx.restore();
-  /* Kopf: Nicken nimmt mit Müdigkeit zu */
-  var nod = Math.sin(timeSec * (1.1 + sleepiness / 45)) * (0.03 + (sleepiness / 100) * 0.30);
+  /* Kopf: Nicken nimmt mit Müdigkeit zu (stehend deutlich ruhiger) */
+  var nod = Math.sin(timeSec * (1.1 + sleepiness / 45)) * (0.03 + (sleepiness / 100) * 0.30) * (1 - stand * 0.7);
   var headCx = fx, headCy = hipY - headR * 1.25 - headR * 0.92 + Math.max(0, nod) * headR * 0.9;
   ctx.save();
   ctx.translate(headCx, headCy);
@@ -718,7 +825,7 @@ function drawFigure() {
   ctx.beginPath(); ctx.arc(headCx, headCy, headR - 1, 0, Math.PI * 2);
   ctx.strokeStyle = "#e9e5da"; ctx.lineWidth = 2; ctx.stroke();
   /* Zzz bei hoher Müdigkeit */
-  if (sleepiness > 55 && mode !== MODE_CALL) {
+  if (sleepiness > 55 && mode !== MODE_CALL && stand === 0) {
     ctx.fillStyle = "rgba(201,194,174," + Math.min(1, (sleepiness - 55) / 40) + ")";
     ctx.font = "900 " + headR * 0.5 + "px Arial"; ctx.textAlign = "left";
     var ph = (timeSec * 0.5) % 1;
@@ -727,6 +834,80 @@ function drawFigure() {
     ctx.fillText("z", headCx + headR * 1.35, headCy - headR * 1.05 - ph * 14);
   }
   ctx.restore();
+}
+
+/* Weitere Wartende auf der Bank: erfundene Cartoon-Gesichter, ruhige Sitz-Animationen */
+var NPCS = [
+  { fx: 0.135, skin: "#7a4b2a", hair: "#101114", shirt: "#2c3038", type: "phone", ph: 0.0 },
+  { fx: 0.640, skin: "#c08552", hair: "#241a12", shirt: "#37302c", type: "paper", ph: 2.1 },
+  { fx: 0.850, skin: "#96613c", hair: "#1c1c20", shirt: "#2e3440", type: "nod",   ph: 4.2 }
+];
+function drawNPCs() {
+  var by = benchY();
+  var u = Math.min(W, H);
+  var r = u * 0.044;
+  for (var i = 0; i < NPCS.length; i++) {
+    var n = NPCS[i], x = W * n.fx;
+    var t = timeSec + n.ph;
+    var hipY = by - r * 0.12 + Math.sin(t * 1.3) * 0.8;
+    ctx.save();
+    /* Beine (sitzend, ruhig) */
+    ctx.strokeStyle = "#1d1e24"; ctx.lineWidth = r * 0.40; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x - r * 0.40, hipY); ctx.lineTo(x - r * 0.38, hipY + r * 0.80); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + r * 0.40, hipY); ctx.lineTo(x + r * 0.42, hipY + r * 0.80); ctx.stroke();
+    ctx.strokeStyle = "#17181d";
+    ctx.beginPath(); ctx.moveTo(x - r * 0.38, hipY + r * 0.80); ctx.lineTo(x - r * 0.36, by + H * 0.082); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + r * 0.42, hipY + r * 0.80); ctx.lineTo(x + r * 0.44, by + H * 0.082); ctx.stroke();
+    /* Torso */
+    ctx.fillStyle = n.shirt;
+    roundRect(x - r * 0.74, hipY - r * 1.18, r * 1.48, r * 1.24, r * 0.28); ctx.fill();
+    ctx.strokeStyle = "rgba(233,229,218,0.30)"; ctx.lineWidth = 1.2;
+    roundRect(x - r * 0.74, hipY - r * 1.18, r * 1.48, r * 1.24, r * 0.28); ctx.stroke();
+    /* Kopf-Neigung je Typ: Handy (gesenkt), Zettel (leichtes Schwanken), Nicken */
+    var tilt = 0, headDy = 0;
+    if (n.type === "phone") { tilt = 0.16; headDy = r * 0.06; }
+    if (n.type === "nod")   { tilt = Math.sin(t * 1.15) * 0.09; headDy = Math.max(0, Math.sin(t * 1.15)) * r * 0.10; }
+    if (n.type === "paper") { tilt = Math.sin(t * 0.7) * 0.03; }
+    var hx = x, hy = hipY - r * 1.18 - r * 0.88 + headDy;
+    /* Arme + Gegenstand */
+    ctx.strokeStyle = n.shirt; ctx.lineWidth = r * 0.32;
+    if (n.type === "phone") {
+      ctx.beginPath(); ctx.moveTo(x - r * 0.66, hipY - r * 0.95); ctx.lineTo(x - r * 0.18, hipY - r * 0.28); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + r * 0.66, hipY - r * 0.95); ctx.lineTo(x + r * 0.18, hipY - r * 0.28); ctx.stroke();
+      ctx.save(); ctx.translate(x, hipY - r * 0.30); ctx.rotate(-0.06);
+      ctx.fillStyle = "#0c0d10"; ctx.fillRect(-r * 0.16, -r * 0.26, r * 0.32, r * 0.52);
+      ctx.fillStyle = "rgba(201,194,174," + (0.35 + Math.sin(t * 2.2) * 0.12) + ")";
+      ctx.fillRect(-r * 0.12, -r * 0.21, r * 0.24, r * 0.42);
+      ctx.restore();
+    } else if (n.type === "paper") {
+      ctx.beginPath(); ctx.moveTo(x - r * 0.66, hipY - r * 0.95); ctx.lineTo(x - r * 0.30, hipY - r * 0.34); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + r * 0.66, hipY - r * 0.95); ctx.lineTo(x + r * 0.30, hipY - r * 0.34); ctx.stroke();
+      ctx.save(); ctx.translate(x, hipY - r * 0.42); ctx.rotate(Math.sin(t * 0.7) * 0.05);
+      ctx.fillStyle = "#ddd6c4"; ctx.fillRect(-r * 0.30, -r * 0.34, r * 0.60, r * 0.72);
+      ctx.fillStyle = "rgba(20,21,25,0.35)";
+      ctx.fillRect(-r * 0.22, -r * 0.18, r * 0.44, r * 0.07);
+      ctx.fillRect(-r * 0.22, -r * 0.02, r * 0.44, r * 0.07);
+      ctx.fillRect(-r * 0.22, r * 0.14, r * 0.30, r * 0.07);
+      ctx.restore();
+    } else {
+      ctx.beginPath(); ctx.moveTo(x - r * 0.66, hipY - r * 0.95); ctx.lineTo(x - r * 0.16, hipY + r * 0.02); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x + r * 0.66, hipY - r * 0.95); ctx.lineTo(x + r * 0.16, hipY + r * 0.02); ctx.stroke();
+    }
+    /* Kopf: einfaches, erfundenes Cartoon-Gesicht */
+    ctx.save();
+    ctx.translate(hx, hy); ctx.rotate(tilt);
+    ctx.fillStyle = n.skin;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = n.hair;
+    ctx.beginPath(); ctx.arc(0, -r * 0.14, r * 0.99, Math.PI * 1.02, Math.PI * 1.98); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#141519";
+    ctx.beginPath(); ctx.arc(-r * 0.34, r * 0.08, r * 0.075, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(r * 0.34, r * 0.08, r * 0.075, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "rgba(20,21,25,0.65)"; ctx.lineWidth = Math.max(1.2, r * 0.06);
+    ctx.beginPath(); ctx.arc(0, r * 0.34, r * 0.30, Math.PI * 0.25, Math.PI * 0.75); ctx.stroke();
+    ctx.restore();
+    ctx.restore();
+  }
 }
 
 function drawChai() {
@@ -744,6 +925,11 @@ function drawChai() {
   ctx.strokeStyle = "rgba(233,229,218," + (0.55 + Math.sin(timeSec * 5) * 0.3) + ")";
   ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.arc(0, -16, 27, 0, Math.PI * 2); ctx.stroke();
+  /* Tipp-Puls: expandierender Ring macht klar "hier tippen" */
+  var tph = (timeSec * 16) % 14;
+  ctx.strokeStyle = "rgba(233,229,218," + (0.35 * (1 - tph / 14)) + ")";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(0, -16, 27 + tph, 0, Math.PI * 2); ctx.stroke();
   /* Tasse */
   ctx.fillStyle = "#e9e5da";
   ctx.beginPath();
@@ -769,7 +955,7 @@ function drawChai() {
   ctx.save();
   ctx.fillStyle = "#e9e5da";
   ctx.font = "700 12px Arial"; ctx.textAlign = "center";
-  ctx.fillText("Chai! (SPACE)", x, by - 66);
+  ctx.fillText(IS_TOUCH ? "Chai! · TIPPEN" : "Chai! (SPACE)", x, by - 66);
   ctx.restore();
 }
 
@@ -786,7 +972,7 @@ function drawCat() {
     ctx.fillStyle = "#555"; ctx.fillRect(cat.x - r, y - r, r * 2, r * 2);
   }
   ctx.restore();
-  ctx.beginPath(); ctx.arc(cat.x, y, r + 2, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(cat.x, y, r + 2 + Math.sin(timeSec * 5) * 1.5, 0, Math.PI * 2);
   ctx.shadowColor = "rgba(217,164,65,0.55)"; ctx.shadowBlur = 12;
   ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2.5; ctx.stroke();
   ctx.shadowBlur = 0;
@@ -795,7 +981,7 @@ function drawCat() {
   ctx.save();
   ctx.fillStyle = "#c9c2ae";
   ctx.font = "700 12px Arial"; ctx.textAlign = "center";
-  ctx.fillText(cat.name + " +100", cat.x, y - r - 8);
+  ctx.fillText(cat.name + (IS_TOUCH ? " · TIPPEN (+100)" : " +100"), cat.x, y - r - 8);
   ctx.restore();
 }
 
@@ -868,6 +1054,7 @@ function draw() {
     ctx.translate((Math.random() - 0.5) * s, (Math.random() - 0.5) * s);
   }
   drawRoom();
+  drawNPCs();
   drawChai();
   drawCat();
   drawFigure();
@@ -910,11 +1097,24 @@ function petCat() {
   updateHUD();
 }
 function rush() {
-  if (mode !== MODE_CALL || paused) return;
-  endCallSuccess();
+  if (mode !== MODE_CALL || paused || walk) return;
+  /* Statt Teleport: Figur läuft sichtbar zum Schalter (Aufruf-Uhr hält derweil an) */
+  walk = { phase: 0, t: 0 };
+  rushBtn.style.display = "none";
+  wiggleBtn.style.display = "none";
   updateHUD();
 }
 rushBtn.addEventListener("click", function (e) { e.stopPropagation(); rush(); });
+
+/* Beine wippen: kleine Müdigkeits-Senkung (-2), klar schwächer als Chai (-45) */
+function wiggleLegs() {
+  if (paused || walk || wiggleT > 0) return;
+  if (mode !== MODE_WAIT && mode !== MODE_CALL) return;
+  wiggleT = 0.45;
+  sleepiness = Math.max(0, sleepiness - 2);
+  updateHUD();
+}
+wiggleBtn.addEventListener("click", function (e) { e.stopPropagation(); wiggleLegs(); });
 
 canvas.addEventListener("pointerdown", function (e) {
   if (paused || mode === MODE_START || mode === MODE_OVER) return;
@@ -957,9 +1157,11 @@ function startGame() {
   score = 0; hayat = 3; round = 0;
   sleepiness = 0; floaters = []; stamp = null; chai = null; cat = null;
   nextCatIsNasha = true; paused = false; celebrate = 0;
+  walk = null; wiggleT = 0;
   startScr.classList.add("hidden");
   overScr.classList.add("hidden");
   hudEl.style.display = "flex";
+  wiggleBtn.style.display = "block";
   mode = MODE_WAIT;
   startRound(true);
   updateHUD();
@@ -967,6 +1169,14 @@ function startGame() {
 document.getElementById("startBtn").addEventListener("click", startGame);
 document.getElementById("againBtn").addEventListener("click", startGame);
 updateHUD();
+
+/* Auf Touch-Geräten: Steuerungs-Hinweise ohne SPACE, klar als Tipp-Anleitung */
+if (IS_TOUCH) {
+  document.getElementById("controlsLine").innerHTML =
+    "☕ Chai: Tasse antippen &nbsp;·&nbsp; 🐱 Katze: antippen (+100)<br>" +
+    "🦵 Beine wippen: Button unten rechts &nbsp;·&nbsp; 🔔 Aufruf: Button oder Figur antippen<br>" +
+    "Pause: II oben rechts";
+}
 </script>
 
   <div id="pauseScreen" class="hidden">

@@ -300,7 +300,8 @@ var cat = null;          // { img, x, dir, t } Katze auf der Bank
 var catTimer = 0;        // Zeit bis zur nächsten Katze
 var nextCatIsNasha = true; // Katzen strikt abwechselnd
 var floaters = [];       // { x, y, text, color, t }
-var bubble = null;         // { npc, text, t } Sprechblase eines Wartenden
+var bubble = null;         // { npc|player, text, t } Sprechblase
+var playerHead = null;     // { x, y, r } Kopf der Spielfigur (pro Frame gesetzt)
 var timeSec = 0;         // Gesamtspielzeit (für Animationen)
 var celebrate = 0;       // Restzeit Erfolgs-Feier
 var walk = null;         // Lauf-Animation zum Schalter: { phase: 0 hin, 1 Erledigt, 2 zurück, t }
@@ -805,6 +806,18 @@ function drawFigureAt(fx, by, groundY, stand, step, bob, headR) {
   ctx.strokeStyle = "#22232a"; ctx.lineWidth = headR * 0.34;
   ctx.beginPath(); ctx.moveTo(fx - headR * 0.72, hipY - headR * 1.05); ctx.lineTo(armL.x, armL.y); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(fx + headR * 0.72, hipY - headR * 1.05); ctx.lineTo(armR.x, armR.y); ctx.stroke();
+  /* Tagebuch in der linken Hand: Creme-Umschlag, violetter Ruecken */
+  ctx.save();
+  ctx.translate(L(fx - headR * 1.08, fx - headR * 1.03), L(hipY + headR * 0.20, hipY + headR * 0.50));
+  ctx.rotate(-0.16 + Math.sin(timeSec * 1.6) * 0.03);
+  ctx.fillStyle = "#141519";
+  ctx.fillRect(-headR * 0.27, -headR * 0.35, headR * 0.56, headR * 0.72);
+  ctx.fillStyle = "#efe9dc";
+  ctx.fillRect(-headR * 0.25, -headR * 0.33, headR * 0.52, headR * 0.68);
+  ctx.fillStyle = "#4F3CC9";
+  ctx.fillRect(-headR * 0.25, -headR * 0.33, headR * 0.13, headR * 0.68);
+  ctx.fillRect(-headR * 0.02, -headR * 0.16, headR * 0.20, headR * 0.07);
+  ctx.restore();
   /* Hand mit Wartenummer-Zettel */
   ctx.fillStyle = "#e9e5da";
   ctx.save();
@@ -818,6 +831,7 @@ function drawFigureAt(fx, by, groundY, stand, step, bob, headR) {
   /* Kopf: Nicken nimmt mit Müdigkeit zu (stehend deutlich ruhiger) */
   var nod = Math.sin(timeSec * (1.1 + sleepiness / 45)) * (0.03 + (sleepiness / 100) * 0.30) * (1 - stand * 0.7);
   var headCx = fx, headCy = hipY - headR * 1.25 - headR * 0.92 + Math.max(0, nod) * headR * 0.9;
+  playerHead = { x: headCx, y: headCy, r: headR };
   ctx.save();
   ctx.translate(headCx, headCy);
   ctx.rotate(nod * 0.55);
@@ -1024,13 +1038,33 @@ function drawCat() {
   ctx.restore();
 }
 
+/* Sprechblasen-Zeile: das esk in kanakesk wird kursiv gesetzt (Wortmarke) */
+function drawBubbleLine(text, cx, y, fs) {
+  var idx = text.toLowerCase().indexOf("kanakesk");
+  ctx.textAlign = "center";
+  if (idx < 0) { ctx.font = "600 " + fs + "px Arial"; ctx.fillText(text, cx, y); return; }
+  var pre = text.slice(0, idx + 5), esk = text.slice(idx + 5, idx + 8), post = text.slice(idx + 8);
+  ctx.font = "600 " + fs + "px Arial";
+  var wPre = ctx.measureText(pre).width, wPost = ctx.measureText(post).width;
+  ctx.font = "italic 600 " + fs + "px Arial";
+  var wEsk = ctx.measureText(esk).width;
+  var x = cx - (wPre + wEsk + wPost) / 2;
+  ctx.textAlign = "left";
+  ctx.font = "600 " + fs + "px Arial"; ctx.fillText(pre, x, y);
+  ctx.font = "italic 600 " + fs + "px Arial"; ctx.fillText(esk, x + wPre, y);
+  ctx.font = "600 " + fs + "px Arial"; ctx.fillText(post, x + wPre + wEsk, y);
+  ctx.textAlign = "center";
+}
+
 function drawBubble() {
   if (!bubble) return;
-  var n = bubble.npc;
-  var u = Math.min(W, H);
-  var r = u * 0.044;
-  var hx = W * n.fx;
-  var hy = benchY() - r * 2.18;
+  var hx, hy, hr;
+  if (bubble.player) {
+    if (playerHead) { hx = playerHead.x; hy = playerHead.y; hr = playerHead.r; }
+    else { hx = figureX(); hr = Math.min(W, H) * 0.052; hy = benchY() - hr * 2.32; }
+  } else {
+    hx = W * bubble.npc.fx; hr = Math.min(W, H) * 0.044; hy = benchY() - hr * 2.18;
+  }
   var fs = Math.max(12, Math.min(15, W * 0.016));
   ctx.save();
   ctx.font = "600 " + fs + "px Arial";
@@ -1047,7 +1081,7 @@ function drawBubble() {
   for (var j = 0; j < lines.length; j++) textW = Math.max(textW, ctx.measureText(lines[j]).width);
   var bw = textW + 22, bh = lines.length * (fs + 5) + 16;
   var bx = Math.max(8, Math.min(W - bw - 8, hx - bw / 2));
-  var byy = hy - r - 12 - bh;
+  var byy = hy - hr - 12 - bh;
   var a = bubble.t < 0.15 ? bubble.t / 0.15 : (bubble.t > 2.2 ? Math.max(0, (2.6 - bubble.t) / 0.4) : 1);
   ctx.globalAlpha = a;
   ctx.fillStyle = "#e9e5da";
@@ -1064,7 +1098,7 @@ function drawBubble() {
   ctx.fillStyle = "#141519";
   ctx.textAlign = "center";
   for (var k = 0; k < lines.length; k++) {
-    ctx.fillText(lines[k], bx + bw / 2, byy + 9 + fs + k * (fs + 5));
+    drawBubbleLine(lines[k], bx + bw / 2, byy + 9 + fs + k * (fs + 5), fs);
   }
   ctx.restore();
 }
@@ -1178,6 +1212,21 @@ function sayLine(n) {
   n.lastLine = idx;
   bubble = { npc: n, text: n.lines[idx], t: 0 };
 }
+var PLAYER_LINES = [
+  "Es fühlt sich hier so kanakesk an.",
+  "Super geeignet für einen Eintrag in mein Tagebuch.",
+  "Das kommt alles in mein Tagebuch. Alles.",
+  "Krass ey – society in a nutshell.",
+  "Herzlich willkommen in Deutschland."
+];
+var playerLastLine = -1;
+function sayPlayer() {
+  if (bubble && bubble.player && bubble.t < 0.6) return;
+  var idx;
+  do { idx = Math.floor(Math.random() * PLAYER_LINES.length); } while (PLAYER_LINES.length > 1 && idx === playerLastLine);
+  playerLastLine = idx;
+  bubble = { player: true, text: PLAYER_LINES[idx], t: 0 };
+}
 function petCat() {
   if (!cat || paused) return;
   var cx = cat.x, nm = cat.name;
@@ -1225,6 +1274,8 @@ canvas.addEventListener("pointerdown", function (e) {
     var nhy = benchY() - nr * 2.18;
     if (Math.abs(x - W * nn.fx) < nr + 18 && Math.abs(y - nhy) < nr + 18) { sayLine(nn); return; }
   }
+  /* Eigener Kopf angetippt? Walid-Satz als Sprechblase */
+  if (playerHead && Math.abs(x - playerHead.x) < playerHead.r + 14 && Math.abs(y - playerHead.y) < playerHead.r + 14) { sayPlayer(); return; }
   /* Figur getroffen (nur beim Aufruf relevant) */
   if (mode === MODE_CALL) {
     var fx = figureX();

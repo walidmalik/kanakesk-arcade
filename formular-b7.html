@@ -120,6 +120,12 @@
     animation:bob 1s ease-in-out infinite alternate;
   }
   .bonus .cup { font-size:46px; line-height:64px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.35)) drop-shadow(0 0 10px rgba(217,164,65,0.5)); }
+  .bonus .bk { width:46px; aspect-ratio:155/220; margin:0 auto; background:#f4efe4; border-radius:3px; padding:7px 5px 5px; display:flex; flex-direction:column; align-items:center; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,.35), 0 0 10px rgba(217,164,65,0.5); }
+  .bonus .bk-top { font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:5.5px; color:#4F3CC9; margin-bottom:auto; }
+  .bonus .bk-title { font-family:'Poppins', system-ui, sans-serif; font-weight:900; font-size:11px; color:#141519; line-height:1; }
+  .bonus .bk-title i { color:#4F3CC9; font-style:italic; }
+  .bonus .bk-line { width:18px; height:1.4px; background:#4F3CC9; margin:4px 0; }
+  .bonus .bk-brand { font-family:'Poppins', system-ui, sans-serif; font-size:3.8px; letter-spacing:1.6px; color:#141519; margin-top:auto; }
   .bonus img { width:64px; height:64px; border-radius:50%; object-fit:cover;
     border:2px solid rgba(233,229,218,.85);
     box-shadow:0 0 0 3px var(--paper), 0 0 0 4.5px #d9a441, 0 6px 16px rgba(217,164,65,0.55); }
@@ -344,7 +350,7 @@ h1.title { font-size: clamp(38px, 12vw, 80px); }
     <div class="credit">von Walid Malik</div>
     <p class="instruction">Das Formular scrollt endlos nach oben. Beantworte jedes Feld <b>richtig</b>, bevor es die rote
        <b>Abgabefrist</b> überschreitet – sonst knallt der Stempel. ☕ Chai gibt +50,
-       Nasha &amp; Layla geben +100 und +1 Hayat.</p>
+       Nasha &amp; Layla geben +100 und +1 Hayat, das Tagebuch +75.</p>
     <p class="hayat-note">Hayat heißt Leben.</p>
     <p class="controls-hint">Steuerung: Antwort antippen<span class="kbhint" style="display:none"> · Pause mit P</span></p>
     <button class="bigbtn" id="startBtn">▶ Antrag starten</button>
@@ -499,10 +505,12 @@ function answer(item, correct, el){
 }
 
 function spawnBonus(){
-  var isCat = Math.random() < 0.45;
+  var roll = Math.random();
+  var isCat = roll >= 0.22 && roll < 0.60;
+  var isDiary = roll < 0.22;
   var el = document.createElement("div");
   el.className = "bonus";
-  var item = { el: el, y: paper.clientHeight + 16, resolved: false, kind: isCat ? "cat" : "chai", h: 80 };
+  var item = { el: el, y: paper.clientHeight + 16, resolved: false, kind: isDiary ? "diary" : (isCat ? "cat" : "chai"), h: 80 };
   if (isCat){
     var which = nextCat;
     nextCat = (nextCat === "nasha") ? "layla" : "nasha";
@@ -515,6 +523,12 @@ function spawnBonus(){
     tag.className = "tag";
     tag.textContent = (which === "nasha") ? "NASHA" : "LAYLA";
     el.appendChild(tag);
+  } else if (isDiary) {
+    el.innerHTML = '<div class="bk"><div class="bk-top">Hayat heißt Leben</div><div class="bk-title">KANAK<i>ESK</i></div><div class="bk-line"></div><div class="bk-brand">WALIDITY Studio</div></div>';
+    var tag3 = document.createElement("div");
+    tag3.className = "tag";
+    tag3.textContent = "TAGEBUCH";
+    el.appendChild(tag3);
   } else {
     var cup = document.createElement("div");
     cup.className = "cup";
@@ -534,6 +548,9 @@ function spawnBonus(){
       score += 100;
       if (hayat < 3) hayat++;
       flash("+100 · +1 Hayat ❤", "#d9a441");
+    } else if (item.kind === "diary") {
+      score += 75;
+      flash("+75 · Eintrag ins Tagebuch 📖", "#d9a441");
     } else {
       score += 50;
       flash("+50 · Chai ☕", "#c22f27");

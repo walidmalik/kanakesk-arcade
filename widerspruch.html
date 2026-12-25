@@ -388,7 +388,7 @@
         Sprüche schweben auf dich zu. Triff die <b>eine starke Antwort</b>,
         bevor die Blase dich erreicht – für jeden Widerspruch gibt es <b>+100 Punkte</b>.<br>
         Falsche Antwort oder zu langsam? Kostet ein Hayat.<br>
-        ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat
+        ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat &nbsp;·&nbsp; 📖 Tagebuch antippen: +75
       </p>
       <div class="hayat-note">Hayat heißt Leben.</div>
       <p class="controls-hint">Steuerung: Maus oder Finger – tippe auf die richtige Antwort<span class="kbhint" style="display:none"> &nbsp;·&nbsp; Pause: P</span></p>
@@ -496,7 +496,8 @@ var bubble = null;        /* aktive Aussagen-Blase */
 var floater = null;       /* Chai oder Katze */
 var spawnTimer = 0;       /* Zeit bis zum nächsten Objekt */
 var spawnCount = 0;       /* zählt Spawns für Bonus-Rhythmus */
-var bonusFlip = false;    /* wechselt Chai/Katze ab */
+var bonusFlip = false;
+var floaterCount = 0;   /* 3er-Zyklus: Chai, Katze, Tagebuch */    /* wechselt Chai/Katze ab */
 var correctBurstCount = 0; /* zählt korrekt geplatzte Blasen */
 var nextCat = "nasha";    /* Katzen strikt abwechselnd */
 var setOrder = [], setIdx = 0;
@@ -526,7 +527,7 @@ function travelTime() {
 
 function startGame() {
   score = 0; hayat = 3; bubble = null; floater = null;
-  spawnTimer = 0.6; spawnCount = 0; bonusFlip = false; nextCat = "nasha"; correctBurstCount = 0;
+  spawnTimer = 0.6; spawnCount = 0; bonusFlip = false; floaterCount = 0; nextCat = "nasha"; correctBurstCount = 0;
   setOrder = shuffle(SETS.map(function (_, i) { return i; }));
   setIdx = 0;
   flash = null; stampFx = null; particles = []; shake = 0;
@@ -604,18 +605,22 @@ function spawnBubble() {
 }
 
 function spawnFloater() {
-  bonusFlip = !bonusFlip;
+  floaterCount++;
   var fromLeft = Math.random() < 0.5;
   var y = H * (0.28 + Math.random() * 0.18);
   var speed = (W + 160) / 9; /* ca. 9 Sekunden über den Schirm */
-  if (bonusFlip) {
+  var cyc = floaterCount % 3;
+  if (cyc === 1) {
     floater = { kind: "chai", x: fromLeft ? -50 : W + 50, y: y,
                 vx: fromLeft ? speed : -speed, r: 34 };
-  } else {
+  } else if (cyc === 2) {
     var kind = nextCat;
     nextCat = (nextCat === "nasha") ? "layla" : "nasha";
     floater = { kind: kind, x: fromLeft ? -50 : W + 50, y: y,
                 vx: fromLeft ? speed : -speed, r: 40 };
+  } else {
+    floater = { kind: "diary", x: fromLeft ? -50 : W + 50, y: y,
+                vx: fromLeft ? speed : -speed, r: 36 };
   }
   setAnswersDim(true);
 }
@@ -663,6 +668,9 @@ function collectFloater() {
   if (floater.kind === "chai") {
     score += 50;
     flash = { text: "+50 ☕", color: "#c9c2ae", t: 0, ttl: 0.8 };
+  } else if (floater.kind === "diary") {
+    score += 75;
+    flash = { text: "+75 📖 Eintrag ins Tagebuch", color: "#d9a441", t: 0, ttl: 0.9 };
   } else {
     score += 100;
     if (hayat < 3) hayat++;
@@ -801,6 +809,33 @@ function drawFloater(f) {
     ctx.shadowBlur = 14;
     ctx.fillText("☕", f.x, y + 2);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  } else if (f.kind === "diary") {
+    ctx.save();
+    ctx.shadowColor = "rgba(217,164,65,0.55)";
+    ctx.shadowBlur = 12;
+    ctx.fillStyle = "#f4efe4";
+    ctx.fillRect(f.x - 23, y - 31, 46, 62);
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#4F3CC9";
+    ctx.fillRect(f.x - 23, y - 31, 8, 62);
+    ctx.fillStyle = "#141519";
+    ctx.font = "900 10px system-ui, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("KANAK", f.x + 5, y - 16);
+    ctx.fillStyle = "#4F3CC9";
+    ctx.fillRect(f.x - 10, y - 8, 26, 2.4);
+    ctx.fillStyle = "#141519";
+    ctx.fillRect(f.x - 10, y + 1, 28, 3);
+    ctx.fillRect(f.x - 10, y + 9, 28, 3);
+    ctx.fillRect(f.x - 10, y + 17, 18, 3);
+    ctx.restore();
+    ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2;
+    ctx.strokeRect(f.x - 23, y - 31, 46, 62);
+    ctx.fillStyle = "#e9e5da";
+    ctx.font = "700 13px 'IBM Plex Mono', ui-monospace, 'Courier New', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText("Tagebuch", f.x, y + 47);
+    ctx.textAlign = "left";
   } else {
     var img = (f.kind === "nasha") ? nashaImg : laylaImg;
     ctx.save();

@@ -204,7 +204,7 @@
     Alle anderen Türen sind nicht zuständig.</p>
   <p class="hayat-note">Hayat heißt Leben.</p>
   <div class="controls">Steuerung: <span class="kbhint" style="display:none">← → oder A / D &nbsp;·&nbsp; </span>Handy: linke / rechte Bildschirmhälfte berühren oder wischen<br>
-    Chai +50 &nbsp;·&nbsp; Nasha &amp; Layla +100 und +1 Hayat<span class="kbhint" style="display:none"> &nbsp;·&nbsp; Pause: P</span></div>
+    Chai +50 &nbsp;·&nbsp; Nasha &amp; Layla +100 und +1 Hayat &nbsp;·&nbsp; Tagebuch +75<span class="kbhint" style="display:none"> &nbsp;·&nbsp; Pause: P</span></div>
   <button class="bigBtn" id="startBtn">▶&nbsp; Loslaufen</button>
   
   <div class="footerLine">Ein Kanakesk-Spiel von Walid Malik</div>
@@ -388,7 +388,8 @@ function startGame(){
 function spawnItem(){
   var r = Math.random();
   var kind;
-  if (r < 0.45){ kind = "chai"; }
+  if (r < 0.12){ kind = "diary"; }
+  else if (r < 0.45){ kind = "chai"; }
   else { kind = nextCat; nextCat = (nextCat === "nasha") ? "layla" : "nasha"; }
   items.push({ dist: GATE_FAR, lane: (Math.random()*0.3 - 0.15), kind: kind });
   itemTimer = 3.2 + Math.random()*2.8;
@@ -530,6 +531,23 @@ function drawItems(){
       ctx.shadowColor = "rgba(217,164,65,0.5)"; ctx.shadowBlur = 14;
       ctx.fillText("☕", x, y);
       ctx.restore();
+    } else if (it.kind === "diary"){
+      var bw = size*0.66, bh = size*0.92;
+      ctx.save();
+      ctx.shadowColor = "rgba(217,164,65,0.55)"; ctx.shadowBlur = 14;
+      ctx.fillStyle = "#f4efe4";
+      ctx.fillRect(x-bw/2, y-bh/2, bw, bh);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(x-bw/2, y-bh/2, bw*0.18, bh);
+      ctx.fillStyle = "#141519";
+      ctx.fillRect(x-bw*0.18, y-bh*0.22, bw*0.5, Math.max(1.4, size*0.045));
+      ctx.fillRect(x-bw*0.18, y-bh*0.02, bw*0.5, Math.max(1.4, size*0.045));
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(x-bw*0.18, y+bh*0.18, bw*0.34, Math.max(1.4, size*0.045));
+      ctx.restore();
+      ctx.strokeStyle = "#d9a441"; ctx.lineWidth = Math.max(1.2, size*0.03);
+      ctx.strokeRect(x-bw/2, y-bh/2, bw, bh);
     } else {
       var img = it.kind === "nasha" ? nashaImg : laylaImg;
       ctx.save();
@@ -681,6 +699,7 @@ function update(dt){
     if (it.dist <= GATE_NEAR + 0.4){
       if (Math.abs(playerX - it.lane) < 0.42){
         if (it.kind === "chai"){ score += 50; }
+        else if (it.kind === "diary"){ score += 75; }
         else { score += 100; if (hayat < MAX_HAYAT) hayat++; }
         updateHUD();
       }

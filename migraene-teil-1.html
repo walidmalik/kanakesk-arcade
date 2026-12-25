@@ -391,24 +391,20 @@ body.mode-touch .rkey{display:none;}
         <span class="rkey">4</span><span class="rname">🌳 Schatten</span>
         <span class="rsub">Pegel −10</span>
       </button>
-      <button class="rbtn" id="btnNicken" type="button">
-        <span class="rkey">5</span><span class="rname">🤝 Kiez-Nicken</span>
-        <span class="rsub">Pegel −5</span>
-      </button>
       <button class="rbtn" id="btnKuehl" type="button">
-        <span class="rkey">6</span><span class="rname">🧊 Kühlmaske</span>
+        <span class="rkey">5</span><span class="rname">🧊 Kühlmaske</span>
         <span class="rsub">Pegel −22 · noch 2×</span>
       </button>
       <button class="rbtn" id="btnKatzen" type="button">
-        <span class="rkey">7</span><span class="rname">🐱 Katzen-Moment</span>
+        <span class="rkey">6</span><span class="rname">🐱 Katzen-Moment</span>
         <span class="rsub">Pegel −18 · noch 2×</span>
       </button>
       <button class="rbtn" id="btnTagebuch" type="button">
-        <span class="rkey">8</span><span class="rname">📖 Tagebuch-Eintrag</span>
+        <span class="rkey">7</span><span class="rname">📖 Tagebuch-Eintrag</span>
         <span class="rsub">Pegel −16 · noch 2×</span>
       </button>
       <button class="rbtn emergency" id="btnMed" type="button">
-        <span class="rkey">9</span><span class="rname">💊 Medikament</span>
+        <span class="rkey">8</span><span class="rname">💊 Medikament</span>
         <span class="rsub">Notbremse: Pegel −45 · 1× · danach kurz langsamer</span>
       </button>
     </div>
@@ -560,7 +556,7 @@ var level = 0, hayat = 3, stageIdx = 0, stageT = 0, score = 0, attacks = 0;
 var activeCards = [];           // { id, el, barEl, tLeft, dur }
 var spawnTimer = 2.5;
 var kopfT = 0, kopfCD = 0, medSlowT = 0, catT = 0, diaryT = 0, attackT = 0;
-var cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0, tagebuch:0 };
+var cds = { wasser:0, atem:0, schatten:0, kuehl:0, katzen:0, tagebuch:0 };
 var uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
 var running = false, paused = false, finished = false;
 var lastTs = 0, uiTimer = 0;
@@ -763,7 +759,7 @@ function dropLevel(v){
   levelBarEl.style.width = level + "%";
   updatePortrait();
 }
-var SUBDEF = { kopf:"Geräusche −55 %, 25 Sek.", wasser:"Pegel −8", atem:"Pegel −6", schatten:"Pegel −10", nicken:"Pegel −5" };
+var SUBDEF = { kopf:"Geräusche −55 %, 25 Sek.", wasser:"Pegel −8", atem:"Pegel −6", schatten:"Pegel −10" };
 function setSub(id, txt){ var s = $(id).querySelector(".rsub"); if (s) s.textContent = txt; }
 function cdText(sec){ return "Bereit in " + Math.ceil(sec) + " s"; }
 function simpleBtn(id, key, def, locked){
@@ -787,7 +783,6 @@ function refreshButtons(){
   simpleBtn("btnWasser", "wasser", SUBDEF.wasser, locked);
   simpleBtn("btnAtem", "atem", SUBDEF.atem, locked);
   simpleBtn("btnSchatten", "schatten", SUBDEF.schatten, locked);
-  simpleBtn("btnNicken", "nicken", SUBDEF.nicken, locked);
   usesBtn("btnKuehl", "kuehl", "Pegel −22", locked);
   usesBtn("btnKatzen", "katzen", "Pegel −18", locked);
   usesBtn("btnTagebuch", "tagebuch", "Pegel −16", locked);
@@ -831,7 +826,7 @@ function useMed(){
 function resetGame(){
   level = 0; hayat = 3; stageIdx = 0; stageT = 0; score = 0; attacks = 0;
   spawnTimer = 2.5; kopfT = 0; kopfCD = 0; medSlowT = 0; catT = 0; diaryT = 0; attackT = 0;
-  cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0, tagebuch:0 };
+  cds = { wasser:0, atem:0, schatten:0, kuehl:0, katzen:0, tagebuch:0 };
   uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
   clearCards(); updateHearts(); setStage(0);
   levelValEl.textContent = "0 %"; levelBarEl.style.width = "0%"; scoreValEl.textContent = "0";
@@ -958,10 +953,10 @@ function applyMode(){
   document.body.classList.toggle("mode-keys", inputMode === "keys");
   $("startHint").textContent = (inputMode === "touch")
     ? "Steuerung: Gegenmittel-Buttons antippen"
-    : "Steuerung: Tasten 1–9 = Gegenmittel · P = Pause · Buttons gehen auch";
+    : "Steuerung: Tasten 1–8 = Gegenmittel · P = Pause · Buttons gehen auch";
   $("remedyHintText").textContent = (inputMode === "touch")
     ? "Gegenmittel antippen, sobald der Pegel steigt"
-    : "Tasten 1–9 oder Buttons – Gegenmittel, sobald der Pegel steigt";
+    : "Tasten 1–8 oder Buttons – Gegenmittel, sobald der Pegel steigt";
 }
 function setMode(m){ if (m !== inputMode){ inputMode = m; } applyMode(); }
 window.addEventListener("pointerdown", function(e){ setMode(e.pointerType === "mouse" ? "keys" : "touch"); }, true);
@@ -975,10 +970,9 @@ window.addEventListener("keydown", function(e){
     function(){ useSimple("wasser", 8, 12, "Wasser getrunken: Pegel −8"); },
     function(){ useSimple("atem", 6, 7, "Einmal tief durchatmen: Pegel −6"); },
     function(){ useSimple("schatten", 10, 16, "Kurz in den Schatten: Pegel −10"); },
-    function(){ useSimple("nicken", 5, 9, "Kiez-Nicken erwidert: Pegel −5"); },
     useKuehl, useKatzen, useTagebuch, useMed];
   var n = parseInt(e.key, 10);
-  if (n >= 1 && n <= 9) order[n - 1]();
+  if (n >= 1 && n <= 8) order[n - 1]();
 }, true);
 
 /* ================= Bindungen & Start ================= */
@@ -993,7 +987,6 @@ $("btnKopf").addEventListener("click", useKopf);
 $("btnWasser").addEventListener("click", function(){ useSimple("wasser", 8, 12, "Wasser getrunken: Pegel −8"); });
 $("btnAtem").addEventListener("click", function(){ useSimple("atem", 6, 7, "Einmal tief durchatmen: Pegel −6"); });
 $("btnSchatten").addEventListener("click", function(){ useSimple("schatten", 10, 16, "Kurz in den Schatten: Pegel −10"); });
-$("btnNicken").addEventListener("click", function(){ useSimple("nicken", 5, 9, "Kiez-Nicken erwidert: Pegel −5"); });
 $("btnKuehl").addEventListener("click", useKuehl);
 $("btnKatzen").addEventListener("click", useKatzen);
 $("btnTagebuch").addEventListener("click", useTagebuch);

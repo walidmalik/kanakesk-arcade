@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Migräne als Migrant – Teil 2: Entscheidungen · Kanakesk Arcade</title>
+<meta name="description" content="Teil 2 des Kanakesk-Spiels: Ein ruhiges Entscheidungsspiel zwischen System, Familie und Kopfgewitter. Halte deinen Reiz- & Stresspegel unten und komm mit Hayat durch den Tag.">
+<style>
+@font-face{ font-family:'Poppins'; src:url('poppins-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face{ font-family:'Poppins'; src:url('poppins-800.woff2') format('woff2'); font-weight:800; font-display:swap; }
+@font-face{ font-family:'Poppins'; src:url('poppins-900.woff2') format('woff2'); font-weight:900; font-display:swap; }
+@font-face{ font-family:'Roboto'; src:url('roboto-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
+@font-face{ font-family:'Roboto'; src:url('roboto-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+:root{
+  --ink:#141519; --ink2:#1b1c22; --paper:#e9e5da; --paper-dim:#b9b3a4;
+  --red:#c22f27; --amber:#d9a441; --violet:#4F3CC9;
+  --sans:'Poppins', system-ui, sans-serif; --body:'Roboto', system-ui, sans-serif;
+}
+*{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html,body{ height:100%; }
+body{
+  background:var(--ink); color:var(--paper); font-family:var(--body);
+  min-height:100dvh; display:flex; flex-direction:column; align-items:center;
+  padding:14px 12px 40px; position:relative; overflow-x:hidden;
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.05;
+  background:repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px);
+}
+.filehead{
+  width:100%; max-width:860px; display:flex; justify-content:space-between; gap:10px;
+  font-family:var(--sans); font-weight:700; font-size:10.5px; letter-spacing:1.6px;
+  color:var(--paper-dim); text-transform:uppercase; padding:2px 2px 10px;
+}
+.filehead a{ color:var(--paper-dim); text-decoration:none; }
+.filehead a:hover{ color:var(--amber); }
+header{ text-align:center; max-width:860px; }
+.logo{ font-family:var(--sans); font-weight:900; font-size:clamp(30px, 6vw, 46px); letter-spacing:1px; line-height:1; }
+.logo .esk{ color:var(--red); font-style:italic; }
+.kicker{ font-family:var(--sans); font-weight:700; font-size:11px; letter-spacing:3.5px; color:var(--amber); text-transform:uppercase; margin-top:6px; }
+h1{ font-family:var(--sans); font-weight:800; font-size:clamp(21px, 4.4vw, 32px); margin-top:12px; line-height:1.15; }
+.sub{ color:var(--paper-dim); font-size:clamp(13.5px, 2.6vw, 15.5px); margin-top:6px; }
+main{ width:100%; max-width:860px; margin-top:16px; }
+.screen{
+  background:var(--ink2); border:1px solid #2c2e36; border-radius:10px;
+  padding:22px 18px 24px; text-align:center; box-shadow:0 14px 40px rgba(0,0,0,0.4);
+}
+.screen p{ max-width:560px; margin:10px auto 0; line-height:1.55; font-size:15px; }
+.screen .small{ font-size:12.5px; color:var(--paper-dim); }
+.btn{
+  font-family:var(--sans); font-weight:800; letter-spacing:0.6px; cursor:pointer;
+  border:none; border-radius:7px; padding:14px 26px; font-size:16px; margin-top:20px;
+  background:var(--amber); color:#141519; box-shadow:0 5px 0 #9a742a; transition:transform .06s, box-shadow .06s;
+}
+.btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #9a742a; }
+.btn.red{ background:var(--red); color:#fff; box-shadow:0 5px 0 #7e1d17; }
+.contact{ margin-top:18px; font-size:12.5px; color:var(--paper-dim); }
+.hidden{ display:none !important; }
+#hud{
+  display:flex; align-items:center; gap:10px; background:#0d0e11; border:1px solid #2c2e36;
+  border-radius:8px; padding:9px 12px; font-family:var(--sans); font-weight:700; font-size:13px;
+}
+#hudStage{ white-space:nowrap; }
+#barWrap{ flex:1; height:16px; background:#26272e; border-radius:8px; overflow:hidden; border:1px solid #3a3b44; }
+#barFill{ height:100%; width:0%; background:linear-gradient(90deg, #d9a441, #c22f27); transition:width .35s ease; }
+#hudPct{ min-width:44px; text-align:right; }
+#hudHearts{ color:var(--red); letter-spacing:2px; font-size:15px; white-space:nowrap; }
+#hudPts{ color:var(--amber); white-space:nowrap; }
+.hbtn{
+  font-family:var(--sans); font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;
+  background:#26272e; color:var(--paper); border:1px solid #3a3b44; border-radius:6px; padding:6px 10px;
+}
+.hbtn[aria-pressed="true"]{ background:var(--amber); color:#141519; border-color:var(--amber); }
+#stageBox{ margin-top:14px; background:var(--ink2); border:1px solid #2c2e36; border-radius:10px; padding:18px 16px 20px; box-shadow:0 14px 40px rgba(0,0,0,0.4); }
+#portraitRow{ display:flex; gap:14px; align-items:flex-start; }
+#portrait{ width:92px; height:92px; object-fit:cover; border-radius:8px; border:2px solid #3a3b44; flex:none; background:#26272e; }
+#sceneText h2{ font-family:var(--sans); font-weight:800; font-size:clamp(18px, 3.6vw, 23px); line-height:1.2; text-align:left; }
+#sceneText p{ margin-top:7px; line-height:1.55; font-size:15px; color:var(--paper); text-align:left; }
+#faceRow{ margin-top:10px; display:flex; align-items:center; gap:10px; }
+#faceRow .fname{ font-size:12px; color:var(--paper-dim); font-family:var(--sans); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+#choices{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+.choice{
+  font-family:var(--body); font-size:15px; text-align:left; cursor:pointer; line-height:1.45;
+  background:#26272e; color:var(--paper); border:1px solid #3a3b44; border-left:4px solid var(--amber);
+  border-radius:8px; padding:13px 14px; transition:border-color .15s, background .15s;
+}
+.choice:hover, .choice:focus-visible{ background:#2e2f38; border-color:#55565f; border-left-color:var(--amber); outline:none; }
+.choice:disabled{ opacity:.45; cursor:default; }
+#resultBox{
+  margin-top:16px; background:#101216; border:1px dashed #4a4b55; border-radius:8px; padding:14px;
+  font-size:14.5px; line-height:1.55; text-align:left;
+}
+#resultBox .delta{ font-family:var(--sans); font-weight:800; }
+#resultBox .delta.up{ color:var(--red); }
+#resultBox .delta.down{ color:#7fc97f; }
+#resultBox .pts{ color:var(--amber); font-family:var(--sans); font-weight:700; }
+#nextBtn{ margin-top:12px; }
+#remedies{ margin-top:14px; }
+#remedies .rtitle{ font-family:var(--sans); font-weight:700; font-size:11px; letter-spacing:2.5px; color:var(--paper-dim); text-transform:uppercase; margin-bottom:8px; }
+#remedyGrid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.rbtn{
+  font-family:var(--sans); cursor:pointer; background:#26272e; color:var(--paper);
+  border:1px solid #3a3b44; border-radius:8px; padding:9px 6px 8px; text-align:center; line-height:1.25;
+}
+.rbtn .rname{ display:block; font-weight:700; font-size:13px; }
+.rbtn .rsub{ display:block; font-size:10.5px; color:var(--amber); margin-top:2px; font-weight:700; }
+.rbtn .rkey{
+  display:inline-block; font-size:9.5px; font-weight:800; color:#141519; background:var(--paper-dim);
+  border-radius:3px; padding:0 4px; margin-bottom:3px;
+}
+.rbtn:disabled{ opacity:.38; cursor:default; }
+.rbtn.active{ border-color:var(--amber); box-shadow:0 0 0 1px var(--amber) inset; }
+.rbtn:not(:disabled):active{ transform:translateY(1px); }
+#fx{
+  margin-top:12px; min-height:22px; text-align:center; font-family:var(--sans); font-weight:700;
+  font-size:14px; color:var(--amber);
+}
+#vig{ position:fixed; inset:0; pointer-events:none; z-index:40; opacity:0; transition:opacity .5s;
+  background:radial-gradient(ellipse at center, transparent 42%, rgba(10,0,0,0.55) 100%); }
+#attackFx{
+  position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center;
+  background:rgba(20,5,5,0.45); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  box-shadow:inset 0 0 140px rgba(194,47,39,0.5);
+}
+#attackFx .abox{
+  background:var(--ink2); border:1px solid var(--red); border-radius:10px; padding:24px 22px;
+  text-align:center; max-width:330px; margin:0 16px;
+}
+#attackFx h2{ font-family:var(--sans); font-weight:900; color:var(--red); font-size:24px; }
+#attackFx p{ margin-top:8px; line-height:1.5; font-size:14.5px; }
+#catCard, #diaryCard{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:56;
+  background:var(--ink2); border:1px solid var(--amber); border-radius:10px; padding:14px;
+  width:min(320px, 86vw); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+#catCard img{ width:100%; border-radius:6px; display:block; }
+#catCard p, #diaryCard p{ margin-top:10px; font-size:13.5px; line-height:1.5; }
+#diaryCard .cover{
+  background:#f4efe4; border-radius:5px; width:178px; margin:0 auto; padding:20px 14px 14px;
+  aspect-ratio:155/220; display:flex; flex-direction:column; align-items:center; text-align:center;
+  box-shadow:0 6px 22px rgba(0,0,0,0.45);
+}
+#diaryCard .cov-top{ font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#4F3CC9; margin-bottom:auto; }
+#diaryCard .cov-title{ font-family:var(--sans); font-weight:900; font-size:27px; letter-spacing:0.5px; color:#141519; line-height:1; }
+#diaryCard .cov-title i{ color:#4F3CC9; font-style:italic; }
+#diaryCard .cov-line{ width:44px; height:2px; background:#4F3CC9; margin:9px 0; }
+#diaryCard .cov-sub{ font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#141519; line-height:1.35; }
+#diaryCard .cov-sub2{ font-family:var(--sans); font-size:8.5px; color:#141519; margin-top:5px; }
+#diaryCard .cov-brand{ font-family:var(--sans); font-size:7.5px; letter-spacing:3.5px; color:#141519; margin-top:auto; }
+#pauseOverlay{
+  position:fixed; inset:0; z-index:57; background:rgba(10,10,12,0.82);
+  display:flex; align-items:center; justify-content:center;
+}
+#pauseOverlay .pbox{ background:var(--ink2); border:1px solid #3a3b44; border-radius:10px; padding:26px 24px; text-align:center; width:min(320px, 88vw); }
+#pauseOverlay h2{ font-family:var(--sans); font-weight:900; font-size:24px; }
+#pauseOverlay .btn{ display:block; width:100%; margin-top:14px; }
+footer{ margin-top:26px; text-align:center; color:var(--paper-dim); font-size:12px; max-width:860px; line-height:1.6; }
+footer a{ color:var(--paper-dim); }
+@media (max-width: 560px){
+  #remedyGrid{ grid-template-columns:repeat(4, 1fr); }
+  #portrait{ width:74px; height:74px; }
+  #hud{ font-size:12px; gap:7px; padding:8px 9px; }
+  #hudPts{ display:none; }
+  .filehead{ font-size:9px; letter-spacing:1px; }
+}
+</style>
+</head>
+<body>
+<div class="filehead">
+  <span>Az.: Arcade-011</span>
+  <span><a href="index.html">&larr; Zur Akten-&Uuml;bersicht</a></span>
+  <span>Teil 2 von 2</span>
+</div>
+<header>
+  <div class="logo">KANAK<span class="esk">ESK</span></div>
+  <div class="kicker">Der Podcast &middot; Arcade</div>
+  <h1>Migr&auml;ne als Migrant &ndash; Teil 2: Entscheidungen</h1>
+  <p class="sub">Zwischen System, Familie und Kopfgewitter</p>
+</header>
+<main>
+  <section class="screen" id="startScreen">
+    <p><b>Ein ruhiges Entscheidungsspiel.</b> Ein Tag voller Termine, Blicke, Bescheide und Schleifen &ndash; und dein Kopf mittendrin. Triff deine Entscheidungen Szene f&uuml;r Szene: Grenze ziehen, wegl&auml;cheln, abwarten oder Humor &ndash; jede Wahl bewegt deinen <b>Reiz- &amp; Stresspegel</b>.</p>
+    <p>Steigt der Pegel auf <b>100&nbsp;%</b>, kommt die Migr&auml;ne-Attacke: <b>1&nbsp;Hayat weg</b>, der Pegel sinkt auf 55&nbsp;%. Schaff alle 9 Szenen mit mindestens <b>1&nbsp;Hayat</b>. Gegenmittel wie das <b>KANAKESK-Tagebuch</b> helfen dir unterwegs.</p>
+    <p class="small" id="startHintTouch">Steuerung: Tippe deine Antwort an &ndash; Gegenmittel jederzeit unten antippen.</p>
+    <p class="small hidden" id="startHintKeys">Steuerung: Tasten 1&ndash;3 = Antwort w&auml;hlen &middot; Tasten 1&ndash;8 in der Gegenmittel-Leiste (mit Alt) &middot; P = Pause &middot; Buttons gehen auch</p>
+    <button class="btn" id="startBtn" type="button">&#9654; Durch den Tag</button>
+    <p class="contact">Fragen oder Ideen zum Spiel? Schreib an kanakesk(at)walidmalik.de</p>
+  </section>
+
+  <section id="gameUI" class="hidden">
+    <div id="hud">
+      <span id="hudStage">Szene 1/9</span>
+      <div id="barWrap"><div id="barFill"></div></div>
+      <span id="hudPct">0 %</span>
+      <span id="hudHearts" title="Hayat">&#10084;&#10084;&#10084;</span>
+      <span id="hudPts">&#9733; 0</span>
+      <button class="hbtn" id="soundBtn" type="button" aria-pressed="false">Ton: AUS</button>
+      <button class="hbtn" id="pauseBtn" type="button">Pause</button>
+    </div>
+    <div id="stageBox">
+      <div id="portraitRow">
+        <img id="portrait" src="protagonist-1.jpg" alt="Walid – besorgt">
+        <div id="sceneText">
+          <h2 id="sceneTitle"></h2>
+          <p id="sceneBody"></p>
+          <div id="faceRow"><span id="sceneFace"></span><span class="fname" id="sceneFaceName"></span></div>
+        </div>
+      </div>
+      <div id="choices"></div>
+      <div id="resultBox" class="hidden">
+        <span id="resultText"></span>
+        <div style="margin-top:6px;"><span class="delta" id="resultDelta"></span> <span class="pts" id="resultPts"></span></div>
+        <button class="btn" id="nextBtn" type="button">Weiter &rarr;</button>
+      </div>
+    </div>
+    <div id="remedies">
+      <div class="rtitle">Gegenmittel &ndash; jederzeit nutzbar</div>
+      <div id="remedyGrid">
+        <button class="rbtn" id="btnKopf" type="button">
+          <span class="rkey">1</span><span class="rname">&#127911; Kopfh&ouml;rer</span>
+          <span class="rsub">Anstiege halbiert, 25 Sek.</span>
+        </button>
+        <button class="rbtn" id="btnWasser" type="button">
+          <span class="rkey">2</span><span class="rname">&#128167; Wasser</span>
+          <span class="rsub">Pegel &minus;8</span>
+        </button>
+        <button class="rbtn" id="btnAtem" type="button">
+          <span class="rkey">3</span><span class="rname">&#127788;&#65038; Durchatmen</span>
+          <span class="rsub">Pegel &minus;6</span>
+        </button>
+        <button class="rbtn" id="btnSchatten" type="button">
+          <span class="rkey">4</span><span class="rname">&#9968;&#65038; Schatten</span>
+          <span class="rsub">Pegel &minus;10</span>
+        </button>
+        <button class="rbtn" id="btnKuehl" type="button">
+          <span class="rkey">5</span><span class="rname">&#129482; K&uuml;hlmaske</span>
+          <span class="rsub">Pegel &minus;18 &middot; noch 2&times;</span>
+        </button>
+        <button class="rbtn" id="btnKatzen" type="button">
+          <span class="rkey">6</span><span class="rname">&#128049; Katzen-Moment</span>
+          <span class="rsub">Pegel &minus;22 &middot; noch 1&times;</span>
+        </button>
+        <button class="rbtn" id="btnTagebuch" type="button">
+          <span class="rkey">7</span><span class="rname">&#128214; Tagebuch-Eintrag</span>
+          <span class="rsub">Pegel &minus;16 &middot; noch 2&times;</span>
+        </button>
+        <button class="rbtn" id="btnMed" type="button">
+          <span class="rkey">8</span><span class="rname">&#128138; Medikament</span>
+          <span class="rsub">Pegel &minus;45 &middot; noch 1&times;</span>
+        </button>
+      </div>
+      <div id="fx" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="screen hidden" id="endScreen">
+    <h2 id="endTitle" style="font-family:var(--sans); font-weight:900; font-size:26px;"></h2>
+    <p id="endText"></p>
+    <p class="small" id="endStats"></p>
+    <button class="btn" id="againBtn" type="button">&#8635; Nochmal spielen</button>
+    <p style="margin-top:14px;"><a href="index.html" style="color:var(--amber); font-family:var(--sans); font-weight:700;">&larr; Zur&uuml;ck zur Arcade-&Uuml;bersicht</a></p>
+  </section>
+</main>
+<footer>
+  Ein fiktives, satirisches Spiel aus der Kanakesk-Arcade. Keine echten Personen, Beh&ouml;rden oder Parteien.<br>
+  Teil der <a href="index.html">Kanakesk Arcade</a> &middot; <a href="https://walidmalik.de/impressum/">Impressum</a> &middot; <a href="https://walidmalik.de/datenschutz/">Datenschutz</a>
+</footer>
+<div id="vig"></div>
+<div id="attackFx" class="hidden">
+  <div class="abox">
+    <h2>Migr&auml;ne-Attacke</h2>
+    <p>Der Pegel war bei 100&nbsp;%. Alles wird weich und weit weg. <b>1&nbsp;Hayat verloren</b> &ndash; der Pegel sinkt auf 55&nbsp;%. Kurz durchatmen. Es geht weiter.</p>
+  </div>
+</div>
+<div id="catCard" class="hidden">
+  <img src="nasha-layla.jpg" alt="Nasha und Layla, die zwei Katzen">
+  <p><b>Nasha-&amp;-Layla-Moment.</b><br>Zwei ruhige Katzen, null Beh&ouml;rden. Der Pegel f&auml;llt, der Druck macht kurz Pause.</p>
+</div>
+<div id="diaryCard" class="hidden">
+  <div class="cover" role="img" aria-label="Cover des Kanakesk-Tagebuchs">
+    <div class="cov-top">Hayat heißt Leben</div>
+    <div class="cov-title">KANAK<i>ESK</i></div>
+    <div class="cov-line"></div>
+    <div class="cov-sub">Mein Reflexions- &amp; Empowerment-Tagebuch</div>
+    <div class="cov-sub2">Zum Schreiben, Skizzieren und Kraftsch&ouml;pfen</div>
+    <div class="cov-brand">WALIDITY Studio</div>
+  </div>
+  <p><b>Ein Eintrag. Ein Atemzug.</b><br>Du sortierst den Tag im KANAKESK-Tagebuch &ndash; und checkst deine Krisenliste: Du hast das schon mal geschafft.</p>
+</div>
+<div id="pauseOverlay" class="hidden">
+  <div class="pbox">
+    <h2>Pause</h2>
+    <p style="color:var(--paper-dim); font-size:14px; margin-top:6px;">Der Tag wartet kurz. Er kann warten.</p>
+    <button class="btn" id="resumeBtn" type="button">Weiter</button>
+    <button class="btn red" id="quitBtn" type="button">Beenden</button>
+  </div>
+</div>
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+var FACES = {
+  mutter: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><path d="M8 30 Q6 8 26 7 Q46 8 44 30 L38 30 Q40 16 26 15 Q12 16 14 30 Z" fill="#3a3a42"/><circle cx="26" cy="29" r="13" fill="#c68863"/><circle cx="21.5" cy="28" r="1.7" fill="#141519"/><circle cx="30.5" cy="28" r="1.7" fill="#141519"/><path d="M21 36 Q26 33.5 31 36" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  kollege: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><path d="M13 22 Q14 9 26 9 Q38 9 39 22 L35 22 Q34 14 26 14 Q18 14 17 22 Z" fill="#d9a441"/><circle cx="26" cy="29" r="13" fill="#e8b48c"/><circle cx="21.5" cy="28" r="1.7" fill="#141519"/><circle cx="30.5" cy="28" r="1.7" fill="#141519"/><path d="M21 35.5 Q26 38 31 35.5" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  beamter: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><path d="M13 21 Q15 10 26 10 Q37 10 39 21 L35 21 Q33 15 26 15 Q19 15 17 21 Z" fill="#55565f"/><circle cx="26" cy="29" r="13" fill="#d9a077"/><rect x="15.5" y="25.5" width="9" height="6" rx="2.5" fill="none" stroke="#141519" stroke-width="1.4"/><rect x="27.5" y="25.5" width="9" height="6" rx="2.5" fill="none" stroke="#141519" stroke-width="1.4"/><path d="M21 37 L31 37" stroke="#141519" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  fremder: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><path d="M12 24 Q13 8 26 8 Q39 8 40 24 L36 24 Q35 13 26 13 Q17 13 16 24 Z" fill="#22242b"/><circle cx="26" cy="29" r="13" fill="#8a5a3b"/><circle cx="21.5" cy="27.5" r="1.7" fill="#141519"/><circle cx="30.5" cy="27.5" r="1.7" fill="#141519"/><path d="M20 36 Q26 34 32 36" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  freund: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><path d="M14 20 Q20 6 32 10 Q40 13 38 22 Q30 15 22 17 Q16 19 14 20 Z" fill="#141519"/><circle cx="26" cy="29" r="13" fill="#a06a42"/><circle cx="21.5" cy="28" r="1.7" fill="#141519"/><circle cx="30.5" cy="28" r="1.7" fill="#141519"/><path d="M20.5 34.5 Q26 39 31.5 34.5" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
+  nachbar: '<svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/><ellipse cx="26" cy="13" rx="12" ry="5" fill="#c22f27"/><circle cx="26" cy="29" r="13" fill="#e8b48c"/><circle cx="21.5" cy="28" r="1.7" fill="#141519"/><circle cx="30.5" cy="28" r="1.7" fill="#141519"/><path d="M21 35 Q26 37.5 31 35" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>'
+};
+
+var SCENES = [
+  { face:"mutter", fname:"Kalender-Alarm · 7:12 Uhr",
+    title:"Der Termin steht im Kalender",
+    body:"Dein Handy vibriert: „Termin Ausländerbehörde – Eltern, in 6 Tagen.“ Darunter drei Nachrichten deiner Mutter: „Wir schaffen das, oder?“ Das Mitzittern beginnt, bevor der Tag überhaupt losgeht.",
+    choices:[
+      { t:"Du rufst an und gehst die Unterlagen Punkt für Punkt mit ihr durch.", d:6, p:2, r:"Es dauert, es kostet Kraft – aber am Ende ist die Mappe vollständig. Und deine Mutter atmet hörbar aus." },
+      { t:"Weglächeln: „Wird schon, Mama.“ Und schnell weiterscrollen.", d:10, p:0, r:"Gesagt ist es schnell. Die Frage bleibt trotzdem im Kopf – und arbeitet dort weiter." },
+      { t:"Du schreibst die drei offenen Punkte ins Tagebuch und sortierst den Tag.", d:-6, p:1, r:"Papier statt Kopfkino: Was aufgeschrieben ist, muss nicht mehr kreisen." }
+    ]},
+  { face:"kollege", fname:"Büro · Kaffeeküche",
+    title:"„Woher kommst du WIRKLICH?“",
+    body:"Ein Kollege, Kaffee in der Hand, lächelt neugierig: „Frankfurt, klar – aber woher kommst du wirklich?“ Die Kaffeeküche wird still. Alle hören zu, niemand sagt etwas.",
+    choices:[
+      { t:"Grenze ziehen: „Geboren in Frankfurt. Das war die ganze Antwort.“", d:4, p:2, r:"Kurz, klar, Ende. Er nickt betreten. Die Stille danach gehört dir." },
+      { t:"Humor: „Aus Neukölln. Exotisch, ich weiß. Kaffee?“", d:2, p:2, r:"Gelächter löst die Szene auf. Manchmal ist ein Witz die eleganteste Grenze." },
+      { t:"Weglächeln und das Thema wechseln.", d:9, p:0, r:"Die Szene ist vorbei – der Satz nicht. Er fährt mit dir in der U-Bahn nach Hause." }
+    ]},
+  { face:"freund", fname:"Eilmeldung · Handy",
+    title:"Eilmeldung aus Sachsen-Anhalt",
+    body:"Push-Nachricht: „Eilmeldung (fiktiv): Rechtsaußen-Partei gewinnt Landtagswahl in Sachsen-Anhalt.“ Darunter kocht der Gruppenchat hoch. Dein Kopf meldet sich auch schon.",
+    choices:[
+      { t:"Handy weglegen, Tee machen, erst mal nichts lesen.", d:-4, p:1, r:"Die Welt dreht sich 20 Minuten ohne deine Kommentare weiter. Dein Kopf dankt es dir." },
+      { t:"Alles lesen: Artikel, Kommentare, die ganze Kommentarspalte.", d:12, p:0, r:"Zwei Stunden später weißt du alles – und fühlst dich wie nach einem Marathon ohne Ziel." },
+      { t:"Einer Freundin schreiben: „Hast du es gesehen? Lass mal reden.“", d:-2, p:2, r:"Geteiltes Kopfgewitter ist halbes Kopfgewitter. Reden sortiert, was Schlagzeilen aufwirbeln." }
+    ]},
+  { face:"beamter", fname:"Behörde · Wartebereich",
+    title:"„Ihr Antrag ist in Bearbeitung“",
+    body:"Vierter Monat, dieselbe Auskunft. Der Beamte zuckt freundlich mit den Schultern: „Liegt nicht an mir. Das System.“ Hinter dir wartet eine Schlange von Menschen mit demselben Satz im Gepäck.",
+    choices:[
+      { t:"Sachlich bleiben: Aktenzeichen nennen, schriftliche Auskunft verlangen.", d:5, p:2, r:"Kein Wunder – aber ein Vermerk in der Akte. Das System hat jetzt etwas Schriftliches von dir." },
+      { t:"Abwarten und Tee trinken. Es wird schon.", d:8, p:0, r:"Abwarten ist auch eine Entscheidung. Nur leider eine, die der Kopf mit Warteschleifen-Musik untermalt." },
+      { t:"Humor: „Ich übe mich in Geduld. Profi-Level, bald Meisterschaft.“", d:3, p:1, r:"Der Beamte lacht kurz. Die Schlange lacht mit. Für einen Moment ist der Raum menschlicher." }
+    ]},
+  { face:"mutter", fname:"Familienchat · 18:40 Uhr",
+    title:"Die 7-Minuten-Sprachnachricht",
+    body:"Dein Vater hat eine Sprachnachricht geschickt. Sieben Minuten. Thema: der Bescheid, ein Gerücht aus der Nachbarschaft und die Frage, ob „die da oben“ es ernst meinen. Alle im Chat zittern mit.",
+    choices:[
+      { t:"Anhören und ruhig, Punkt für Punkt, antworten.", d:7, p:2, r:"Es dauert. Aber am Ende steht im Chat: „Danke, mein Sohn.“ Das trägt." },
+      { t:"Später anhören – erst durchatmen, dann rangehen.", d:-3, p:1, r:"Aufschieben mit Plan ist kein Weglaufen. Du antwortest eine Stunde später – mit klarem Kopf." },
+      { t:"Ignorieren und hoffen, dass es sich von selbst klärt.", d:9, p:0, r:"Tut es nicht. Die Nachricht wartet abends im Dunkeln auf dich, zusammen mit dem schlechten Gewissen." }
+    ]},
+  { face:"fremder", fname:"U-Bahn · Abend",
+    title:"„Ihr müsst euch mal integrieren!“",
+    body:"Ein Fremder hat dich die ganze Fahrt angestarrt. Beim Aussteigen ruft er dir hinterher: „Ihr Leute müsst euch mal integrieren!“ Ein paar Köpfe drehen sich. Der Bahnsteig ist lang.",
+    choices:[
+      { t:"Ruhig antworten: „Ich bin hier zuhause. Schönen Abend.“", d:6, p:2, r:"Deine Stimme zittert kurz – deine Worte nicht. Zwei Mitfahrende nicken dir zu." },
+      { t:"Kopfhörer auf, Musik an, einfach weitergehen.", d:-2, p:1, r:"Nicht jede Bühne verdient eine Antwort. Deine Ruhe ist auch eine." },
+      { t:"Weglächeln und schneller laufen.", d:10, p:0, r:"Der Satz läuft leider mit – und ist schneller als du." }
+    ]},
+  { face:"beamter", fname:"Amt · Schalter 3",
+    title:"Die Schalter-Schleife",
+    body:"„Für diesen Stempel brauchen Sie Formular B7. Das gibt es an Schalter 1.“ An Schalter 1 hängt ein Schild: „Heute geschlossen.“ Die Uhr über der Tür tickt hörbar. Akten-Noir in Reinform.",
+    choices:[
+      { t:"Widerspruch einlegen – schriftlich, mit Datum und Stempel.", d:5, p:2, r:"Widerspruch! Das Wort allein richtet den Rücken auf. Die Akte bekommt einen neuen Eintrag: dich." },
+      { t:"Morgen wiederkommen. Heute ist verloren.", d:7, p:0, r:"Die Schleife gewinnt einen Tag. Dein Kopf nimmt die Niederlage mit in den Schlaf." },
+      { t:"Lachen, Foto vom Schild machen – Stoff fürs Tagebuch.", d:-3, p:2, r:"Absurdität, aufgeschrieben, wird zu Material. Aus Ohnmacht wird eine Pointe." }
+    ]},
+  { face:"nachbar", fname:"Zuhause · 21:15 Uhr",
+    title:"Das Kopfgewitter zieht auf",
+    body:"Draußen flackert eine Neonreklame im Sekundentakt, nebenan probt der Nachbar mit seiner neuen Soundanlage. Deine Schläfe meldet: Es reicht für heute. Der Tag war lang.",
+    choices:[
+      { t:"Kühlmaske, Fenster zu, Ruhe. Der Tag ist vorbei.", d:-8, p:1, r:"Dunkelheit und Kälte: die älteste Medizin der Welt. Der Pegel sinkt hörbar." },
+      { t:"Trotzdem raus – Freunde treffen, Ablenkung suchen.", d:4, p:1, r:"Lachen hilft, Lautstärke nicht. Ein gemischter Abend: Herz voll, Kopf voller." },
+      { t:"Den Tag ins Tagebuch schreiben: Was war, was bleibt, was geht.", d:-5, p:2, r:"Drei Seiten später ist der Tag sortiert. Was im Buch ist, muss nicht im Kopf übernachten." }
+    ]},
+  { face:"freund", fname:"Der Brief · Samstag",
+    title:"Der Bescheid ist da",
+    body:"Der Brief liegt im Kasten. Deine Hände zittern beim Öffnen – dann liest du es zweimal: positiv. Durch. Geschafft. Draußen scheint eine ganz normale Sonne auf einen ganz und gar nicht normalen Moment.",
+    choices:[
+      { t:"Sofort die Eltern anrufen und es gemeinsam feiern.", d:-10, p:2, r:"Freudentränen am Telefon, drei Zeitzonen der Erleichterung in einem Anruf. Dieser Moment gehört euch." },
+      { t:"Erst einmal weinen vor Erleichterung. Dann anrufen.", d:-6, p:2, r:"Manchmal muss die Anspannung von Monaten erst raus, bevor die Freude Platz hat." },
+      { t:"Ins Tagebuch schreiben: „Geschafft. Wir haben es geschafft.“", d:-8, p:2, r:"Der letzte Eintrag dieser Akte. Du unterstreichst das Wort zweimal. Khalas – es ist vorbei." }
+    ]}
+];
+
+var level = 0, hayat = 3, points = 0, sceneIdx = 0;
+var running = false, paused = false, decided = true;
+var kopfT = 0, freezeT = 0, driftAcc = 0;
+var uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1 };
+var cds = { wasser: 0, atem: 0, schatten: 0 };
+var tickTimer = null, fxTimer = null;
+
+var lastInput = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || ("ontouchstart" in window) ? "touch" : "keys";
+window.addEventListener("touchstart", function(){ lastInput = "touch"; applyInputMode(); }, { passive: true });
+window.addEventListener("keydown", function(){ lastInput = "keys"; applyInputMode(); });
+function applyInputMode(){
+  var touch = lastInput === "touch";
+  $("startHintTouch").classList.toggle("hidden", !touch);
+  $("startHintKeys").classList.toggle("hidden", touch);
+  var keys = document.querySelectorAll(".rkey");
+  for (var i = 0; i < keys.length; i++) keys[i].style.display = touch ? "none" : "inline-block";
+}
+
+var actx = null, humGain = null, humFilter = null, soundOn = false;
+function initAudio(){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    actx = new AC();
+    var len = 2 * actx.sampleRate;
+    var buf = actx.createBuffer(1, len, actx.sampleRate);
+    var data = buf.getChannelData(0), last = 0;
+    for (var i = 0; i < len; i++){ var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; data[i] = last * 3.2; }
+    var src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+    humFilter = actx.createBiquadFilter(); humFilter.type = "lowpass"; humFilter.frequency.value = 420;
+    humGain = actx.createGain(); humGain.gain.value = 0;
+    src.connect(humFilter); humFilter.connect(humGain); humGain.connect(actx.destination);
+    src.start();
+  } catch (e) { actx = null; }
+}
+function setSound(on){
+  soundOn = on;
+  $("soundBtn").textContent = on ? "Ton: AN" : "Ton: AUS";
+  $("soundBtn").setAttribute("aria-pressed", on ? "true" : "false");
+  if (on && !actx) initAudio();
+  if (actx) {
+    if (actx.state === "suspended") actx.resume();
+    humGain.gain.linearRampToValueAtTime(on ? 0.05 : 0, actx.currentTime + 0.4);
+  }
+}
+$("soundBtn").addEventListener("click", function(){ setSound(!soundOn); });
+
+function portraitFor(){
+  if (hayat <= 1 || level >= 70) return { src: "protagonist-2.jpg", alt: "Walid – geschockt" };
+  if (points >= 10 && level < 45) return { src: "protagonist-3.jpg", alt: "Walid – empowered" };
+  return { src: "protagonist-1.jpg", alt: "Walid – besorgt" };
+}
+function fxMsg(t){
+  $("fx").textContent = t;
+  if (fxTimer) clearTimeout(fxTimer);
+  fxTimer = setTimeout(function(){ $("fx").textContent = ""; }, 3400);
+}
+function refreshHUD(){
+  $("barFill").style.width = Math.max(0, Math.min(100, level)) + "%";
+  $("hudPct").textContent = Math.round(level) + " %";
+  var h = "";
+  for (var i = 0; i < 3; i++) h += i < hayat ? "\u2764" : "\u2661";
+  $("hudHearts").innerHTML = h;
+  $("hudPts").innerHTML = "\u2605 " + points;
+  $("vig").style.opacity = level >= 65 ? String(Math.min(0.9, (level - 65) / 45)) : "0";
+  var p = portraitFor();
+  var img = $("portrait");
+  if (img.getAttribute("src") !== p.src) { img.src = p.src; img.alt = p.alt; }
+}
+var SUBDEF = { kopf: "Anstiege halbiert, 25 Sek.", wasser: "Pegel \u22128", atem: "Pegel \u22126", schatten: "Pegel \u221210" };
+function setSub(btn, txt){ btn.querySelector(".rsub").textContent = txt; }
+function refreshButtons(){
+  var locked = !running || paused || !decided === false;
+  locked = !running || paused;
+  function simpleBtn(id, key, def){
+    var b = $(id);
+    if (cds[key] > 0) { b.disabled = true; setSub(b, "Bereit in " + Math.ceil(cds[key]) + " Sek."); }
+    else { b.disabled = locked; setSub(b, def); }
+  }
+  simpleBtn("btnWasser", "wasser", SUBDEF.wasser);
+  simpleBtn("btnAtem", "atem", SUBDEF.atem);
+  simpleBtn("btnSchatten", "schatten", SUBDEF.schatten);
+  var bk = $("btnKopf");
+  bk.disabled = locked;
+  bk.classList.toggle("active", kopfT > 0);
+  setSub(bk, kopfT > 0 ? "Aktiv: " + Math.ceil(kopfT) + " Sek." : SUBDEF.kopf);
+  var ku = $("btnKuehl");
+  ku.disabled = locked || uses.kuehl <= 0;
+  setSub(ku, "Pegel \u221218 \u00B7 noch " + uses.kuehl + "\u00D7");
+  var kz = $("btnKatzen");
+  kz.disabled = locked || uses.katzen <= 0;
+  setSub(kz, "Pegel \u221222 \u00B7 noch " + uses.katzen + "\u00D7");
+  var tb = $("btnTagebuch");
+  tb.disabled = locked || uses.tagebuch <= 0;
+  setSub(tb, "Pegel \u221216 \u00B7 noch " + uses.tagebuch + "\u00D7");
+  var md = $("btnMed");
+  md.disabled = locked || uses.med <= 0;
+  setSub(md, "Pegel \u221245 \u00B7 noch " + uses.med + "\u00D7");
+}
+function applyDelta(d){
+  var eff = d;
+  if (d > 0 && kopfT > 0) eff = Math.round(d * 0.5);
+  level = Math.max(0, level + eff);
+  refreshHUD();
+  if (level >= 100) { attack(); return eff; }
+  return eff;
+}
+function attack(){
+  hayat -= 1;
+  level = 55;
+  refreshHUD();
+  if (hayat <= 0) { gameOver(); return; }
+  $("attackFx").classList.remove("hidden");
+  setTimeout(function(){ $("attackFx").classList.add("hidden"); }, 3600);
+}
+function showScene(){
+  var s = SCENES[sceneIdx];
+  decided = false;
+  $("hudStage").textContent = "Szene " + (sceneIdx + 1) + "/" + SCENES.length;
+  $("sceneTitle").textContent = s.title;
+  $("sceneBody").textContent = s.body;
+  $("sceneFace").innerHTML = FACES[s.face];
+  $("sceneFaceName").textContent = s.fname;
+  $("resultBox").classList.add("hidden");
+  var box = $("choices");
+  box.innerHTML = "";
+  s.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice";
+    b.textContent = c.t;
+    b.addEventListener("click", function(){ choose(i); });
+    box.appendChild(b);
+  });
+  refreshHUD(); refreshButtons();
+}
+function choose(i){
+  if (!running || paused || decided) return;
+  decided = true;
+  var c = SCENES[sceneIdx].choices[i];
+  var eff = applyDelta(c.d);
+  points += c.p;
+  var btns = $("choices").querySelectorAll(".choice");
+  for (var j = 0; j < btns.length; j++) btns[j].disabled = true;
+  if (!running) return;
+  $("resultText").textContent = c.r;
+  var dEl = $("resultDelta");
+  if (eff > 0) { dEl.textContent = "Pegel +" + eff + " %"; dEl.className = "delta up"; }
+  else if (eff < 0) { dEl.textContent = "Pegel " + eff + " %"; dEl.className = "delta down"; }
+  else { dEl.textContent = "Pegel unverändert"; dEl.className = "delta"; }
+  if (kopfT > 0 && c.d > 0 && eff < c.d) dEl.textContent += " (Kopfhörer haben den Anstieg halbiert)";
+  $("resultPts").textContent = c.p > 0 ? " \u00B7 +\u2605 " + c.p : "";
+  $("nextBtn").textContent = sceneIdx >= SCENES.length - 1 ? "Zum Ergebnis \u2192" : "Weiter \u2192";
+  $("resultBox").classList.remove("hidden");
+  refreshHUD(); refreshButtons();
+}
+$("nextBtn").addEventListener("click", function(){
+  if (!running || paused) return;
+  sceneIdx += 1;
+  if (sceneIdx >= SCENES.length) { winGame(); return; }
+  applyDelta(2);
+  if (!running) return;
+  showScene();
+});
+function tick(){
+  if (!running || paused) return;
+  if (kopfT > 0) kopfT = Math.max(0, kopfT - 1);
+  if (freezeT > 0) freezeT = Math.max(0, freezeT - 1);
+  var keys = ["wasser", "atem", "schatten"];
+  for (var i = 0; i < keys.length; i++) if (cds[keys[i]] > 0) cds[keys[i]] = Math.max(0, cds[keys[i]] - 1);
+  if (freezeT <= 0) {
+    driftAcc += 1;
+    if (driftAcc >= 12) { driftAcc = 0; applyDelta(1); }
+  }
+  refreshButtons();
+}
+function startGame(){
+  level = 0; hayat = 3; points = 0; sceneIdx = 0;
+  kopfT = 0; freezeT = 0; driftAcc = 0;
+  uses = { kuehl: 2, katzen: 1, tagebuch: 2, med: 1 };
+  cds = { wasser: 0, atem: 0, schatten: 0 };
+  running = true; paused = false; decided = true;
+  $("startScreen").classList.add("hidden");
+  $("endScreen").classList.add("hidden");
+  $("gameUI").classList.remove("hidden");
+  if (tickTimer) clearInterval(tickTimer);
+  tickTimer = setInterval(tick, 1000);
+  showScene();
+  fxMsg("Szene 1 von " + SCENES.length + " – triff deine erste Entscheidung.");
+}
+function endToStart(){
+  running = false;
+  if (tickTimer) clearInterval(tickTimer);
+  $("gameUI").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  $("attackFx").classList.add("hidden");
+  $("catCard").classList.add("hidden");
+  $("diaryCard").classList.add("hidden");
+  $("startScreen").classList.remove("hidden");
+  $("endScreen").classList.add("hidden");
+}
+function winGame(){
+  running = false;
+  if (tickTimer) clearInterval(tickTimer);
+  $("gameUI").classList.add("hidden");
+  $("endScreen").classList.remove("hidden");
+  $("endTitle").textContent = "Durchgekommen.";
+  var rating = points >= 14 ? "Grenzen gesetzt, Humor behalten, Kopf oben – ein starker Tag." :
+               points >= 8 ? "Stark geblieben – mit Ecken, Kanten und Haltung." :
+               "Überstanden. Manchmal ist Durchkommen schon der ganze Sieg.";
+  $("endText").textContent = "Alle 9 Szenen geschafft – mit " + hayat + " Hayat übrig. " + rating;
+  $("endStats").textContent = "Punkte: \u2605 " + points + " von 18 \u00B7 Endpegel: " + Math.round(level) + " %";
+}
+function gameOver(){
+  running = false;
+  if (tickTimer) clearInterval(tickTimer);
+  $("attackFx").classList.add("hidden");
+  $("gameUI").classList.add("hidden");
+  $("endScreen").classList.remove("hidden");
+  $("endTitle").textContent = "Der Kopf sagt: Khalas.";
+  $("endText").textContent = "Drei Attacken waren zu viel für einen Tag. Das ist kein Scheitern – das ist ein Kopf, der eine Pause braucht. In echt gilt: hinlegen, dunkel, Ruhe. Hier gilt: einfach nochmal.";
+  $("endStats").textContent = "Erreicht: Szene " + (sceneIdx + 1) + " von " + SCENES.length + " \u00B7 Punkte: \u2605 " + points;
+}
+$("startBtn").addEventListener("click", startGame);
+$("againBtn").addEventListener("click", startGame);
+$("pauseBtn").addEventListener("click", function(){
+  if (!running) return;
+  paused = true; $("pauseOverlay").classList.remove("hidden"); refreshButtons();
+});
+$("resumeBtn").addEventListener("click", function(){
+  paused = false; $("pauseOverlay").classList.add("hidden"); refreshButtons();
+});
+$("quitBtn").addEventListener("click", function(){ paused = false; endToStart(); });
+
+function useSimple(key, amount, cd, label){
+  if (!running || paused || cds[key] > 0) return;
+  cds[key] = cd;
+  applyDelta(-amount);
+  fxMsg(label);
+  refreshButtons();
+}
+$("btnWasser").addEventListener("click", function(){ useSimple("wasser", 8, 20, "Wasser getrunken: Pegel \u22128"); });
+$("btnAtem").addEventListener("click", function(){ useSimple("atem", 6, 14, "Durchgeatmet: Pegel \u22126"); });
+$("btnSchatten").addEventListener("click", function(){ useSimple("schatten", 10, 26, "Kurz in den Schatten: Pegel \u221210"); });
+$("btnKopf").addEventListener("click", function(){
+  if (!running || paused) return;
+  kopfT = kopfT > 0 ? 0 : 25;
+  if (humFilter && actx) humFilter.frequency.linearRampToValueAtTime(kopfT > 0 ? 170 : 420, actx.currentTime + 0.3);
+  fxMsg(kopfT > 0 ? "Kopfhörer auf: Anstiege werden halbiert" : "Kopfhörer abgesetzt");
+  refreshButtons();
+});
+$("btnKuehl").addEventListener("click", function(){
+  if (!running || paused || uses.kuehl <= 0) return;
+  uses.kuehl -= 1; applyDelta(-18); fxMsg("Kühlmaske: Pegel \u221218"); refreshButtons();
+});
+$("btnKatzen").addEventListener("click", function(){
+  if (!running || paused || uses.katzen <= 0) return;
+  uses.katzen -= 1; applyDelta(-22); freezeT = Math.max(freezeT, 3);
+  $("catCard").classList.remove("hidden");
+  setTimeout(function(){ $("catCard").classList.add("hidden"); }, 2800);
+  fxMsg("Nasha & Layla: Pegel \u221222"); refreshButtons();
+});
+$("btnTagebuch").addEventListener("click", function(){
+  if (!running || paused || uses.tagebuch <= 0) return;
+  uses.tagebuch -= 1; applyDelta(-16); freezeT = Math.max(freezeT, 3);
+  $("diaryCard").classList.remove("hidden");
+  setTimeout(function(){ $("diaryCard").classList.add("hidden"); }, 2800);
+  fxMsg("Tagebuch-Eintrag: Pegel \u221216"); refreshButtons();
+});
+$("btnMed").addEventListener("click", function(){
+  if (!running || paused || uses.med <= 0) return;
+  uses.med -= 1; applyDelta(-45); fxMsg("Notbremse Medikament: Pegel \u221245"); refreshButtons();
+});
+document.addEventListener("keydown", function(e){
+  if (!running) return;
+  if (e.key === "p" || e.key === "P" || e.key === "Escape") {
+    if (paused) { paused = false; $("pauseOverlay").classList.add("hidden"); refreshButtons(); }
+    else if (running) { paused = true; $("pauseOverlay").classList.remove("hidden"); refreshButtons(); }
+    return;
+  }
+  if (paused) return;
+  if (!decided && (e.key === "1" || e.key === "2" || e.key === "3")) {
+    var idx = parseInt(e.key, 10) - 1;
+    var btns = $("choices").querySelectorAll(".choice");
+    if (btns[idx]) btns[idx].click();
+    return;
+  }
+  if (e.altKey) {
+    var map = { "1": "btnKopf", "2": "btnWasser", "3": "btnAtem", "4": "btnSchatten", "5": "btnKuehl", "6": "btnKatzen", "7": "btnTagebuch", "8": "btnMed" };
+    if (map[e.key]) { e.preventDefault(); $(map[e.key]).click(); }
+  }
+});
+applyInputMode();
+refreshHUD();
+</script>
+</body>
+</html>

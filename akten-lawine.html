@@ -525,6 +525,8 @@
     } else if (correctCount + piles[0] + piles[1] + piles[2] > 0 && r < 0.22) {
       it.kind = "cat"; it.cat = nextCat; nextCat = (nextCat === "nasha") ? "layla" : "nasha";
       it.w = 92; it.h = 92;
+    } else if (correctCount + piles[0] + piles[1] + piles[2] > 0 && r < 0.30) {
+      it.kind = "diary"; it.w = 56; it.h = 78;
     } else {
       var L = LABELS[Math.floor(Math.random() * LABELS.length)];
       it.label = L.text; it.tray = L.tray;
@@ -549,6 +551,11 @@
       } else {
         addFloater(item.x, trayTop() - 26, "+100 🐱", "#e9e5da");
       }
+    } else if (item.kind === "diary") {
+      score += 75;
+      slowUntil = elapsed + 4;
+      trayFlash[ti] = 0.35;
+      addFloater(item.x, trayTop() - 26, "+75 · Eintrag ins Tagebuch 📖", "#d9a441");
     } else if (ti === item.tray) {
       score += 50;
       correctCount++;
@@ -740,6 +747,24 @@
       ctx.shadowColor = "rgba(217,164,65,0.55)"; ctx.shadowBlur = 16;
       ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
       ctx.shadowBlur = 0;
+    } else if (item.kind === "diary") {
+      var bw = item.w, bh = item.h;
+      ctx.shadowColor = "rgba(217,164,65,0.5)"; ctx.shadowBlur = 18;
+      ctx.fillStyle = "#f4efe4";
+      ctx.fillRect(-bw / 2, -bh / 2, bw, bh);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(-bw / 2, -bh / 2, 9, bh);
+      ctx.fillStyle = "#141519";
+      ctx.font = "900 10px system-ui, sans-serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText("KANAK", 5, -bh / 2 + 16);
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 24, 30, 2.5);
+      ctx.fillStyle = "#141519";
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 34, 34, 3);
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 42, 34, 3);
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 50, 22, 3);
     } else {
       // folder card
       var w = item.w, h = item.h;

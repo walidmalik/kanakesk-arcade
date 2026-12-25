@@ -333,7 +333,7 @@
     <h1 class="title">KANAK<span class="esk">ESK</span></h1>
     <div class="subtitle">Die endlose Treppe</div>
     <div class="credit">von Walid Malik</div>
-    <p class="instruction">Steig die Treppe, die nie endet. Weiche den Stempeln aus den Türen aus. Sammle Chai und Katzen für mehr Hayat.</p>
+    <p class="instruction">Steig die Treppe, die nie endet. Weiche den Stempeln aus den Türen aus. Sammle Chai, Katzen und Tagebuch-Momente.</p>
     <p class="hayat-note">Hayat heißt Leben.</p>
     <p class="controls-hint">Steuerung: <span class="kbhint" style="display:none">← → oder A / D · </span>Maus · Finger<span class="kbhint" style="display:none"> · Pause mit P</span></p>
     <button class="bigbtn" id="startBtn" type="button">▶&nbsp; Los geht's</button>
@@ -432,6 +432,8 @@ function makePlatform(y, isBase) {
       items.push({ kind: catTurn, x: x + w / 2, y: y - 26, r: 17, taken: false });
     } else if (r < 0.28) {
       items.push({ kind: "chai", x: x + w / 2, y: y - 20, r: 13, taken: false });
+    } else if (r < 0.345) {
+      items.push({ kind: "diary", x: x + w / 2, y: y - 22, r: 15, taken: false });
     }
   }
   return p;
@@ -632,6 +634,11 @@ function update(now, step) {
       if (it.kind === "chai") {
         score += 50;
         floats.push({ x: it.x, y: it.y, text: "+50", color: "#e9e5da", t: now });
+      } else if (it.kind === "diary") {
+        score += 75;
+        invulnUntil = now + 4000;
+        floats.push({ x: it.x, y: it.y, text: "+75 · Tagebuch: kurz ganz bei dir", color: "#d9a441", t: now });
+        updateHUD();
       } else {
         score += 100;
         let txt = "+100";
@@ -754,6 +761,22 @@ function drawItems(now) {
       ctx.font = "26px serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText("☕", it.x, sy);
+    } else if (it.kind === "diary") {
+      ctx.save();
+      ctx.shadowColor = "rgba(217,164,65,0.55)"; ctx.shadowBlur = 14;
+      ctx.fillStyle = "#f4efe4";
+      ctx.fillRect(it.x - 13, sy - 17, 26, 34);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(it.x - 13, sy - 17, 5, 34);
+      ctx.fillStyle = "#141519";
+      ctx.fillRect(it.x - 4, sy - 9, 13, 2.4);
+      ctx.fillRect(it.x - 4, sy - 3, 13, 2.4);
+      ctx.fillStyle = "#4F3CC9";
+      ctx.fillRect(it.x - 4, sy + 4, 9, 2.4);
+      ctx.restore();
+      ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 1.6;
+      ctx.strokeRect(it.x - 13, sy - 17, 26, 34);
     } else {
       const im = IMG[it.kind];
       ctx.save();

@@ -300,6 +300,7 @@ var cat = null;          // { img, x, dir, t } Katze auf der Bank
 var catTimer = 0;        // Zeit bis zur nächsten Katze
 var nextCatIsNasha = true; // Katzen strikt abwechselnd
 var floaters = [];       // { x, y, text, color, t }
+var bubble = null;         // { npc, text, t } Sprechblase eines Wartenden
 var timeSec = 0;         // Gesamtspielzeit (für Animationen)
 var celebrate = 0;       // Restzeit Erfolgs-Feier
 var walk = null;         // Lauf-Animation zum Schalter: { phase: 0 hin, 1 Erledigt, 2 zurück, t }
@@ -471,6 +472,7 @@ function update(dt) {
     floaters[i].y -= 34 * dt;
     if (floaters[i].t > 1.3) floaters.splice(i, 1);
   }
+  if (bubble) { bubble.t += dt; if (bubble.t > 2.6) bubble = null; }
   if (stamp) {
     stamp.t += dt;
     if (stamp.t > 1.35) stamp = null;
@@ -844,9 +846,27 @@ function drawFigureAt(fx, by, groundY, stand, step, bob, headR) {
 
 /* Weitere Wartende auf der Bank: erfundene Cartoon-Gesichter, ruhige Sitz-Animationen */
 var NPCS = [
-  { fx: 0.135, skin: "#7a4b2a", hair: "#101114", shirt: "#2c3038", type: "phone", ph: 0.0, img: npcYilmazImg,  cx: 0.47, cy: 0.40, zw: 3.6 },
-  { fx: 0.640, skin: "#c08552", hair: "#241a12", shirt: "#37302c", type: "paper", ph: 2.1, img: npcBergerImg,  cx: 0.50, cy: 0.36, zw: 4.2 },
-  { fx: 0.850, skin: "#96613c", hair: "#1c1c20", shirt: "#2e3440", type: "nod",   ph: 4.2, img: npcKruegerImg, cx: 0.50, cy: 0.36, zw: 4.3 }
+  { fx: 0.135, skin: "#7a4b2a", hair: "#101114", shirt: "#2c3038", type: "phone", ph: 0.0, img: npcYilmazImg,  cx: 0.47, cy: 0.40, zw: 3.6, lastLine: -1, lines: [
+      "Ich hab meiner Klasse gesagt: nur kurz. Haha.",
+      "WLAN gibt's nicht. Nur Geduld. Manchmal.",
+      "Tief durchatmen. Hilft nicht, schadet nicht.",
+      "Mein Kaffee ist kalt. Mein Antrag auch.",
+      "Wenigstens ist die Gesellschaft hier nett."
+    ] },
+  { fx: 0.640, skin: "#c08552", hair: "#241a12", shirt: "#37302c", type: "paper", ph: 2.1, img: npcBergerImg,  cx: 0.50, cy: 0.36, zw: 4.2, lastLine: -1, lines: [
+      "Früher war alles besser. Da gab es noch Essensmarken!",
+      "Ordnung muss sein. Auch beim Warten.",
+      "Ich kläre das nur kurz. Seit zwei Stunden.",
+      "Ohne Termin? Mutig. Sehr mutig.",
+      "In meiner Cafeteria ginge das schneller."
+    ] },
+  { fx: 0.850, skin: "#96613c", hair: "#1c1c20", shirt: "#2e3440", type: "nod",   ph: 4.2, img: npcKruegerImg, cx: 0.50, cy: 0.36, zw: 4.3, lastLine: -1, lines: [
+      "Ich hab ja nicht den ganzen Tag Zeit!",
+      "Das Formular liegt an Schalter 1. Der hat zu.",
+      "Warten ist auch Arbeit. Nur ohne Pause.",
+      "Der Automat geht gleich wieder. Sagen sie seit 9 Uhr.",
+      "Wenn ich hier was zu sagen hätte …"
+    ] }
 ];
 function drawNPCs() {
   var by = benchY();
@@ -974,7 +994,7 @@ function drawChai() {
   ctx.save();
   ctx.fillStyle = "#e9e5da";
   ctx.font = "700 12px Arial"; ctx.textAlign = "center";
-  ctx.fillText(IS_TOUCH ? "Chai! · TIPPEN" : "Chai! (SPACE)", x, by - 66);
+  ctx.fillText(IS_TOUCH ? "Chai! · TIPPEN" : "Chai! (SPACE)", Math.max(58, Math.min(W - 58, x)), by - 66);
   ctx.restore();
 }
 
@@ -1000,7 +1020,52 @@ function drawCat() {
   ctx.save();
   ctx.fillStyle = "#c9c2ae";
   ctx.font = "700 12px Arial"; ctx.textAlign = "center";
-  ctx.fillText(cat.name + (IS_TOUCH ? " · TIPPEN (+100)" : " +100"), cat.x, y - r - 8);
+  ctx.fillText(cat.name + (IS_TOUCH ? " · TIPPEN (+100)" : " +100"), Math.max(78, Math.min(W - 78, cat.x)), y - r - 8);
+  ctx.restore();
+}
+
+function drawBubble() {
+  if (!bubble) return;
+  var n = bubble.npc;
+  var u = Math.min(W, H);
+  var r = u * 0.044;
+  var hx = W * n.fx;
+  var hy = benchY() - r * 2.18;
+  var fs = Math.max(12, Math.min(15, W * 0.016));
+  ctx.save();
+  ctx.font = "600 " + fs + "px Arial";
+  var maxW = Math.min(250, W * 0.66);
+  var words = bubble.text.split(" ");
+  var lines = [], cur = "";
+  for (var i = 0; i < words.length; i++) {
+    var test = cur ? cur + " " + words[i] : words[i];
+    if (cur && ctx.measureText(test).width > maxW - 20) { lines.push(cur); cur = words[i]; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  var textW = 0;
+  for (var j = 0; j < lines.length; j++) textW = Math.max(textW, ctx.measureText(lines[j]).width);
+  var bw = textW + 22, bh = lines.length * (fs + 5) + 16;
+  var bx = Math.max(8, Math.min(W - bw - 8, hx - bw / 2));
+  var byy = hy - r - 12 - bh;
+  var a = bubble.t < 0.15 ? bubble.t / 0.15 : (bubble.t > 2.2 ? Math.max(0, (2.6 - bubble.t) / 0.4) : 1);
+  ctx.globalAlpha = a;
+  ctx.fillStyle = "#e9e5da";
+  roundRect(bx, byy, bw, bh, 8); ctx.fill();
+  var tx = Math.max(bx + 14, Math.min(bx + bw - 14, hx));
+  ctx.beginPath();
+  ctx.moveTo(tx - 6, byy + bh - 1); ctx.lineTo(tx + 6, byy + bh - 1); ctx.lineTo(tx, byy + bh + 8); ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = "rgba(20,21,25,0.55)"; ctx.lineWidth = 1.5;
+  roundRect(bx, byy, bw, bh, 8); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(tx - 6, byy + bh - 1); ctx.lineTo(tx, byy + bh + 8); ctx.lineTo(tx + 6, byy + bh - 1);
+  ctx.stroke();
+  ctx.fillStyle = "#141519";
+  ctx.textAlign = "center";
+  for (var k = 0; k < lines.length; k++) {
+    ctx.fillText(lines[k], bx + bw / 2, byy + 9 + fs + k * (fs + 5));
+  }
   ctx.restore();
 }
 
@@ -1077,6 +1142,7 @@ function draw() {
   drawChai();
   drawCat();
   drawFigure();
+  drawBubble();
   drawFloaters();
   drawStamp();
   ctx.restore();
@@ -1105,6 +1171,13 @@ function drinkChai() {
   addFloater(cx, benchY() - 84, "Chai! Müdigkeit sinkt", "#e9e5da");
   updateHUD();
 }
+function sayLine(n) {
+  if (bubble && bubble.npc === n && bubble.t < 0.6) return;
+  var idx;
+  do { idx = Math.floor(Math.random() * n.lines.length); } while (n.lines.length > 1 && idx === n.lastLine);
+  n.lastLine = idx;
+  bubble = { npc: n, text: n.lines[idx], t: 0 };
+}
 function petCat() {
   if (!cat || paused) return;
   var cx = cat.x, nm = cat.name;
@@ -1112,7 +1185,7 @@ function petCat() {
   catTimer = 16 + Math.random() * 10;
   score += 100;
   sleepiness = sleepiness * 0.5;
-  addFloater(cx, benchY() - 92, nm + " +100", "#e9e5da");
+  addFloater(Math.max(70, Math.min(W - 70, cx)), benchY() - 92, nm + " +100", "#e9e5da");
   updateHUD();
 }
 function rush() {
@@ -1146,6 +1219,12 @@ canvas.addEventListener("pointerdown", function (e) {
   }
   /* Chai getroffen? */
   if (chai && Math.abs(x - chai.x) < 42 && y > benchY() - 78 && y < benchY() + 16) { drinkChai(); return; }
+  /* Wartende angetippt? Sprechblase mit Wartesaal-Satz */
+  for (var ni = 0; ni < NPCS.length; ni++) {
+    var nn = NPCS[ni], nr = Math.min(W, H) * 0.044;
+    var nhy = benchY() - nr * 2.18;
+    if (Math.abs(x - W * nn.fx) < nr + 18 && Math.abs(y - nhy) < nr + 18) { sayLine(nn); return; }
+  }
   /* Figur getroffen (nur beim Aufruf relevant) */
   if (mode === MODE_CALL) {
     var fx = figureX();
@@ -1174,7 +1253,7 @@ document.getElementById("pauseBtn").addEventListener("click", function (e) {
 
 function startGame() {
   score = 0; hayat = 3; round = 0;
-  sleepiness = 0; floaters = []; stamp = null; chai = null; cat = null;
+  sleepiness = 0; floaters = []; stamp = null; chai = null; cat = null; bubble = null;
   nextCatIsNasha = true; paused = false; celebrate = 0;
   walk = null; wiggleT = 0;
   startScr.classList.add("hidden");

@@ -271,7 +271,18 @@ body.mode-touch .rkey{display:none;}
   padding:14px; text-align:center; width:min(320px, 86vw);
   box-shadow:0 18px 50px rgba(0,0,0,0.6);
 }
-#diaryCard svg{width:100%; border-radius:5px; display:block;}
+#diaryCard .cover{
+  background:#f4efe4; border-radius:5px; width:178px; margin:0 auto; padding:20px 14px 14px;
+  aspect-ratio:155/220; display:flex; flex-direction:column; align-items:center; text-align:center;
+  box-shadow:0 6px 22px rgba(0,0,0,0.45);
+}
+#diaryCard .cov-top{font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#4F3CC9; margin-bottom:auto;}
+#diaryCard .cov-title{font-family:var(--sans); font-weight:900; font-size:27px; letter-spacing:0.5px; color:#141519; line-height:1;}
+#diaryCard .cov-title i{color:#4F3CC9; font-style:italic;}
+#diaryCard .cov-line{width:44px; height:2px; background:#4F3CC9; margin:9px 0;}
+#diaryCard .cov-sub{font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#141519; line-height:1.35;}
+#diaryCard .cov-sub2{font-family:var(--sans); font-size:8.5px; color:#141519; margin-top:5px;}
+#diaryCard .cov-brand{font-family:var(--sans); font-size:7.5px; letter-spacing:3.5px; color:#141519; margin-top:auto;}
 #diaryCard p{margin:10px 0 2px; font-size:14px; line-height:1.5;}
 #diaryCard p b{color:var(--amber);}
 #toast{
@@ -420,20 +431,16 @@ body.mode-touch .rkey{display:none;}
 </div>
 
 <div id="diaryCard" class="hidden">
-  <svg viewBox="0 0 300 190" role="img" aria-label="Aufgeschlagenes Kanakesk-Tagebuch">
-    <rect x="18" y="14" width="264" height="162" rx="8" fill="#efe9dc"/>
-    <rect x="18" y="14" width="20" height="162" rx="8" fill="#4F3CC9"/>
-    <g stroke="#b9b2a0" stroke-width="2">
-      <line x1="58" y1="52" x2="262" y2="52"/><line x1="58" y1="78" x2="262" y2="78"/>
-      <line x1="58" y1="104" x2="230" y2="104"/><line x1="58" y1="130" x2="262" y2="130"/>
-      <line x1="58" y1="156" x2="200" y2="156"/>
-    </g>
-    <text x="58" y="38" font-family="Poppins, Arial" font-weight="700" font-size="14" fill="#141519">KANAK<tspan font-style="italic" fill="#c22f27">ESK</tspan>-TAGEBUCH</text>
-    <g transform="rotate(-12 238 148)"><rect x="206" y="132" width="64" height="30" fill="none" stroke="#c22f27" stroke-width="2.4"/><text x="238" y="152" text-anchor="middle" font-family="Courier New" font-weight="700" font-size="12" fill="#c22f27">HAYAT</text></g>
-  </svg>
+  <div class="cover" role="img" aria-label="Cover des Kanakesk-Tagebuchs">
+    <div class="cov-top">Hayat heißt Leben</div>
+    <div class="cov-title">KANAK<i>ESK</i></div>
+    <div class="cov-line"></div>
+    <div class="cov-sub">Mein Reflexions- &amp; Empowerment-Tagebuch</div>
+    <div class="cov-sub2">Zum Schreiben, Skizzieren und Kraftschöpfen</div>
+    <div class="cov-brand">WALIDITY Studio</div>
+  </div>
   <p><b>Ein Eintrag. Ein Atemzug.</b><br>Du schreibst es auf – und checkst deine Krisenliste: Du hast das schon mal geschafft.</p>
 </div>
-
 <div id="toast" class="hidden"></div>
 
 <div id="pauseScreen" class="hidden">

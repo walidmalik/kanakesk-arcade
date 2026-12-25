@@ -265,6 +265,15 @@ body.mode-touch .rkey{display:none;}
 #catCard img{width:100%; border-radius:5px; display:block;}
 #catCard p{margin:10px 0 2px; font-size:14px; line-height:1.5;}
 #catCard p b{color:var(--amber);}
+#diaryCard{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:85;
+  background:var(--ink-2); border:1px solid var(--amber); border-radius:8px;
+  padding:14px; text-align:center; width:min(320px, 86vw);
+  box-shadow:0 18px 50px rgba(0,0,0,0.6);
+}
+#diaryCard svg{width:100%; border-radius:5px; display:block;}
+#diaryCard p{margin:10px 0 2px; font-size:14px; line-height:1.5;}
+#diaryCard p b{color:var(--amber);}
 #toast{
   position:fixed; left:50%; bottom:196px; transform:translateX(-50%); z-index:70;
   background:var(--paper); color:var(--ink); font-family:var(--mono); font-weight:700;
@@ -394,8 +403,12 @@ body.mode-touch .rkey{display:none;}
         <span class="rkey">7</span><span class="rname">🐱 Katzen-Moment</span>
         <span class="rsub">Pegel −18 · noch 2×</span>
       </button>
+      <button class="rbtn" id="btnTagebuch" type="button">
+        <span class="rkey">8</span><span class="rname">📖 Tagebuch-Eintrag</span>
+        <span class="rsub">Pegel −16 · noch 2×</span>
+      </button>
       <button class="rbtn emergency" id="btnMed" type="button">
-        <span class="rkey">8</span><span class="rname">💊 Medikament</span>
+        <span class="rkey">9</span><span class="rname">💊 Medikament</span>
         <span class="rsub">Notbremse: Pegel −45 · 1× · danach kurz langsamer</span>
       </button>
     </div>
@@ -408,6 +421,21 @@ body.mode-touch .rkey{display:none;}
 <div id="catCard" class="hidden">
   <img src="nasha-layla.jpg" alt="Nasha und Layla, Walids Katzen">
   <p><b>Nasha &amp; Layla.</b><br>Ein kurzer Moment zuhause im Kopf. Der Pegel sinkt.</p>
+</div>
+
+<div id="diaryCard" class="hidden">
+  <svg viewBox="0 0 300 190" role="img" aria-label="Aufgeschlagenes Kanakesk-Tagebuch">
+    <rect x="18" y="14" width="264" height="162" rx="8" fill="#efe9dc"/>
+    <rect x="18" y="14" width="20" height="162" rx="8" fill="#4F3CC9"/>
+    <g stroke="#b9b2a0" stroke-width="2">
+      <line x1="58" y1="52" x2="262" y2="52"/><line x1="58" y1="78" x2="262" y2="78"/>
+      <line x1="58" y1="104" x2="230" y2="104"/><line x1="58" y1="130" x2="262" y2="130"/>
+      <line x1="58" y1="156" x2="200" y2="156"/>
+    </g>
+    <text x="58" y="38" font-family="Poppins, Arial" font-weight="700" font-size="14" fill="#141519">KANAK<tspan font-style="italic" fill="#c22f27">ESK</tspan>-TAGEBUCH</text>
+    <g transform="rotate(-12 238 148)"><rect x="206" y="132" width="64" height="30" fill="none" stroke="#c22f27" stroke-width="2.4"/><text x="238" y="152" text-anchor="middle" font-family="Courier New" font-weight="700" font-size="12" fill="#c22f27">HAYAT</text></g>
+  </svg>
+  <p><b>Ein Eintrag. Ein Atemzug.</b><br>Du schreibst es auf – und checkst deine Krisenliste: Du hast das schon mal geschafft.</p>
 </div>
 
 <div id="toast" class="hidden"></div>
@@ -431,7 +459,7 @@ body.mode-touch .rkey{display:none;}
   <p class="instruction">
     Feierabend in Mitte – aber der Weg nach Hause ist voller Reize: Quietschen, Glotzen, Baustellen, Kontrollen.
     Halte deinen <span class="hl">Reiz- &amp; Stresspegel unter 100 %</span>, sonst kostet dich eine Migräne-Attacke
-    1 Hayat. Nutze deine Gegenmittel – vom Kopfhörer bis zum Katzen-Moment.
+    1 Hayat. Nutze deine Gegenmittel – vom Kopfhörer über den Katzen-Moment bis zum Tagebuch-Eintrag.
     <span class="hl">Komm mit mindestens 1 Hayat zuhause an.</span>
   </p>
   <p class="controls-hint" id="startHint">Steuerung: Gegenmittel-Buttons antippen</p>
@@ -492,36 +520,36 @@ var SCENES = [
   '<svg viewBox="0 0 300 120"><g stroke="#a49e8d" stroke-width="2" fill="none"><path d="M86 110 V54 l64 -38 64 38 v56" fill="#22232b"/><rect x="134" y="74" width="32" height="36" fill="#c22f27"/><circle cx="160" cy="93" r="2.6" fill="#d9a441" stroke="none"/><rect x="102" y="62" width="16" height="14" fill="#d9a441" stroke="none"/><rect x="182" y="62" width="16" height="14" fill="#d9a441" stroke="none"/><path d="M238 96 c-6 -10 -24 -4 -20 7 c2 6 10 10 20 15 c10 -5 18 -9 20 -15 c4 -11 -14 -17 -20 -7z" fill="#c22f27" stroke="none"/></g></svg>'
 ];
 var TRIGGERS = {
-  neon:    {title:"Grelles Neonlicht", text:"Die Röhren über dem Schreibtisch summen und flackern müde Augen wach.", rate:2.2, dur:7, kind:"sinn", icon:"💡"},
-  mail:    {title:"Die letzte „kurze“ Mail", text:"Betreff: DRINGEND. „Nur noch kurz …“ – schon klar.", rate:1.8, dur:6, kind:"sozial", icon:"📧"},
-  kollegen:{title:"Flurfunk", text:"„Hast du schon gehört …?“ Nein. Und du willst es auch gar nicht wissen.", rate:1.6, dur:6, kind:"sozial", icon:"🗣️"},
-  bremsen: {title:"Bremsenquietschen", text:"Unten in der Kurve kreischen die Bremsen der U-Bahn.", rate:2.6, dur:6, kind:"sinn", icon:"🔊"},
-  reklame: {title:"Blinkende Reklame", text:"Die Leuchtwand am Eingang pulst im Sekundentakt.", rate:2.0, dur:7, kind:"sinn", icon:"✨"},
-  gedraenge:{title:"Gedränge an der Treppe", text:"Alle wollen gleichzeitig runter. Ellbogen inklusive.", rate:1.8, dur:8, kind:"sozial", icon:"👥"},
-  enge:    {title:"Enge in der Bahn", text:"Rucksäcke, Winterjacken, kein Zentimeter Luft.", rate:2.6, dur:9, kind:"sinn", icon:"🚇"},
-  glotzen: {title:"Dauerglotzen", text:"Der Blick gegenüber bleibt einfach … hängen.", rate:2.2, dur:8, kind:"sozial", face:"glotzer"},
-  kurve:   {title:"Quietsch-Kurve", text:"Die Bahn nimmt die Kurve. Deine Ohren auch.", rate:2.4, dur:6, kind:"sinn", icon:"🔊"},
-  durchsage:{title:"Durchsage-Krächzen", text:"„… bitten wir um …“ – der Rest versinkt im Rauschen.", rate:1.6, dur:6, kind:"sinn", icon:"📢"},
-  baustelle:{title:"Baustelle", text:"Presslufthammer. Direkt neben dem Gehweg. Natürlich.", rate:3.0, dur:8, kind:"sinn", icon:"🚧"},
-  sonne:   {title:"Gleißende Sonne", text:"Tiefstehende Sonne, exakt auf Augenhöhe.", rate:2.2, dur:7, kind:"sinn", icon:"☀️"},
-  amt:     {title:"Ordnungsamt", text:"„Nur eine kurze Kontrolle.“ Freundlich. Trotzdem: Puls.", rate:2.4, dur:7, kind:"sozial", face:"amt"},
-  zurufe:  {title:"Geschwärzte Zurufe", text:"Von drüben: „K███ raus …“ – der Rest geht zum Glück im Lärm unter.", rate:2.6, dur:6, kind:"sozial", icon:"🗯️"},
-  kontrolle:{title:"Fiktive Polizeikontrolle", text:"„Nur eine Routinekontrolle.“ Dein Puls sieht das anders.", rate:2.8, dur:8, kind:"sozial", face:"polizei"},
-  eil:     {title:"Eilmeldung", text:"EIL (fiktiv): Rechtsextreme Partei gewinnt die Landtagswahl in Sachsen-Anhalt.", rate:2.6, dur:8, kind:"sozial", icon:"📰"},
-  glotzen2:{title:"Ein Blick zu lang", text:"Den kennst du schon. Einfach weitergehen.", rate:1.8, dur:6, kind:"sozial", face:"glotzer"},
-  kreuzung:{title:"Letzte Kreuzung", text:"Noch einmal Autos, noch einmal Lärm. Dann wird es leiser.", rate:1.8, dur:6, kind:"sinn", icon:"🚦"},
-  abendlicht:{title:"Greelles Abendlicht", text:"Das Licht ist grell – aber es ist Kiez-Licht.", rate:1.2, dur:5, kind:"sinn", icon:"🌇"}
+  neon:    {title:"Grelles Neonlicht", text:"Die Röhren über dem Schreibtisch summen und flackern müde Augen wach.", rate:1.5, dur:11, kind:"sinn", icon:"💡"},
+  mail:    {title:"Die letzte „kurze“ Mail", text:"Betreff: DRINGEND. „Nur noch kurz …“ – schon klar.", rate:1.3, dur:10, kind:"sozial", icon:"📧"},
+  kollegen:{title:"Flurfunk", text:"„Hast du schon gehört …?“ Nein. Und du willst es auch gar nicht wissen.", rate:1.1, dur:10, kind:"sozial", icon:"🗣️"},
+  bremsen: {title:"Bremsenquietschen", text:"Unten in der Kurve kreischen die Bremsen der U-Bahn.", rate:1.8, dur:10, kind:"sinn", icon:"🔊"},
+  reklame: {title:"Blinkende Reklame", text:"Die Leuchtwand am Eingang pulst im Sekundentakt.", rate:1.4, dur:11, kind:"sinn", icon:"✨"},
+  gedraenge:{title:"Gedränge an der Treppe", text:"Alle wollen gleichzeitig runter. Ellbogen inklusive.", rate:1.3, dur:12, kind:"sozial", icon:"👥"},
+  enge:    {title:"Enge in der Bahn", text:"Rucksäcke, Winterjacken, kein Zentimeter Luft.", rate:1.8, dur:13, kind:"sinn", icon:"🚇"},
+  glotzen: {title:"Dauerglotzen", text:"Der Blick gegenüber bleibt einfach … hängen.", rate:1.5, dur:12, kind:"sozial", face:"glotzer"},
+  kurve:   {title:"Quietsch-Kurve", text:"Die Bahn nimmt die Kurve. Deine Ohren auch.", rate:1.7, dur:10, kind:"sinn", icon:"🔊"},
+  durchsage:{title:"Durchsage-Krächzen", text:"„… bitten wir um …“ – der Rest versinkt im Rauschen.", rate:1.1, dur:10, kind:"sinn", icon:"📢"},
+  baustelle:{title:"Baustelle", text:"Presslufthammer. Direkt neben dem Gehweg. Natürlich.", rate:2.1, dur:12, kind:"sinn", icon:"🚧"},
+  sonne:   {title:"Gleißende Sonne", text:"Tiefstehende Sonne, exakt auf Augenhöhe.", rate:1.5, dur:11, kind:"sinn", icon:"☀️"},
+  amt:     {title:"Ordnungsamt", text:"„Nur eine kurze Kontrolle.“ Freundlich. Trotzdem: Puls.", rate:1.7, dur:11, kind:"sozial", face:"amt"},
+  zurufe:  {title:"Rassistische Zurufe", text:"Von drüben: „K███ raus aus Deutschland!“ – der Rest geht zum Glück im Lärm unter.", rate:1.8, dur:10, kind:"sozial", icon:"🗯️"},
+  kontrolle:{title:"Fiktive Polizeikontrolle", text:"„Nur eine Routinekontrolle.“ Dein Puls sieht das anders.", rate:2.0, dur:12, kind:"sozial", face:"polizei"},
+  eil:     {title:"Eilmeldung", text:"EIL (fiktiv): Rechtsextreme Partei gewinnt die Landtagswahl in Sachsen-Anhalt.", rate:1.8, dur:12, kind:"sozial", icon:"📰"},
+  glotzen2:{title:"Ein Blick zu lang", text:"Den kennst du schon. Einfach weitergehen.", rate:1.3, dur:10, kind:"sozial", face:"glotzer"},
+  kreuzung:{title:"Letzte Kreuzung", text:"Noch einmal Autos, noch einmal Lärm. Dann wird es leiser.", rate:1.3, dur:10, kind:"sinn", icon:"🚦"},
+  abendlicht:{title:"Greelles Abendlicht", text:"Das Licht ist grell – aber es ist Kiez-Licht.", rate:0.9, dur:8, kind:"sinn", icon:"🌇"}
 };
 var STAGES = [
-  {name:"Büro Mitte", short:"Büro", base:0.7, dur:22, pool:["neon","mail","kollegen"],
+  {name:"Büro Mitte", short:"Büro", base:0.45, dur:22, pool:["neon","mail","kollegen"],
    text:"Feierabend. Laptop zu, Jacke an. Eigentlich ein guter Tag – wenn da nicht der Weg wäre."},
-  {name:"U-Bahn-Eingang", short:"U-Bahn", base:0.9, dur:22, pool:["bremsen","reklame","gedraenge"],
+  {name:"U-Bahn-Eingang", short:"U-Bahn", base:0.6, dur:22, pool:["bremsen","reklame","gedraenge"],
    text:"Runter in den Schlund der Stadt. Ab hier wird es laut, eng und grell."},
-  {name:"Bahnsteig & Waggon", short:"Waggon", base:1.1, dur:24, pool:["enge","glotzen","kurve","durchsage"],
+  {name:"Bahnsteig & Waggon", short:"Waggon", base:0.7, dur:24, pool:["enge","glotzen","kurve","durchsage"],
    text:"Die Bahn ist voll, die Luft ist dünn. Drei Stationen durchhalten."},
-  {name:"Baustelle & Kreuzung", short:"Baustelle", base:1.2, dur:22, pool:["baustelle","sonne","amt","zurufe"],
+  {name:"Baustelle & Kreuzung", short:"Baustelle", base:0.8, dur:22, pool:["baustelle","sonne","amt","zurufe"],
    text:"Raus aus der Bahn, mitten in die Baustelle. Der Kiez ist nah – die Ruhe noch nicht."},
-  {name:"Kiez-Eingang", short:"Kiez", base:1.0, dur:22, pool:["kontrolle","eil","glotzen2"],
+  {name:"Kiez-Eingang", short:"Kiez", base:0.65, dur:22, pool:["kontrolle","eil","glotzen2"],
    text:"Fast da. Die Straßen werden vertrauter – der Kopf ist es noch nicht."},
   {name:"Der Kiez", short:"Zuhause", base:-1.6, dur:18, pool:["kreuzung","abendlicht"],
    text:"Deine Straße. Dein Block. Der Pegel darf jetzt fallen."}
@@ -531,9 +559,9 @@ var STAGES = [
 var level = 0, hayat = 3, stageIdx = 0, stageT = 0, score = 0, attacks = 0;
 var activeCards = [];           // { id, el, barEl, tLeft, dur }
 var spawnTimer = 2.5;
-var kopfT = 0, kopfCD = 0, medSlowT = 0, catT = 0, attackT = 0;
-var cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0 };
-var uses = { kuehl:2, katzen:2, med:1 };
+var kopfT = 0, kopfCD = 0, medSlowT = 0, catT = 0, diaryT = 0, attackT = 0;
+var cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0, tagebuch:0 };
+var uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
 var running = false, paused = false, finished = false;
 var lastTs = 0, uiTimer = 0;
 
@@ -543,7 +571,7 @@ var hudEl=$("hud"), wrapEl=$("wrap"), remEl=$("remedies"), heartsEl=$("hearts"),
     routeEl=$("route"), stageProgEl=$("stageProgress"), stageKickEl=$("stageKicker"),
     stageTitleEl=$("stageTitle"), stageTextEl=$("stageText"), stageSceneEl=$("stageScene"),
     stagePortraitEl=$("stagePortrait"), cardsEl=$("cards"), scoreValEl=$("scoreVal"),
-    fxLineEl=$("fxLine"), attackFxEl=$("attackFx"), catCardEl=$("catCard"), toastEl=$("toast");
+    fxLineEl=$("fxLine"), attackFxEl=$("attackFx"), catCardEl=$("catCard"), diaryCardEl=$("diaryCard"), toastEl=$("toast");
 
 /* ================= Anzeige ================= */
 function buildRoute(){
@@ -635,7 +663,7 @@ function currentRate(){
     r += v;
   }
   if (activeCards.length === 0) r -= 0.8;   // kurze Verschnaufpause ohne aktive Reize
-  if (catT > 0) r = Math.min(r, 0);          // Katzen-Moment: nichts kommt durch
+  if (catT > 0 || diaryT > 0) r = Math.min(r, 0); // Katzen-/Tagebuch-Moment: nichts kommt durch
   return r;
 }
 function doAttack(){
@@ -694,7 +722,7 @@ function loop(ts){
   spawnTimer -= dt;
   if (spawnTimer <= 0){
     if (activeCards.length < 2) spawnCard();
-    spawnTimer = 3.5 + Math.random() * 3;
+    spawnTimer = 4.5 + Math.random() * 3.5;
   }
   /* Pegel */
   level += currentRate() * dt;
@@ -709,6 +737,7 @@ function loop(ts){
   if (kopfCD > 0) kopfCD -= dt;
   for (var k in cds) if (cds[k] > 0) cds[k] -= dt;
   if (catT > 0){ catT -= dt; if (catT <= 0){ catCardEl.classList.add("hidden"); } }
+  if (diaryT > 0){ diaryT -= dt; if (diaryT <= 0){ diaryCardEl.classList.add("hidden"); } }
   /* UI (gedrosselt) */
   uiTimer -= dt;
   if (uiTimer <= 0){
@@ -727,7 +756,7 @@ function loop(ts){
 "use strict";
 /* ================= Gegenmittel ================= */
 function setFx(msg){ fxLineEl.textContent = msg; }
-function canAct(){ return running && !paused && !finished && attackT <= 0 && catT <= 0; }
+function canAct(){ return running && !paused && !finished && attackT <= 0 && catT <= 0 && diaryT <= 0; }
 function dropLevel(v){
   level = Math.max(0, level - v);
   levelValEl.textContent = Math.round(level) + " %";
@@ -761,6 +790,7 @@ function refreshButtons(){
   simpleBtn("btnNicken", "nicken", SUBDEF.nicken, locked);
   usesBtn("btnKuehl", "kuehl", "Pegel −22", locked);
   usesBtn("btnKatzen", "katzen", "Pegel −18", locked);
+  usesBtn("btnTagebuch", "tagebuch", "Pegel −16", locked);
   var bm = $("btnMed");
   bm.disabled = locked || uses.med <= 0;
   setSub("btnMed", uses.med > 0 ? "Notbremse: Pegel −45 · 1× · danach kurz langsamer" : "Notbremse verbraucht");
@@ -785,6 +815,12 @@ function useKatzen(){
   catCardEl.classList.remove("hidden");
   setFx("Nasha & Layla: Pegel −18"); refreshButtons();
 }
+function useTagebuch(){
+  if (!canAct() || uses.tagebuch <= 0 || cds.tagebuch > 0) return;
+  uses.tagebuch--; cds.tagebuch = 4; dropLevel(16); diaryT = 2.8;
+  diaryCardEl.classList.remove("hidden");
+  setFx("Tagebuch-Eintrag & Krisenliste: Pegel −16"); refreshButtons();
+}
 function useMed(){
   if (!canAct() || uses.med <= 0) return;
   uses.med--; medSlowT = 6; dropLevel(45);
@@ -794,12 +830,13 @@ function useMed(){
 /* ================= Spielsteuerung ================= */
 function resetGame(){
   level = 0; hayat = 3; stageIdx = 0; stageT = 0; score = 0; attacks = 0;
-  spawnTimer = 2.5; kopfT = 0; kopfCD = 0; medSlowT = 0; catT = 0; attackT = 0;
-  cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0 };
-  uses = { kuehl:2, katzen:2, med:1 };
+  spawnTimer = 2.5; kopfT = 0; kopfCD = 0; medSlowT = 0; catT = 0; diaryT = 0; attackT = 0;
+  cds = { wasser:0, atem:0, schatten:0, nicken:0, kuehl:0, katzen:0, tagebuch:0 };
+  uses = { kuehl:2, katzen:2, tagebuch:2, med:1 };
   clearCards(); updateHearts(); setStage(0);
   levelValEl.textContent = "0 %"; levelBarEl.style.width = "0%"; scoreValEl.textContent = "0";
   catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
   attackFxEl.classList.add("hidden"); attackFxEl.classList.remove("on");
   wrapEl.classList.remove("attacking");
   setFx(""); refreshButtons();
@@ -822,6 +859,7 @@ function showStart(){
   $("winScreen").classList.add("hidden");
   $("overScreen").classList.add("hidden");
   catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
   attackFxEl.classList.add("hidden"); attackFxEl.classList.remove("on");
   wrapEl.classList.remove("attacking");
   $("startScreen").classList.remove("hidden");
@@ -833,6 +871,7 @@ function winGame(){
   $("winStats").innerHTML = "Punkte: <b>" + score + "</b> · Hayat übrig: <b>" + hayat + "</b> · Attacken: <b>" + attacks + "</b><br>Endpegel: <b>" + Math.round(level) + " %</b> · Ankommens-Bonus: <b>" + bonus + "</b>";
   hudEl.classList.add("hidden"); wrapEl.classList.add("hidden"); remEl.classList.add("hidden");
   catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
   $("winScreen").classList.remove("hidden");
 }
 function gameOver(){
@@ -840,6 +879,7 @@ function gameOver(){
   $("overStats").innerHTML = "Geschafft bis: <b>" + STAGES[stageIdx].name + "</b> · Punkte: <b>" + score + "</b> · Attacken: <b>" + attacks + "</b>";
   hudEl.classList.add("hidden"); wrapEl.classList.add("hidden"); remEl.classList.add("hidden");
   catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
   attackFxEl.classList.add("hidden"); attackFxEl.classList.remove("on");
   wrapEl.classList.remove("attacking");
   $("overScreen").classList.remove("hidden");
@@ -918,10 +958,10 @@ function applyMode(){
   document.body.classList.toggle("mode-keys", inputMode === "keys");
   $("startHint").textContent = (inputMode === "touch")
     ? "Steuerung: Gegenmittel-Buttons antippen"
-    : "Steuerung: Tasten 1–8 = Gegenmittel · P = Pause · Buttons gehen auch";
+    : "Steuerung: Tasten 1–9 = Gegenmittel · P = Pause · Buttons gehen auch";
   $("remedyHintText").textContent = (inputMode === "touch")
     ? "Gegenmittel antippen, sobald der Pegel steigt"
-    : "Tasten 1–8 oder Buttons – Gegenmittel, sobald der Pegel steigt";
+    : "Tasten 1–9 oder Buttons – Gegenmittel, sobald der Pegel steigt";
 }
 function setMode(m){ if (m !== inputMode){ inputMode = m; } applyMode(); }
 window.addEventListener("pointerdown", function(e){ setMode(e.pointerType === "mouse" ? "keys" : "touch"); }, true);
@@ -936,9 +976,9 @@ window.addEventListener("keydown", function(e){
     function(){ useSimple("atem", 6, 7, "Einmal tief durchatmen: Pegel −6"); },
     function(){ useSimple("schatten", 10, 16, "Kurz in den Schatten: Pegel −10"); },
     function(){ useSimple("nicken", 5, 9, "Kiez-Nicken erwidert: Pegel −5"); },
-    useKuehl, useKatzen, useMed];
+    useKuehl, useKatzen, useTagebuch, useMed];
   var n = parseInt(e.key, 10);
-  if (n >= 1 && n <= 8) order[n - 1]();
+  if (n >= 1 && n <= 9) order[n - 1]();
 }, true);
 
 /* ================= Bindungen & Start ================= */
@@ -956,6 +996,7 @@ $("btnSchatten").addEventListener("click", function(){ useSimple("schatten", 10,
 $("btnNicken").addEventListener("click", function(){ useSimple("nicken", 5, 9, "Kiez-Nicken erwidert: Pegel −5"); });
 $("btnKuehl").addEventListener("click", useKuehl);
 $("btnKatzen").addEventListener("click", useKatzen);
+$("btnTagebuch").addEventListener("click", useTagebuch);
 $("btnMed").addEventListener("click", useMed);
 
 buildRoute();

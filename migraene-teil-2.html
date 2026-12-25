@@ -6,135 +6,249 @@
 <title>Migräne als Migrant – Teil 2: Entscheidungen · Kanakesk Arcade</title>
 <meta name="description" content="Teil 2 des Kanakesk-Spiels: Ein ruhiges Entscheidungsspiel zwischen System, Familie und Kopfgewitter. Halte deinen Reiz- & Stresspegel unten und komm mit Hayat durch den Tag.">
 <style>
-@font-face{ font-family:'Poppins'; src:url('poppins-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
-@font-face{ font-family:'Poppins'; src:url('poppins-800.woff2') format('woff2'); font-weight:800; font-display:swap; }
-@font-face{ font-family:'Poppins'; src:url('poppins-900.woff2') format('woff2'); font-weight:900; font-display:swap; }
-@font-face{ font-family:'Roboto'; src:url('roboto-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
-@font-face{ font-family:'Roboto'; src:url('roboto-700.woff2') format('woff2'); font-weight:700; font-display:swap; }
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('poppins-600.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('poppins-700.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('poppins-800.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('poppins-900.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url('poppins-700-italic.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:900;font-display:swap;src:url('poppins-900-italic.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url('roboto-400.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-display:swap;src:url('roboto-500.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url('roboto-700.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:400;font-display:swap;src:url('roboto-400-italic.woff2') format('woff2');}
 :root{
-  --ink:#141519; --ink2:#1b1c22; --paper:#e9e5da; --paper-dim:#b9b3a4;
-  --red:#c22f27; --amber:#d9a441; --violet:#4F3CC9;
-  --sans:'Poppins', system-ui, sans-serif; --body:'Roboto', system-ui, sans-serif;
+  --ink:#141519; --ink-2:#1b1c22; --ink-3:#22232b;
+  --paper:#e9e5da; --paper-dim:#c9c2ae; --paper-mute:#a49e8d;
+  --stamp:#c22f27; --amber:#d9a441; --violet:#4F3CC9;
+  --sans:'Poppins', system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body:'Roboto', system-ui, Arial, sans-serif;
+  --mono:"Courier New", ui-monospace, Courier, monospace;
 }
 *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html,body{ height:100%; }
+html,body{height:100%;}
 body{
-  background:var(--ink); color:var(--paper); font-family:var(--body);
-  min-height:100dvh; display:flex; flex-direction:column; align-items:center;
-  padding:14px 12px 40px; position:relative; overflow-x:hidden;
+  margin:0; background:var(--ink); color:var(--paper);
+  font-family:var(--body); overflow-x:hidden;
 }
 body::after{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:60; opacity:.05;
-  background:repeating-linear-gradient(0deg, #000 0 1px, transparent 1px 3px);
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9990;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,0.045) 0 1px, transparent 1px 3px);
 }
-.filehead{
-  width:100%; max-width:860px; display:flex; justify-content:space-between; gap:10px;
-  font-family:var(--sans); font-weight:700; font-size:10.5px; letter-spacing:1.6px;
-  color:var(--paper-dim); text-transform:uppercase; padding:2px 2px 10px;
-}
-.filehead a{ color:var(--paper-dim); text-decoration:none; }
-.filehead a:hover{ color:var(--amber); }
-header{ text-align:center; max-width:860px; }
-.logo{ font-family:var(--sans); font-weight:900; font-size:clamp(30px, 6vw, 46px); letter-spacing:1px; line-height:1; }
-.logo .esk{ color:var(--red); font-style:italic; }
-.kicker{ font-family:var(--sans); font-weight:700; font-size:11px; letter-spacing:3.5px; color:var(--amber); text-transform:uppercase; margin-top:6px; }
-h1{ font-family:var(--sans); font-weight:800; font-size:clamp(21px, 4.4vw, 32px); margin-top:12px; line-height:1.15; }
-.sub{ color:var(--paper-dim); font-size:clamp(13.5px, 2.6vw, 15.5px); margin-top:6px; }
-main{ width:100%; max-width:860px; margin-top:16px; }
+.hidden{display:none !important;}
+button{font-family:inherit; cursor:pointer;}
+:focus-visible{outline:2px dashed rgba(233,229,218,0.75); outline-offset:3px;}
+
+/* ---------- Screens (Start / Ende) ---------- */
 .screen{
-  background:var(--ink2); border:1px solid #2c2e36; border-radius:10px;
-  padding:22px 18px 24px; text-align:center; box-shadow:0 14px 40px rgba(0,0,0,0.4);
+  position:fixed; inset:0; z-index:60;
+  display:flex; flex-direction:column; align-items:center; justify-content:safe center;
+  text-align:center; padding:64px 24px 40px;
+  background:radial-gradient(ellipse at center, rgba(27,28,34,0.94) 0%, rgba(20,21,25,0.99) 78%);
+  overflow-y:auto;
 }
-.screen p{ max-width:560px; margin:10px auto 0; line-height:1.55; font-size:15px; }
-.screen .small{ font-size:12.5px; color:var(--paper-dim); }
+.screen::before{
+  content:""; position:absolute; inset:10px; border:1px solid rgba(233,229,218,0.15); pointer-events:none;
+}
+.screen > *{flex-shrink:0;}
+.filehead{
+  position:absolute; top:10px; left:10px; right:10px;
+  display:flex; justify-content:space-between; gap:6px 14px; flex-wrap:nowrap;
+  padding:10px 16px; border-bottom:1px dashed rgba(233,229,218,0.28);
+  font-family:var(--mono); font-size:11px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--paper-mute); text-align:left;
+}
+.filehead b{color:var(--paper); font-weight:700;}
+.filehead span{white-space:nowrap;}
+.kicker{
+  color:var(--paper-mute); font-family:var(--mono); font-size:clamp(12px,2.5vw,15px);
+  font-weight:700; letter-spacing:6px; text-transform:uppercase; margin-bottom:12px;
+}
+.logo{
+  font-family:var(--sans); font-weight:900; letter-spacing:2px; line-height:1;
+  font-size:clamp(44px,11vw,84px); color:#fff; margin:0;
+}
+.logo .esk{color:var(--stamp); font-style:italic;}
+.gametitle{
+  font-family:var(--sans); font-weight:800; text-transform:uppercase;
+  font-size:clamp(21px,5.4vw,38px); letter-spacing:4px; margin:14px 0 0; color:var(--paper);
+}
+.partline{
+  font-family:var(--mono); font-size:clamp(13px,3vw,17px); letter-spacing:2px;
+  color:var(--amber); text-transform:uppercase; margin-top:10px;
+}
+.credit{color:var(--paper-mute); font-size:15px; margin-top:10px;}
+.hero-portrait{
+  width:104px; height:104px; border-radius:50%; object-fit:cover; margin-top:20px;
+  border:3px solid var(--stamp); box-shadow:0 0 0 2px var(--paper), 0 10px 30px rgba(0,0,0,0.5);
+}
+.instruction{
+  max-width:560px; font-size:clamp(14.5px,3.4vw,16.5px); line-height:1.6;
+  color:var(--paper); margin:20px 0 0;
+}
+.instruction + .instruction{margin-top:12px;}
+.instruction b{color:var(--amber);}
+.controls-hint{
+  margin-top:16px; font-family:var(--mono); font-size:12.5px; letter-spacing:1px; color:var(--paper-mute);
+  max-width:560px; line-height:1.6;
+}
+.bigbtn{
+  margin-top:24px; background:var(--paper); color:var(--ink); border:none; border-radius:4px;
+  font-family:var(--mono); font-weight:700; font-size:17px; letter-spacing:3px; text-transform:uppercase;
+  padding:16px 42px; box-shadow:0 6px 0 #8f8a7a; transition:transform .12s ease, box-shadow .12s ease, background-color .2s ease;
+}
+.bigbtn:hover{background:#fff; transform:translateY(1px); box-shadow:0 5px 0 #8f8a7a;}
+.bigbtn:active{transform:translateY(4px); box-shadow:0 2px 0 #8f8a7a;}
 .btn{
-  font-family:var(--sans); font-weight:800; letter-spacing:0.6px; cursor:pointer;
-  border:none; border-radius:7px; padding:14px 26px; font-size:16px; margin-top:20px;
-  background:var(--amber); color:#141519; box-shadow:0 5px 0 #9a742a; transition:transform .06s, box-shadow .06s;
+  margin-top:14px; background:var(--paper); color:var(--ink); border:none; border-radius:4px;
+  font-family:var(--mono); font-weight:700; font-size:14px; letter-spacing:2px; text-transform:uppercase;
+  padding:12px 26px; box-shadow:0 6px 0 #8f8a7a; transition:transform .12s ease, box-shadow .12s ease, background-color .2s ease;
 }
-.btn:active{ transform:translateY(3px); box-shadow:0 2px 0 #9a742a; }
-.btn.red{ background:var(--red); color:#fff; box-shadow:0 5px 0 #7e1d17; }
-.contact{ margin-top:18px; font-size:12.5px; color:var(--paper-dim); }
-.hidden{ display:none !important; }
+.btn:hover{background:#fff; transform:translateY(1px); box-shadow:0 5px 0 #8f8a7a;}
+.btn:active{transform:translateY(4px); box-shadow:0 2px 0 #8f8a7a;}
+.footerline{margin-top:26px; font-family:var(--mono); font-size:12px; letter-spacing:1px; color:var(--paper-mute);}
+.contactline{margin-top:6px; font-family:var(--mono); font-size:12px; letter-spacing:1px; color:var(--paper-mute);}
+.backlink{
+  margin-top:16px; color:var(--paper-dim); font-family:var(--mono); font-size:13px;
+  text-decoration:underline; text-underline-offset:4px;
+}
+#endTitle{
+  font-family:var(--sans); font-weight:800; text-transform:uppercase;
+  font-size:clamp(21px,5.4vw,38px); letter-spacing:4px; margin:14px 0 0; color:var(--paper);
+}
+.endmsg{max-width:520px; font-size:clamp(15px,3.6vw,17px); line-height:1.6; margin-top:14px;}
+.statsline{font-family:var(--mono); font-size:14px; letter-spacing:1px; color:var(--paper-dim); margin-top:14px; line-height:1.9;}
+
+/* ---------- HUD ---------- */
 #hud{
-  display:flex; align-items:center; gap:10px; background:#0d0e11; border:1px solid #2c2e36;
-  border-radius:8px; padding:9px 12px; font-family:var(--sans); font-weight:700; font-size:13px;
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:rgba(20,21,25,0.97); border-bottom:1px solid rgba(233,229,218,0.16);
+  padding:10px 14px; font-family:var(--mono);
 }
-#hudStage{ white-space:nowrap; }
-#barWrap{ flex:1; height:16px; background:#26272e; border-radius:8px; overflow:hidden; border:1px solid #3a3b44; }
-#barFill{ height:100%; width:0%; background:linear-gradient(90deg, #d9a441, #c22f27); transition:width .35s ease; }
-#hudPct{ min-width:44px; text-align:right; }
-#hudHearts{ color:var(--red); letter-spacing:2px; font-size:15px; white-space:nowrap; }
-#hudPts{ color:var(--amber); white-space:nowrap; }
-.hbtn{
-  font-family:var(--sans); font-weight:700; font-size:12px; cursor:pointer; white-space:nowrap;
-  background:#26272e; color:var(--paper); border:1px solid #3a3b44; border-radius:6px; padding:6px 10px;
+#hud .hud-left{display:flex; align-items:center; gap:8px; min-width:0;}
+#hud .hud-label{font-size:10px; letter-spacing:2px; color:var(--paper-mute); text-transform:uppercase;}
+#hudHearts{font-size:16px; letter-spacing:2px; color:var(--stamp); white-space:nowrap;}
+#hudStage{
+  font-size:clamp(11px,3vw,14px); font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; flex:1;
 }
-.hbtn[aria-pressed="true"]{ background:var(--amber); color:#141519; border-color:var(--amber); }
-#stageBox{ margin-top:14px; background:var(--ink2); border:1px solid #2c2e36; border-radius:10px; padding:18px 16px 20px; box-shadow:0 14px 40px rgba(0,0,0,0.4); }
-#portraitRow{ display:flex; gap:14px; align-items:flex-start; }
-#portrait{ width:92px; height:92px; object-fit:cover; border-radius:8px; border:2px solid #3a3b44; flex:none; background:#26272e; }
-#sceneText h2{ font-family:var(--sans); font-weight:800; font-size:clamp(18px, 3.6vw, 23px); line-height:1.2; text-align:left; }
-#sceneText p{ margin-top:7px; line-height:1.55; font-size:15px; color:var(--paper); text-align:left; }
-#faceRow{ margin-top:10px; display:flex; align-items:center; gap:10px; }
-#faceRow .fname{ font-size:12px; color:var(--paper-dim); font-family:var(--sans); font-weight:700; letter-spacing:1px; text-transform:uppercase; }
-#choices{ margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+#hud .hud-right{display:flex; align-items:center; gap:8px;}
+.hudbtn{
+  background:transparent; border:1px solid rgba(233,229,218,0.55); color:var(--paper);
+  border-radius:3px; padding:7px 12px; font-family:var(--mono); font-size:12px;
+  letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;
+}
+.hudbtn[aria-pressed="true"]{background:var(--amber); border-color:var(--amber); color:var(--ink); font-weight:700;}
+
+/* ---------- Spielfeld ---------- */
+#wrap{
+  max-width:1060px; margin:0 auto; padding:118px 16px 190px;
+}
+#levelBox{
+  background:var(--ink-2); border:1px solid rgba(233,229,218,0.16); border-radius:6px;
+  padding:12px 16px 14px;
+}
+#levelHead{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+#levelLabel{font-family:var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--paper-mute);}
+#hudPct{font-family:var(--mono); font-size:15px; font-weight:700; color:var(--paper);}
+#barWrap{
+  margin-top:8px; height:16px; border-radius:8px; background:#0d0e11;
+  border:1px solid rgba(233,229,218,0.22); overflow:hidden;
+}
+#barFill{
+  height:100%; width:0%; border-radius:8px;
+  background:linear-gradient(90deg, #7d9b5a 0%, var(--amber) 55%, var(--stamp) 88%);
+  transition:width .35s ease;
+}
+#scoreLine{margin-top:10px; font-family:var(--mono); font-size:12px; letter-spacing:1.5px; color:var(--paper-mute); text-transform:uppercase;}
+#scoreLine #hudPts{color:var(--amber); font-weight:700;}
+
+#stageBox{
+  position:relative; margin-top:16px; background:var(--ink-2);
+  border:1px solid rgba(233,229,218,0.16); border-radius:6px;
+  padding:18px;
+}
+#portraitRow{display:flex; gap:16px; align-items:flex-start;}
+#portrait{
+  width:86px; height:86px; border-radius:50%; object-fit:cover; flex:none;
+  border:3px solid var(--stamp); box-shadow:0 0 0 2px var(--paper);
+}
+#sceneTitle{font-family:var(--sans); font-weight:800; font-size:clamp(20px,4.6vw,28px); margin:0; line-height:1.15;}
+#sceneBody{margin:8px 0 0; font-size:14.5px; line-height:1.55; color:var(--paper-dim);}
+#faceRow{margin-top:12px; display:flex; align-items:center; gap:10px;}
+#faceRow .fname{font-family:var(--mono); font-size:10.5px; letter-spacing:2px; color:var(--amber); text-transform:uppercase;}
+#choices{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
 .choice{
   font-family:var(--body); font-size:15px; text-align:left; cursor:pointer; line-height:1.45;
-  background:#26272e; color:var(--paper); border:1px solid #3a3b44; border-left:4px solid var(--amber);
-  border-radius:8px; padding:13px 14px; transition:border-color .15s, background .15s;
+  background:#101116; color:var(--paper); border:1px solid rgba(233,229,218,0.28); border-left:4px solid var(--amber);
+  border-radius:5px; padding:12px 14px; transition:border-color .15s, background .15s;
 }
-.choice:hover, .choice:focus-visible{ background:#2e2f38; border-color:#55565f; border-left-color:var(--amber); outline:none; }
-.choice:disabled{ opacity:.45; cursor:default; }
+.choice:hover, .choice:focus-visible{background:#17181d; border-color:rgba(233,229,218,0.5); border-left-color:var(--amber); outline:none;}
+.choice:disabled{opacity:.45; cursor:default;}
 #resultBox{
-  margin-top:16px; background:#101216; border:1px dashed #4a4b55; border-radius:8px; padding:14px;
+  margin-top:16px; background:#101116; border:1px dashed rgba(233,229,218,0.35); border-radius:5px; padding:14px;
   font-size:14.5px; line-height:1.55; text-align:left;
 }
-#resultBox .delta{ font-family:var(--sans); font-weight:800; }
-#resultBox .delta.up{ color:var(--red); }
-#resultBox .delta.down{ color:#7fc97f; }
-#resultBox .pts{ color:var(--amber); font-family:var(--sans); font-weight:700; }
-#nextBtn{ margin-top:12px; }
-#remedies{ margin-top:14px; }
-#remedies .rtitle{ font-family:var(--sans); font-weight:700; font-size:11px; letter-spacing:2.5px; color:var(--paper-dim); text-transform:uppercase; margin-bottom:8px; }
-#remedyGrid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+#resultBox .delta{font-family:var(--sans); font-weight:800;}
+#resultBox .delta.up{color:#ff8d84;}
+#resultBox .delta.down{color:#7fc97f;}
+#resultBox .pts{color:var(--amber); font-family:var(--sans); font-weight:700;}
+#nextBtn{margin-top:12px;}
+
+/* Gegenmittel-Leiste */
+#remedies{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:rgba(20,21,25,0.98); border-top:1px solid rgba(233,229,218,0.16);
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+#remediesInner{max-width:1060px; margin:0 auto;}
+#remedyHint{
+  font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  color:var(--paper-mute); text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; gap:10px;
+}
+#remedyHint .fx{color:var(--amber); text-transform:none; letter-spacing:0; font-size:12px; text-align:right;}
+#remedyGrid{display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;}
 .rbtn{
-  font-family:var(--sans); cursor:pointer; background:#26272e; color:var(--paper);
-  border:1px solid #3a3b44; border-radius:8px; padding:9px 6px 8px; text-align:center; line-height:1.25;
+  position:relative; background:var(--ink-3); color:var(--paper);
+  border:1px solid rgba(217,164,65,0.55); border-radius:5px;
+  padding:9px 8px 8px; text-align:left; min-height:58px;
+  transition:transform .1s ease, background-color .2s ease, opacity .2s ease;
 }
-.rbtn .rname{ display:block; font-weight:700; font-size:13px; }
-.rbtn .rsub{ display:block; font-size:10.5px; color:var(--amber); margin-top:2px; font-weight:700; }
+.rbtn:hover{background:#2a2b34;}
+.rbtn:active{transform:translateY(1px);}
+.rbtn .rname{font-family:var(--sans); font-weight:700; font-size:13px; line-height:1.2; display:block;}
+.rbtn .rsub{font-size:11px; color:var(--amber); display:block; margin-top:3px; line-height:1.3;}
 .rbtn .rkey{
-  display:inline-block; font-size:9.5px; font-weight:800; color:#141519; background:var(--paper-dim);
-  border-radius:3px; padding:0 4px; margin-bottom:3px;
+  position:absolute; top:5px; right:6px; font-family:var(--mono); font-size:10px;
+  border:1px solid rgba(233,229,218,0.4); border-radius:3px; padding:0 4px; color:var(--paper-dim);
 }
-.rbtn:disabled{ opacity:.38; cursor:default; }
-.rbtn.active{ border-color:var(--amber); box-shadow:0 0 0 1px var(--amber) inset; }
-.rbtn:not(:disabled):active{ transform:translateY(1px); }
-#fx{
-  margin-top:12px; min-height:22px; text-align:center; font-family:var(--sans); font-weight:700;
-  font-size:14px; color:var(--amber);
-}
+.rbtn.active{ background:rgba(217,164,65,0.22); border-color:var(--amber); }
+.rbtn:disabled{opacity:0.42; cursor:not-allowed; transform:none;}
+.rbtn.emergency{border-color:var(--stamp); background:rgba(194,47,39,0.14);}
+.rbtn.emergency .rsub{color:#ff8d84;}
+
+/* Overlays: Attacke / Katzen-Moment / Tagebuch */
 #vig{ position:fixed; inset:0; pointer-events:none; z-index:40; opacity:0; transition:opacity .5s;
   background:radial-gradient(ellipse at center, transparent 42%, rgba(10,0,0,0.55) 100%); }
 #attackFx{
-  position:fixed; inset:0; z-index:55; display:flex; align-items:center; justify-content:center;
+  position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
   background:rgba(20,5,5,0.45); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
   box-shadow:inset 0 0 140px rgba(194,47,39,0.5);
 }
 #attackFx .abox{
-  background:var(--ink2); border:1px solid var(--red); border-radius:10px; padding:24px 22px;
+  background:var(--ink-2); border:1px solid var(--stamp); border-radius:6px; padding:24px 22px;
   text-align:center; max-width:330px; margin:0 16px;
 }
-#attackFx h2{ font-family:var(--sans); font-weight:900; color:var(--red); font-size:24px; }
+#attackFx h2{ font-family:var(--sans); font-weight:900; color:var(--stamp); font-size:24px; }
 #attackFx p{ margin-top:8px; line-height:1.5; font-size:14.5px; }
 #catCard, #diaryCard{
-  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:56;
-  background:var(--ink2); border:1px solid var(--amber); border-radius:10px; padding:14px;
-  width:min(320px, 86vw); text-align:center; box-shadow:0 20px 60px rgba(0,0,0,0.6);
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:85;
+  background:var(--ink-2); border:1px solid var(--amber); border-radius:8px; padding:14px;
+  width:min(320px, 86vw); text-align:center; box-shadow:0 18px 50px rgba(0,0,0,0.6);
 }
-#catCard img{ width:100%; border-radius:6px; display:block; }
-#catCard p, #diaryCard p{ margin-top:10px; font-size:13.5px; line-height:1.5; }
+#catCard img{ width:100%; border-radius:5px; display:block; }
+#catCard p, #diaryCard p{ margin:10px 0 2px; font-size:14px; line-height:1.5; }
+#catCard p b, #diaryCard p b{ color:var(--amber); }
 #diaryCard .cover{
   background:#f4efe4; border-radius:5px; width:178px; margin:0 auto; padding:20px 14px 14px;
   aspect-ratio:155/220; display:flex; flex-direction:column; align-items:center; text-align:center;
@@ -147,57 +261,77 @@ main{ width:100%; max-width:860px; margin-top:16px; }
 #diaryCard .cov-sub{ font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#141519; line-height:1.35; }
 #diaryCard .cov-sub2{ font-family:var(--sans); font-size:8.5px; color:#141519; margin-top:5px; }
 #diaryCard .cov-brand{ font-family:var(--sans); font-size:7.5px; letter-spacing:3.5px; color:#141519; margin-top:auto; }
+
+/* Pause */
 #pauseOverlay{
-  position:fixed; inset:0; z-index:57; background:rgba(10,10,12,0.82);
-  display:flex; align-items:center; justify-content:center;
+  position:fixed; inset:0; z-index:200; display:flex; flex-direction:column;
+  align-items:center; justify-content:safe center; text-align:center;
+  background:rgba(20,21,25,0.95); padding:28px; overflow-y:auto;
 }
-#pauseOverlay .pbox{ background:var(--ink2); border:1px solid #3a3b44; border-radius:10px; padding:26px 24px; text-align:center; width:min(320px, 88vw); }
-#pauseOverlay h2{ font-family:var(--sans); font-weight:900; font-size:24px; }
-#pauseOverlay .btn{ display:block; width:100%; margin-top:14px; }
-footer{ margin-top:26px; text-align:center; color:var(--paper-dim); font-size:12px; max-width:860px; line-height:1.6; }
+#pauseOverlay .pbox{ text-align:center; width:min(340px, 88vw); }
+#pauseOverlay h2{
+  font-family:var(--mono); font-size:clamp(28px,7vw,44px); font-weight:700; letter-spacing:6px; text-transform:uppercase;
+}
+#pauseOverlay .pbox p{ margin-top:20px; font-size:clamp(15px,3.4vw,18px); color:var(--paper-dim); line-height:1.6; }
+#pauseOverlay .btn{ display:inline-block; margin-top:24px; }
+.exitlink{
+  display:inline-block; margin-top:26px; color:var(--paper); font-family:var(--mono); font-size:14px;
+  letter-spacing:1px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; background:none; border:none;
+}
+
+footer{
+  max-width:1060px; margin:0 auto; text-align:center; color:var(--paper-mute);
+  font-family:var(--mono); font-size:12px; letter-spacing:1px; line-height:1.7;
+  padding:4px 16px 250px;
+}
 footer a{ color:var(--paper-dim); }
-@media (max-width: 560px){
-  #remedyGrid{ grid-template-columns:repeat(4, 1fr); }
-  #portrait{ width:74px; height:74px; }
-  #hud{ font-size:12px; gap:7px; padding:8px 9px; }
-  #hudPts{ display:none; }
-  .filehead{ font-size:9px; letter-spacing:1px; }
+
+@media (max-width: 720px){
+  #wrap{padding:108px 10px 210px;}
+  #portrait{width:64px; height:64px;}
+  #hudStage{font-size:11px; letter-spacing:0.5px;}
+  #hud .hud-label{display:none;}
+  .hudbtn{padding:6px 8px; font-size:11px;}
+  #remedyGrid{grid-template-columns:repeat(4, 1fr); gap:6px;}
+  .rbtn{min-height:56px; padding:7px 6px 6px;}
+  .rbtn .rname{font-size:11.5px;}
+  .rbtn .rsub{font-size:10px;}
+  .filehead{font-size:9px; letter-spacing:0.5px; padding:8px 10px; gap:4px 8px;}
+  .screen{padding-top:56px;}
+  footer{padding-bottom:230px;}
+}
+@media (max-width: 380px){
+  .filehead{font-size:8.5px; letter-spacing:0; padding:8px 6px;}
 }
 </style>
 </head>
 <body>
-<div class="filehead">
-  <span>Az.: Arcade-011</span>
-  <span><a href="index.html">&larr; Zur Akten-&Uuml;bersicht</a></span>
-  <span>Teil 2 von 2</span>
-</div>
-<header>
-  <div class="logo">KANAK<span class="esk">ESK</span></div>
-  <div class="kicker">Der Podcast &middot; Arcade</div>
-  <h1>Migr&auml;ne als Migrant &ndash; Teil 2: Entscheidungen</h1>
-  <p class="sub">Zwischen System, Familie und Kopfgewitter</p>
-</header>
-<main>
-  <section class="screen" id="startScreen">
-    <p><b>Ein ruhiges Entscheidungsspiel.</b> Ein Tag voller Termine, Blicke, Bescheide und Schleifen &ndash; und dein Kopf mittendrin. Triff deine Entscheidungen Szene f&uuml;r Szene: Grenze ziehen, wegl&auml;cheln, abwarten oder Humor &ndash; jede Wahl bewegt deinen <b>Reiz- &amp; Stresspegel</b>.</p>
-    <p>Steigt der Pegel auf <b>100&nbsp;%</b>, kommt die Migr&auml;ne-Attacke: <b>1&nbsp;Hayat weg</b>, der Pegel sinkt auf 55&nbsp;%. Schaff alle 9 Szenen mit mindestens <b>1&nbsp;Hayat</b>. Gegenmittel wie das <b>KANAKESK-Tagebuch</b> helfen dir unterwegs.</p>
-    <p class="small" id="startHintTouch">Steuerung: Tippe deine Antwort an &ndash; Gegenmittel jederzeit unten antippen.</p>
-    <p class="small hidden" id="startHintKeys">Steuerung: Tasten 1&ndash;3 = Antwort w&auml;hlen &middot; Tasten 1&ndash;8 in der Gegenmittel-Leiste (mit Alt) &middot; P = Pause &middot; Buttons gehen auch</p>
-    <button class="btn" id="startBtn" type="button">&#9654; Durch den Tag</button>
-    <p class="contact">Fragen oder Ideen zum Spiel? Schreib an kanakesk(at)walidmalik.de</p>
-  </section>
 
-  <section id="gameUI" class="hidden">
-    <div id="hud">
-      <span id="hudStage">Szene 1/9</span>
-      <div id="barWrap"><div id="barFill"></div></div>
-      <span id="hudPct">0 %</span>
+<!-- ================= HUD + Spielfeld + Gegenmittel ================= -->
+<section id="gameUI" class="hidden">
+  <div id="hud">
+    <div class="hud-left">
+      <span class="hud-label">Hayat</span>
       <span id="hudHearts" title="Hayat">&#10084;&#10084;&#10084;</span>
-      <span id="hudPts">&#9733; 0</span>
-      <button class="hbtn" id="soundBtn" type="button" aria-pressed="false">Ton: AUS</button>
-      <button class="hbtn" id="pauseBtn" type="button">Pause</button>
     </div>
-    <div id="stageBox">
+    <div id="hudStage">Szene 1/9</div>
+    <div class="hud-right">
+      <button class="hudbtn" id="soundBtn" type="button" aria-pressed="false">Ton: AUS</button>
+      <button class="hudbtn" id="pauseBtn" type="button">II Pause</button>
+    </div>
+  </div>
+
+  <main id="wrap">
+    <section id="levelBox" aria-label="Reiz- und Stresspegel">
+      <div id="levelHead">
+        <span id="levelLabel">Reiz- &amp; Stresspegel</span>
+        <span id="hudPct">0 %</span>
+      </div>
+      <div id="barWrap"><div id="barFill"></div></div>
+      <div id="scoreLine">Punkte: <span id="hudPts">&#9733; 0</span></div>
+    </section>
+
+    <section id="stageBox">
       <div id="portraitRow">
         <img id="portrait" src="protagonist-1.jpg" alt="Walid – besorgt">
         <div id="sceneText">
@@ -212,59 +346,90 @@ footer a{ color:var(--paper-dim); }
         <div style="margin-top:6px;"><span class="delta" id="resultDelta"></span> <span class="pts" id="resultPts"></span></div>
         <button class="btn" id="nextBtn" type="button">Weiter &rarr;</button>
       </div>
-    </div>
-    <div id="remedies">
-      <div class="rtitle">Gegenmittel &ndash; jederzeit nutzbar</div>
+    </section>
+  </main>
+
+  <div id="remedies">
+    <div id="remediesInner">
+      <div id="remedyHint">
+        <span>Gegenmittel &ndash; jederzeit nutzbar</span>
+        <span class="fx" id="fx" aria-live="polite"></span>
+      </div>
       <div id="remedyGrid">
-        <button class="rbtn" id="btnKopf" type="button">
+      <button class="rbtn" id="btnKopf" type="button">
           <span class="rkey">1</span><span class="rname">&#127911; Kopfh&ouml;rer</span>
           <span class="rsub">Anstiege halbiert, 25 Sek.</span>
         </button>
-        <button class="rbtn" id="btnWasser" type="button">
+      <button class="rbtn" id="btnWasser" type="button">
           <span class="rkey">2</span><span class="rname">&#128167; Wasser</span>
           <span class="rsub">Pegel &minus;8</span>
         </button>
-        <button class="rbtn" id="btnAtem" type="button">
+      <button class="rbtn" id="btnAtem" type="button">
           <span class="rkey">3</span><span class="rname">&#127788;&#65038; Durchatmen</span>
           <span class="rsub">Pegel &minus;6</span>
         </button>
-        <button class="rbtn" id="btnDattel" type="button">
+      <button class="rbtn" id="btnDattel" type="button">
           <span class="rkey">4</span><span class="rname">&#127796; Dattel essen</span>
           <span class="rsub">Pegel &minus;10</span>
         </button>
-        <button class="rbtn" id="btnKuehl" type="button">
+      <button class="rbtn" id="btnKuehl" type="button">
           <span class="rkey">5</span><span class="rname">&#129482; K&uuml;hlmaske</span>
           <span class="rsub">Pegel &minus;18 &middot; noch 2&times;</span>
         </button>
-        <button class="rbtn" id="btnKatzen" type="button">
+      <button class="rbtn" id="btnKatzen" type="button">
           <span class="rkey">6</span><span class="rname">&#128049; Katzen-Moment</span>
           <span class="rsub">Pegel &minus;22 &middot; noch 1&times;</span>
         </button>
-        <button class="rbtn" id="btnTagebuch" type="button">
+      <button class="rbtn" id="btnTagebuch" type="button">
           <span class="rkey">7</span><span class="rname">&#128214; KANAKESK-Tagebuch</span>
           <span class="rsub">Pegel &minus;16 &middot; noch 2&times;</span>
         </button>
-        <button class="rbtn" id="btnMed" type="button">
+      <button class="rbtn emergency" id="btnMed" type="button">
           <span class="rkey">8</span><span class="rname">&#128138; Medikament</span>
           <span class="rsub">Pegel &minus;45 &middot; noch 1&times;</span>
         </button>
       </div>
-      <div id="fx" aria-live="polite"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="screen hidden" id="endScreen">
-    <h2 id="endTitle" style="font-family:var(--sans); font-weight:900; font-size:26px;"></h2>
-    <p id="endText"></p>
-    <p class="small" id="endStats"></p>
-    <button class="btn" id="againBtn" type="button">&#8635; Nochmal spielen</button>
-    <p style="margin-top:14px;"><a href="index.html" style="color:var(--amber); font-family:var(--sans); font-weight:700;">&larr; Zur&uuml;ck zur Arcade-&Uuml;bersicht</a></p>
-  </section>
-</main>
+<!-- ================= Startbildschirm ================= -->
+<div class="screen" id="startScreen">
+  <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: MG-11 / Entscheidungen</span><span>Blatt 1 von 1</span></div>
+  <div class="kicker">Der Podcast</div>
+  <h1 class="logo"><span class="kanak">KANAK</span><span class="esk">ESK</span></h1>
+  <div class="gametitle">Migr&auml;ne als Migrant</div>
+  <div class="partline">Teil 2: Entscheidungen</div>
+  <div class="credit">Zwischen System, Familie und Kopfgewitter</div>
+  <img class="hero-portrait" src="protagonist-1.jpg" alt="Walid Malik">
+  <p class="instruction"><b>Ein ruhiges Entscheidungsspiel.</b> Ein Tag voller Termine, Blicke, Bescheide und Schleifen &ndash; und dein Kopf mittendrin. Triff deine Entscheidungen Szene f&uuml;r Szene: Grenze ziehen, wegl&auml;cheln, abwarten oder Humor &ndash; jede Wahl bewegt deinen <b>Reiz- &amp; Stresspegel</b>.</p>
+  <p class="instruction">Steigt der Pegel auf <b>100&nbsp;%</b>, kommt die Migr&auml;ne-Attacke: <b>1&nbsp;Hayat weg</b>, der Pegel sinkt auf 55&nbsp;%. Schaff alle 9 Szenen mit mindestens <b>1&nbsp;Hayat</b>. Gegenmittel wie das <b>KANAKESK-Tagebuch</b> helfen dir unterwegs.</p>
+  <p class="controls-hint" id="startHintTouch">Steuerung: Tippe deine Antwort an &ndash; Gegenmittel jederzeit unten antippen.</p>
+  <p class="controls-hint hidden" id="startHintKeys">Steuerung: Tasten 1&ndash;3 = Antwort w&auml;hlen &middot; Tasten 1&ndash;8 in der Gegenmittel-Leiste (mit Alt) &middot; P = Pause &middot; Buttons gehen auch</p>
+  <button class="bigbtn" id="startBtn" type="button">&#9654; Durch den Tag</button>
+  <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
+  <div class="contactline">Fragen oder Ideen zum Spiel? Schreib an kanakesk(at)walidmalik.de</div>
+  <a class="backlink" href="index.html">&larr; Zur&uuml;ck zur Arcade</a>
+</div>
+
+<!-- ================= Endbildschirm ================= -->
+<div class="screen hidden" id="endScreen">
+  <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: MG-11 / Entscheidungen</span><span>Blatt 1 von 1</span></div>
+  <div class="kicker">Der Podcast</div>
+  <div class="logo"><span class="kanak">KANAK</span><span class="esk">ESK</span></div>
+  <h2 id="endTitle"></h2>
+  <p class="endmsg" id="endText"></p>
+  <p class="statsline" id="endStats"></p>
+  <button class="bigbtn" id="againBtn" type="button">&#8635; Nochmal spielen</button>
+  <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
+  <a class="backlink" href="index.html">&larr; Zur&uuml;ck zur Arcade-&Uuml;bersicht</a>
+</div>
+
 <footer>
-  Ein fiktives, satirisches Spiel aus der Kanakesk-Arcade. Keine echten Personen, Beh&ouml;rden oder Parteien.<br>
+Ein fiktives, satirisches Spiel aus der Kanakesk-Arcade. Keine echten Personen, Beh&ouml;rden oder Parteien.<br>
   Teil der <a href="index.html">Kanakesk Arcade</a> &middot; <a href="https://walidmalik.de/impressum/">Impressum</a> &middot; <a href="https://walidmalik.de/datenschutz/">Datenschutz</a>
 </footer>
+
 <div id="vig"></div>
 <div id="attackFx" class="hidden">
   <div class="abox">
@@ -290,9 +455,10 @@ footer a{ color:var(--paper-dim); }
 <div id="pauseOverlay" class="hidden">
   <div class="pbox">
     <h2>Pause</h2>
-    <p style="color:var(--paper-dim); font-size:14px; margin-top:6px;">Der Tag wartet kurz. Er kann warten.</p>
+    <p>Der Tag wartet kurz. Er kann warten.</p>
     <button class="btn" id="resumeBtn" type="button">Weiter</button>
-    <button class="btn red" id="quitBtn" type="button">Beenden</button>
+    <br>
+    <button class="exitlink" id="quitBtn" type="button">Beenden</button>
   </div>
 </div>
 <script>

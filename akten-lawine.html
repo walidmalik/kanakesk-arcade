@@ -555,7 +555,7 @@
       score += 75;
       slowUntil = elapsed + 4;
       trayFlash[ti] = 0.35;
-      addFloater(item.x, trayTop() - 26, "+75 · Eintrag ins Tagebuch 📖", "#d9a441");
+      addFloater(item.x, trayTop() - 26, "+75 · Eintrag ins KANAKESK-Tagebuch 📖", "#d9a441");
     } else if (ti === item.tray) {
       score += 50;
       correctCount++;
@@ -758,13 +758,16 @@
       ctx.fillStyle = "#141519";
       ctx.font = "900 10px system-ui, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText("KANAK", 5, -bh / 2 + 16);
+      ctx.fillText("KANAK", 5, -bh / 2 + 13);
       ctx.fillStyle = "#4F3CC9";
-      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 24, 30, 2.5);
+      ctx.font = "italic 900 10px system-ui, sans-serif";
+      ctx.fillText("ESK", 5, -bh / 2 + 24);
+      ctx.font = "900 10px system-ui, sans-serif";
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 31, 30, 2.5);
       ctx.fillStyle = "#141519";
-      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 34, 34, 3);
-      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 42, 34, 3);
-      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 50, 22, 3);
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 40, 34, 3);
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 48, 34, 3);
+      ctx.fillRect(-bw / 2 + 14, -bh / 2 + 56, 22, 3);
     } else {
       // folder card
       var w = item.w, h = item.h;

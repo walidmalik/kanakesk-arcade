@@ -388,7 +388,7 @@
         Sprüche schweben auf dich zu. Triff die <b>eine starke Antwort</b>,
         bevor die Blase dich erreicht – für jeden Widerspruch gibt es <b>+100 Punkte</b>.<br>
         Falsche Antwort oder zu langsam? Kostet ein Hayat.<br>
-        ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat &nbsp;·&nbsp; 📖 Tagebuch antippen: +75
+        ☕ Chai antippen: +50 &nbsp;·&nbsp; 🐱 Nasha &amp; Layla antippen: +100 und +1 Hayat &nbsp;·&nbsp; 📖 KANAKESK-Tagebuch antippen: +75
       </p>
       <div class="hayat-note">Hayat heißt Leben.</div>
       <p class="controls-hint">Steuerung: Maus oder Finger – tippe auf die richtige Antwort<span class="kbhint" style="display:none"> &nbsp;·&nbsp; Pause: P</span></p>
@@ -670,7 +670,7 @@ function collectFloater() {
     flash = { text: "+50 ☕", color: "#c9c2ae", t: 0, ttl: 0.8 };
   } else if (floater.kind === "diary") {
     score += 75;
-    flash = { text: "+75 📖 Eintrag ins Tagebuch", color: "#d9a441", t: 0, ttl: 0.9 };
+    flash = { text: "+75 📖 Eintrag ins KANAKESK-Tagebuch", color: "#d9a441", t: 0, ttl: 0.9 };
   } else {
     score += 100;
     if (hayat < 3) hayat++;
@@ -821,20 +821,23 @@ function drawFloater(f) {
     ctx.fillStyle = "#141519";
     ctx.font = "900 10px system-ui, sans-serif";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText("KANAK", f.x + 5, y - 16);
+    ctx.fillText("KANAK", f.x + 5, y - 19);
     ctx.fillStyle = "#4F3CC9";
-    ctx.fillRect(f.x - 10, y - 8, 26, 2.4);
+    ctx.font = "italic 900 10px system-ui, sans-serif";
+    ctx.fillText("ESK", f.x + 5, y - 8);
+    ctx.font = "900 10px system-ui, sans-serif";
+    ctx.fillRect(f.x - 10, y + 0, 26, 2.4);
     ctx.fillStyle = "#141519";
-    ctx.fillRect(f.x - 10, y + 1, 28, 3);
-    ctx.fillRect(f.x - 10, y + 9, 28, 3);
-    ctx.fillRect(f.x - 10, y + 17, 18, 3);
+    ctx.fillRect(f.x - 10, y + 8, 28, 3);
+    ctx.fillRect(f.x - 10, y + 16, 28, 3);
+    ctx.fillRect(f.x - 10, y + 24, 18, 3);
     ctx.restore();
     ctx.strokeStyle = "#d9a441"; ctx.lineWidth = 2;
     ctx.strokeRect(f.x - 23, y - 31, 46, 62);
     ctx.fillStyle = "#e9e5da";
     ctx.font = "700 13px 'IBM Plex Mono', ui-monospace, 'Courier New', monospace";
     ctx.textAlign = "center";
-    ctx.fillText("Tagebuch", f.x, y + 47);
+    ctx.fillText("KANAKESK-Tagebuch", f.x, y + 47);
     ctx.textAlign = "left";
   } else {
     var img = (f.kind === "nasha") ? nashaImg : laylaImg;

@@ -350,7 +350,7 @@ h1.title { font-size: clamp(38px, 12vw, 80px); }
     <div class="credit">von Walid Malik</div>
     <p class="instruction">Das Formular scrollt endlos nach oben. Beantworte jedes Feld <b>richtig</b>, bevor es die rote
        <b>Abgabefrist</b> überschreitet – sonst knallt der Stempel. ☕ Chai gibt +50,
-       Nasha &amp; Layla geben +100 und +1 Hayat, das Tagebuch +75.</p>
+       Nasha &amp; Layla geben +100 und +1 Hayat, das KANAKESK-Tagebuch +75.</p>
     <p class="hayat-note">Hayat heißt Leben.</p>
     <p class="controls-hint">Steuerung: Antwort antippen<span class="kbhint" style="display:none"> · Pause mit P</span></p>
     <button class="bigbtn" id="startBtn">▶ Antrag starten</button>
@@ -527,7 +527,7 @@ function spawnBonus(){
     el.innerHTML = '<div class="bk"><div class="bk-top">Hayat heißt Leben</div><div class="bk-title">KANAK<i>ESK</i></div><div class="bk-line"></div><div class="bk-brand">WALIDITY Studio</div></div>';
     var tag3 = document.createElement("div");
     tag3.className = "tag";
-    tag3.textContent = "TAGEBUCH";
+    tag3.textContent = "KANAKESK";
     el.appendChild(tag3);
   } else {
     var cup = document.createElement("div");
@@ -550,7 +550,7 @@ function spawnBonus(){
       flash("+100 · +1 Hayat ❤", "#d9a441");
     } else if (item.kind === "diary") {
       score += 75;
-      flash("+75 · Eintrag ins Tagebuch 📖", "#d9a441");
+      flash("+75 · Eintrag ins KANAKESK-Tagebuch 📖", "#d9a441");
     } else {
       score += 50;
       flash("+50 · Chai ☕", "#c22f27");

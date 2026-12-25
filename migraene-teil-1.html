@@ -411,7 +411,7 @@ body.mode-touch .rkey{display:none;}
         <span class="rsub">Pegel −18 · noch 2×</span>
       </button>
       <button class="rbtn" id="btnTagebuch" type="button">
-        <span class="rkey">7</span><span class="rname">📖 Tagebuch-Eintrag</span>
+        <span class="rkey">7</span><span class="rname">📖 KANAKESK-Tagebuch</span>
         <span class="rsub">Pegel −16 · noch 2×</span>
       </button>
       <button class="rbtn emergency" id="btnMed" type="button">
@@ -462,7 +462,7 @@ body.mode-touch .rkey{display:none;}
   <p class="instruction">
     Feierabend in Mitte – aber der Weg nach Hause ist voller Reize: Quietschen, Glotzen, Baustellen, Kontrollen.
     Halte deinen <span class="hl">Reiz- &amp; Stresspegel unter 100 %</span>, sonst kostet dich eine Migräne-Attacke
-    1 Hayat. Nutze deine Gegenmittel – vom Kopfhörer über den Katzen-Moment bis zum Tagebuch-Eintrag.
+    1 Hayat. Nutze deine Gegenmittel – vom Kopfhörer über den Katzen-Moment bis zum KANAKESK-Tagebuch.
     <span class="hl">Komm mit mindestens 1 Hayat zuhause an.</span>
   </p>
   <p class="controls-hint" id="startHint">Steuerung: Gegenmittel-Buttons antippen</p>
@@ -821,7 +821,7 @@ function useTagebuch(){
   if (!canAct() || uses.tagebuch <= 0 || cds.tagebuch > 0) return;
   uses.tagebuch--; cds.tagebuch = 4; dropLevel(16); diaryT = 2.8;
   diaryCardEl.classList.remove("hidden");
-  setFx("Tagebuch-Eintrag & Krisenliste: Pegel −16"); refreshButtons();
+  setFx("KANAKESK-Tagebuch & Krisenliste: Pegel −16"); refreshButtons();
 }
 function useMed(){
   if (!canAct() || uses.med <= 0) return;

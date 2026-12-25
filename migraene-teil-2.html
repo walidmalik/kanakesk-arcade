@@ -241,7 +241,7 @@ footer a{ color:var(--paper-dim); }
           <span class="rsub">Pegel &minus;22 &middot; noch 1&times;</span>
         </button>
         <button class="rbtn" id="btnTagebuch" type="button">
-          <span class="rkey">7</span><span class="rname">&#128214; Tagebuch-Eintrag</span>
+          <span class="rkey">7</span><span class="rname">&#128214; KANAKESK-Tagebuch</span>
           <span class="rsub">Pegel &minus;16 &middot; noch 2&times;</span>
         </button>
         <button class="rbtn" id="btnMed" type="button">
@@ -649,7 +649,7 @@ $("btnTagebuch").addEventListener("click", function(){
   uses.tagebuch -= 1; applyDelta(-16); freezeT = Math.max(freezeT, 3);
   $("diaryCard").classList.remove("hidden");
   setTimeout(function(){ $("diaryCard").classList.add("hidden"); }, 2800);
-  fxMsg("Tagebuch-Eintrag: Pegel \u221216"); refreshButtons();
+  fxMsg("KANAKESK-Tagebuch: Pegel \u221216"); refreshButtons();
 });
 $("btnMed").addEventListener("click", function(){
   if (!running || paused || uses.med <= 0) return;

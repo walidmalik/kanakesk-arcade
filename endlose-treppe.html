@@ -422,7 +422,14 @@ function rand(a, b) { return a + Math.random() * (b - a); }
 function makePlatform(y, isBase) {
   const d = diff();
   const w = isBase ? W : rand(lerp(96, 74, d), lerp(138, 104, d));
-  const x = isBase ? 0 : rand(4, Math.max(8, W - w - 4));
+  let x = isBase ? 0 : rand(4, Math.max(8, W - w - 4));
+  if (!isBase && platforms && platforms.length) {
+    // keep the new platform's center within jump reach (±260 px) of the previous platform's center
+    const prev = platforms[platforms.length - 1];
+    const prevC = prev.x + prev.w / 2;
+    const c = Math.max(prevC - 260, Math.min(prevC + 260, x + w / 2));
+    x = Math.max(4, Math.min(Math.max(4, W - w - 4), c - w / 2));
+  }
   const p = { x: x, y: y, w: w, h: 15 };
   // items: cats rarer than chai; cats alternate Nasha/Layla
   if (!isBase) {

@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Die kanakeske Fahrt im ICE · KANAKESK Arcade</title>
+<meta name="description" content="Ein Kanakesk-Spiel von Walid Malik: Von Berlin nach Frankfurt - durch Sachsen-Anhalt. Erst der Gang zum Platz 47, dann sechs kanakeske Szenen zwischen Blicke, Doppelstandards und Power-Kontern.">
+<style>
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('poppins-600.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('poppins-700.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:800;font-display:swap;src:url('poppins-800.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:900;font-display:swap;src:url('poppins-900.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url('poppins-700-italic.woff2') format('woff2');}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:900;font-display:swap;src:url('poppins-900-italic.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:400;font-display:swap;src:url('roboto-400.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:500;font-display:swap;src:url('roboto-500.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:700;font-display:swap;src:url('roboto-700.woff2') format('woff2');}
+@font-face{font-family:'Roboto';font-style:italic;font-weight:400;font-display:swap;src:url('roboto-400-italic.woff2') format('woff2');}
+:root{
+  --ink:#141519; --ink-2:#1b1c22; --ink-3:#22232b;
+  --paper:#e9e5da; --paper-dim:#c9c2ae; --paper-mute:#a49e8d;
+  --stamp:#c22f27; --amber:#d9a441;
+  --sans:'Poppins', system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --body:'Roboto', system-ui, Arial, sans-serif;
+  --mono:"Courier New", ui-monospace, Courier, monospace;
+}
+html,body{height:100%;}
+body{
+  margin:0; background:var(--ink); color:var(--paper);
+  font-family:var(--body); overflow-x:hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9990;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,0.045) 0 1px, transparent 1px 3px);
+}
+.hidden{display:none !important;}
+button{font-family:inherit; cursor:pointer;}
+:focus-visible{outline:2px dashed rgba(233,229,218,0.75); outline-offset:3px;}
+
+/* ---------- Screens (Start / Ende) ---------- */
+.screen{
+  position:fixed; inset:0; z-index:60;
+  display:flex; flex-direction:column; align-items:center; justify-content:safe center;
+  text-align:center; padding:64px 24px 40px;
+  background:radial-gradient(ellipse at center, rgba(27,28,34,0.94) 0%, rgba(20,21,25,0.99) 78%);
+  overflow-y:auto;
+}
+.screen::before{
+  content:""; position:absolute; inset:10px; border:1px solid rgba(233,229,218,0.15); pointer-events:none;
+}
+.filehead{
+  position:absolute; top:10px; left:10px; right:10px;
+  display:flex; justify-content:space-between; gap:6px 14px; flex-wrap:nowrap;
+  padding:10px 16px; border-bottom:1px dashed rgba(233,229,218,0.28);
+  font-family:var(--mono); font-size:11px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--paper-mute); text-align:left;
+}
+.filehead b{color:var(--paper); font-weight:700;}
+.filehead span{white-space:nowrap;}
+.kicker{
+  color:var(--paper-mute); font-family:var(--mono); font-size:clamp(12px,2.5vw,15px);
+  font-weight:700; letter-spacing:6px; text-transform:uppercase; margin-bottom:12px;
+}
+.logo{
+  font-family:var(--sans); font-weight:900; letter-spacing:2px; line-height:1;
+  font-size:clamp(44px,11vw,84px); color:#fff; margin:0;
+}
+.logo .esk{color:var(--stamp); font-style:italic;}
+.gametitle{
+  font-family:var(--sans); font-weight:800; text-transform:uppercase;
+  font-size:clamp(19px,5vw,36px); letter-spacing:3px; margin:14px 0 0; color:var(--paper);
+}
+.partline{
+  font-family:var(--mono); font-size:clamp(13px,3vw,17px); letter-spacing:2px;
+  color:var(--amber); text-transform:uppercase; margin-top:10px;
+}
+.credit{color:var(--paper-mute); font-size:15px; margin-top:10px;}
+.hero-portrait{
+  width:104px; height:104px; border-radius:50%; object-fit:cover; margin-top:20px;
+  border:3px solid var(--stamp); box-shadow:0 0 0 2px var(--paper), 0 10px 30px rgba(0,0,0,0.5);
+}
+.instruction{
+  max-width:560px; font-size:clamp(14.5px,3.4vw,16.5px); line-height:1.6;
+  color:var(--paper); margin:20px 0 0;
+}
+.instruction .hl{color:var(--amber); font-weight:700;}
+.controls-hint{
+  margin-top:16px; font-family:var(--mono); font-size:12.5px; letter-spacing:1px; color:var(--paper-mute);
+}
+.bigbtn{
+  margin-top:24px; background:var(--paper); color:var(--ink); border:none; border-radius:4px;
+  font-family:var(--mono); font-weight:700; font-size:17px; letter-spacing:3px; text-transform:uppercase;
+  padding:16px 42px; box-shadow:0 6px 0 #8f8a7a; transition:transform .12s ease, box-shadow .12s ease, background-color .2s ease;
+}
+.bigbtn:hover{background:#fff; transform:translateY(1px); box-shadow:0 5px 0 #8f8a7a;}
+.bigbtn:active{transform:translateY(4px); box-shadow:0 2px 0 #8f8a7a;}
+.footerline{margin-top:26px; font-family:var(--mono); font-size:12px; letter-spacing:1px; color:var(--paper-mute);}
+.contactline{margin-top:6px; font-family:var(--mono); font-size:12px; letter-spacing:1px; color:var(--paper-mute);}
+.backlink{
+  margin-top:16px; color:var(--paper-dim); font-family:var(--mono); font-size:13px;
+  text-decoration:underline; text-underline-offset:4px;
+}
+.hinweisbox{
+  margin:30px auto 34px; max-width:560px; text-align:left;
+  background:#1b1c22; border:1px solid rgba(233,229,218,.25); border-inline-start:3px solid var(--amber);
+  border-radius:8px; padding:14px 16px;
+  font-size:.85rem; line-height:1.65; color:var(--paper-mute);
+}
+.endmsg{max-width:520px; font-size:clamp(15px,3.6vw,17px); line-height:1.6; margin-top:14px;}
+.statsline{font-family:var(--mono); font-size:14px; letter-spacing:1px; color:var(--paper-dim); margin-top:14px; line-height:1.9;}
+.statsline b{color:var(--amber);}
+.powerlist{max-width:520px; margin-top:10px; font-size:13.5px; line-height:1.7; color:var(--paper-dim);}
+.powerlist b{color:var(--paper);}
+
+/* ---------- HUD ---------- */
+#hud{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  background:rgba(20,21,25,0.97); border-bottom:1px solid rgba(233,229,218,0.16);
+  padding:10px 14px; font-family:var(--mono);
+}
+#hud .hud-left{display:flex; align-items:center; gap:8px; min-width:0;}
+#hud .hud-label{font-size:10px; letter-spacing:2px; color:var(--paper-mute); text-transform:uppercase;}
+#hearts{font-size:16px; letter-spacing:2px; color:var(--stamp); white-space:nowrap;}
+#hearts .off{color:rgba(233,229,218,0.22);}
+#hudStage{
+  font-size:clamp(11px,3vw,14px); font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:center; flex:1;
+}
+#hud .hud-right{display:flex; align-items:center; gap:8px;}
+.hudbtn{
+  background:transparent; border:1px solid rgba(233,229,218,0.55); color:var(--paper);
+  border-radius:3px; padding:7px 12px; font-family:var(--mono); font-size:12px;
+  letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap;
+}
+.hudbtn[aria-pressed="true"]{background:var(--amber); border-color:var(--amber); color:var(--ink); font-weight:700;}
+
+/* ---------- Spielfeld ---------- */
+#wrap{
+  max-width:1060px; margin:0 auto; padding:118px 16px 210px;
+  transition:filter .9s ease;
+}
+#wrap.attacking{filter:blur(3px) saturate(0.75);}
+#levelBox{
+  background:var(--ink-2); border:1px solid rgba(233,229,218,0.16); border-radius:6px;
+  padding:12px 16px 14px;
+}
+#levelHead{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+#levelLabel{font-family:var(--mono); font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--paper-mute);}
+#levelVal{font-family:var(--mono); font-size:15px; font-weight:700; color:var(--paper);}
+#levelBarOuter{
+  margin-top:8px; height:16px; border-radius:8px; background:#0d0e11;
+  border:1px solid rgba(233,229,218,0.22); overflow:hidden;
+}
+#levelBar{
+  height:100%; width:0%; border-radius:8px;
+  background:linear-gradient(90deg, #7d9b5a 0%, var(--amber) 55%, var(--stamp) 88%);
+  transition:width .35s ease;
+}
+#route{
+  display:flex; justify-content:space-between; gap:2px; margin-top:14px;
+}
+.route-stop{flex:1; text-align:center; min-width:0;}
+.route-dot{
+  width:14px; height:14px; border-radius:50%; margin:0 auto;
+  border:2px solid rgba(233,229,218,0.4); background:var(--ink-3);
+}
+.route-stop.done .route-dot{background:var(--amber); border-color:var(--amber);}
+.route-stop.now .route-dot{background:var(--stamp); border-color:var(--paper); box-shadow:0 0 0 3px rgba(194,47,39,0.35);}
+.route-name{
+  margin-top:5px; font-family:var(--mono); font-size:9.5px; letter-spacing:0.5px;
+  color:var(--paper-mute); text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.route-stop.now .route-name{color:var(--paper); font-weight:700;}
+#scoreLine{margin-top:12px; font-family:var(--mono); font-size:12px; letter-spacing:1.5px; color:var(--paper-mute); text-transform:uppercase;}
+#scoreLine b{color:var(--paper);}
+
+.phasebox{
+  margin-top:16px; background:var(--ink-2);
+  border:1px solid rgba(233,229,218,0.16); border-radius:6px;
+  padding:18px;
+}
+.phase-kicker{font-family:var(--mono); font-size:10.5px; letter-spacing:2px; color:var(--amber); text-transform:uppercase;}
+.phase-title{font-family:var(--sans); font-weight:800; font-size:clamp(20px,4.6vw,28px); margin:4px 0 0; line-height:1.15;}
+.phase-text{margin:8px 0 0; font-size:14.5px; line-height:1.55; color:var(--paper-dim); max-width:560px;}
+
+/* ---------- Phase 1: Der Gang ---------- */
+#gangBox{
+  position:relative; margin-top:16px; height:min(430px, 46vh); min-height:300px;
+  border:1px solid rgba(233,229,218,0.22); border-radius:6px; overflow:hidden;
+  background:
+    linear-gradient(90deg, #101116 0%, #1b1c22 18%, #26272e 50%, #1b1c22 82%, #101116 100%);
+  touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#gangBox::before{
+  content:""; position:absolute; left:50%; top:0; bottom:0; width:34%;
+  transform:translateX(-50%);
+  background:linear-gradient(180deg, rgba(233,229,218,0.05), rgba(233,229,218,0.015));
+  border-left:1px dashed rgba(233,229,218,0.13); border-right:1px dashed rgba(233,229,218,0.13);
+}
+#gangSign{
+  position:absolute; top:12px; left:50%; transform:translateX(-50%); z-index:4;
+  font-family:var(--mono); font-size:12px; letter-spacing:2px; text-transform:uppercase;
+  color:var(--ink); background:var(--amber); border-radius:3px; padding:5px 12px; white-space:nowrap;
+  box-shadow:0 4px 14px rgba(0,0,0,0.5);
+}
+.gangrow{
+  position:absolute; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-start;
+  padding:0 4%; pointer-events:none; will-change:transform, top;
+}
+.seatpair{display:flex; gap:6px;}
+.seat{
+  width:52px; height:58px; border-radius:9px 9px 5px 5px; position:relative;
+  background:linear-gradient(180deg, #2c2e38, #1d1e25);
+  border:1px solid rgba(233,229,218,0.18);
+  box-shadow:inset 0 8px 0 rgba(233,229,218,0.05);
+}
+.seat .face{position:absolute; left:50%; top:4px; transform:translateX(-50%); width:34px; height:34px; transition:transform .35s ease, filter .35s ease;}
+.seat .face svg{width:100%; height:100%; display:block;}
+.seat.checking .face{transform:translateX(-50%) scale(1.22) rotate(-7deg); filter:drop-shadow(0 0 7px rgba(194,47,39,0.85));}
+.seat.target{
+  border-color:var(--amber); box-shadow:0 0 0 2px rgba(217,164,65,0.55), inset 0 8px 0 rgba(233,229,218,0.06);
+}
+.seat .seatno{
+  position:absolute; left:0; right:0; bottom:3px; text-align:center;
+  font-family:var(--mono); font-size:9px; letter-spacing:1px; color:var(--amber);
+}
+#player{
+  position:absolute; left:50%; bottom:6%; transform:translateX(-50%); z-index:6;
+  width:76px; text-align:center; pointer-events:none;
+}
+#playerFace{
+  width:56px; height:56px; border-radius:50%; object-fit:cover; display:block; margin:0 auto;
+  border:3px solid var(--stamp); box-shadow:0 0 0 2px var(--paper), 0 8px 20px rgba(0,0,0,0.55);
+  background:var(--ink-3);
+}
+#playerBody{
+  width:46px; height:38px; margin:-5px auto 0; position:relative; z-index:-1;
+  background:linear-gradient(180deg, #33343f, #1d1e25);
+  border:1px solid rgba(233,229,218,0.25); border-radius:13px 13px 6px 6px;
+}
+#playerBody::after{
+  content:""; position:absolute; left:50%; top:5px; transform:translateX(-50%);
+  width:16px; height:16px; border-radius:3px; background:var(--stamp); opacity:0.85;
+}
+#player.walking #playerFace{animation:bob .42s ease-in-out infinite alternate;}
+@keyframes bob{from{transform:translateY(0);} to{transform:translateY(-4px);}}
+#glotzBadge{
+  position:absolute; z-index:7; max-width:35%; min-width:110px;
+  background:#101116; border:1px solid rgba(233,229,218,0.3); border-left:4px solid var(--stamp);
+  border-radius:5px; padding:8px 10px; font-size:12px; line-height:1.4; color:var(--paper);
+  box-shadow:0 8px 22px rgba(0,0,0,0.5); transform:rotate(-1.6deg);
+}
+#glotzBadge b{color:#ff8d84; display:block; font-family:var(--sans); font-size:12.5px;}
+#gangProgOuter{height:5px; background:#0d0e11; border-radius:3px; margin-top:12px; overflow:hidden;}
+#gangProg{height:100%; width:0%; background:var(--paper-dim); transition:width .2s linear;}
+#gangControls{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+#fwdBtn{
+  flex:1 1 220px; background:var(--paper); color:var(--ink); border:none; border-radius:4px;
+  font-family:var(--mono); font-weight:700; font-size:15px; letter-spacing:2px; text-transform:uppercase;
+  padding:15px 18px; box-shadow:0 5px 0 #8f8a7a; touch-action:none; user-select:none; -webkit-user-select:none;
+}
+#fwdBtn:active, #fwdBtn.held{background:#fff; transform:translateY(3px); box-shadow:0 2px 0 #8f8a7a;}
+#kopfHochBtn{
+  flex:0 1 auto; background:var(--ink-3); color:var(--amber); border:1px solid var(--amber); border-radius:4px;
+  font-family:var(--mono); font-weight:700; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; padding:15px 16px;
+}
+#kopfHochBtn:disabled{opacity:0.4; cursor:not-allowed;}
+#gangHint{margin-top:10px; font-family:var(--mono); font-size:12px; letter-spacing:1px; color:var(--paper-mute);}
+
+/* ---------- Phase 2: Die Fahrt ---------- */
+#seatScene{margin-top:14px;}
+#seatScene svg{width:100%; max-width:560px; height:auto; display:block;}
+#portraitRow{display:flex; gap:16px; align-items:flex-start; margin-top:14px;}
+#portrait{
+  width:86px; height:86px; border-radius:50%; object-fit:cover; flex:none;
+  border:3px solid var(--stamp); box-shadow:0 0 0 2px var(--paper);
+}
+#sceneTitle{font-family:var(--sans); font-weight:800; font-size:clamp(20px,4.6vw,28px); margin:0; line-height:1.15;}
+#sceneBody{margin:8px 0 0; font-size:14.5px; line-height:1.55; color:var(--paper-dim);}
+#faceRow{margin-top:12px; display:flex; align-items:center; gap:10px;}
+#sceneFace svg{width:52px; height:52px; display:block;}
+#faceRow .fname{font-family:var(--mono); font-size:10.5px; letter-spacing:2px; color:var(--amber); text-transform:uppercase;}
+#choices{margin-top:16px; display:flex; flex-direction:column; gap:10px;}
+.choice{
+  font-family:var(--body); font-size:15px; text-align:left; cursor:pointer; line-height:1.45;
+  background:#101116; color:var(--paper); border:1px solid rgba(233,229,218,0.28); border-left:4px solid var(--amber);
+  border-radius:5px; padding:12px 14px; transition:border-color .15s, background .15s;
+}
+.choice:hover, .choice:focus-visible{background:#17181d; border-color:rgba(233,229,218,0.5); border-left-color:var(--amber); outline:none;}
+.choice:disabled{opacity:.45; cursor:default;}
+.choice .power-tag{
+  display:inline-block; font-family:var(--mono); font-size:10px; font-weight:700; letter-spacing:1.5px;
+  color:var(--ink); background:var(--amber); border-radius:3px; padding:1px 6px; margin-right:8px;
+  text-transform:uppercase; vertical-align:2px;
+}
+#resultBox{
+  margin-top:16px; background:#101116; border:1px dashed rgba(233,229,218,0.35); border-radius:5px; padding:14px;
+  font-size:14.5px; line-height:1.55; text-align:left;
+}
+#resultBox .delta{font-family:var(--sans); font-weight:800;}
+#resultBox .delta.up{color:#ff8d84;}
+#resultBox .delta.down{color:#7fc97f;}
+#resultBox .pts{color:var(--amber); font-family:var(--sans); font-weight:700;}
+#nextBtn{margin-top:12px;}
+
+/* Gegenmittel-Leiste */
+#remedies{
+  position:fixed; left:0; right:0; bottom:0; z-index:50;
+  background:rgba(20,21,25,0.98); border-top:1px solid rgba(233,229,218,0.16);
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+#remediesInner{max-width:1060px; margin:0 auto;}
+#remedyHint{
+  font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  color:var(--paper-mute); text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between; gap:10px;
+}
+#remedyHint .fx{color:var(--amber); text-transform:none; letter-spacing:0; font-size:12px; text-align:right;}
+#remedyGrid{display:grid; grid-template-columns:repeat(6, 1fr); gap:8px;}
+.rbtn{
+  grid-column:span 2; position:relative; background:var(--ink-3); color:var(--paper);
+  border:1px solid rgba(217,164,65,0.55); border-radius:5px;
+  padding:9px 8px 8px; text-align:left; min-height:58px;
+  transition:transform .1s ease, background-color .2s ease, opacity .2s ease;
+}
+.rbtn.wide{grid-column:span 3;}
+.rbtn:hover{background:#2a2b34;}
+.rbtn:active{transform:translateY(1px);}
+.rbtn .rname{font-family:var(--sans); font-weight:700; font-size:13px; line-height:1.2; display:block;}
+.rbtn .rsub{font-size:11px; color:var(--amber); display:block; margin-top:3px; line-height:1.3;}
+.rbtn .rkey{
+  position:absolute; top:5px; right:6px; font-family:var(--mono); font-size:10px;
+  border:1px solid rgba(233,229,218,0.4); border-radius:3px; padding:0 4px; color:var(--paper-dim);
+}
+.rbtn.active{ background:rgba(217,164,65,0.22); border-color:var(--amber); }
+.rbtn:disabled{opacity:0.42; cursor:not-allowed; transform:none;}
+body.mode-touch .rkey{display:none;}
+
+/* Overlays: Jetlag-Überlauf / Katzen-Moment / Tagebuch / Toast */
+#vig{ position:fixed; inset:0; pointer-events:none; z-index:40; opacity:0; transition:opacity .5s;
+  background:radial-gradient(ellipse at center, transparent 42%, rgba(10,0,0,0.55) 100%); }
+#attackFx{
+  position:fixed; inset:0; z-index:80; display:flex; align-items:center; justify-content:center;
+  background:rgba(20,5,5,0.45); backdrop-filter:blur(5px); -webkit-backdrop-filter:blur(5px);
+  box-shadow:inset 0 0 140px rgba(194,47,39,0.5);
+}
+#attackFx .abox{
+  background:var(--ink-2); border:1px solid var(--stamp); border-radius:6px; padding:24px 22px;
+  text-align:center; max-width:330px; margin:0 16px;
+}
+#attackFx h2{ font-family:var(--sans); font-weight:900; color:var(--stamp); font-size:24px; margin:0;}
+#attackFx p{ margin:8px 0 0; line-height:1.5; font-size:14.5px; }
+#catCard, #diaryCard{
+  position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:85;
+  background:var(--ink-2); border:1px solid var(--amber); border-radius:8px; padding:14px;
+  width:min(320px, 86vw); text-align:center; box-shadow:0 18px 50px rgba(0,0,0,0.6);
+}
+#catCard img{ width:100%; border-radius:5px; display:block; }
+#catCard p, #diaryCard p{ margin:10px 0 2px; font-size:14px; line-height:1.5; }
+#catCard p b, #diaryCard p b{ color:var(--amber); }
+#diaryCard .cover{
+  background:#f4efe4; border-radius:5px; width:178px; margin:0 auto; padding:20px 14px 14px;
+  aspect-ratio:155/220; display:flex; flex-direction:column; align-items:center; text-align:center;
+  box-shadow:0 6px 22px rgba(0,0,0,0.45);
+}
+#diaryCard .cov-top{ font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#4F3CC9; margin-bottom:auto; }
+#diaryCard .cov-title{ font-family:var(--sans); font-weight:900; font-size:27px; letter-spacing:0.5px; color:#141519; line-height:1; }
+#diaryCard .cov-title i{ color:#4F3CC9; font-style:italic; }
+#diaryCard .cov-line{ width:44px; height:2px; background:#4F3CC9; margin:9px 0; }
+#diaryCard .cov-sub{ font-family:Georgia, 'Times New Roman', serif; font-style:italic; font-size:11.5px; color:#141519; line-height:1.35; }
+#diaryCard .cov-sub2{ font-family:var(--sans); font-size:8.5px; color:#141519; margin-top:5px; }
+#diaryCard .cov-brand{ font-family:var(--sans); font-size:7.5px; letter-spacing:3.5px; color:#141519; margin-top:auto; }
+#toast{
+  position:fixed; left:50%; bottom:196px; transform:translateX(-50%); z-index:70;
+  background:var(--paper); color:var(--ink); font-family:var(--mono); font-weight:700;
+  font-size:13px; letter-spacing:1px; padding:9px 18px; border-radius:4px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.5); opacity:0; transition:opacity .35s ease; pointer-events:none;
+  text-align:center; max-width:88vw;
+}
+#toast.on{opacity:1;}
+
+/* Pause */
+#pauseOverlay{
+  position:fixed; inset:0; z-index:200; display:flex; flex-direction:column;
+  align-items:center; justify-content:safe center; text-align:center;
+  background:rgba(20,21,25,0.95); padding:28px; overflow-y:auto;
+}
+#pauseOverlay .pbox{ text-align:center; width:min(340px, 88vw); }
+#pauseOverlay h2{
+  font-family:var(--mono); font-size:clamp(28px,7vw,44px); font-weight:700; letter-spacing:6px; text-transform:uppercase; margin:0;
+}
+#pauseOverlay .pbox p{ margin-top:20px; font-size:clamp(15px,3.4vw,18px); color:var(--paper-dim); line-height:1.6; }
+#pauseOverlay .btn{ display:inline-block; margin-top:24px; }
+.exitlink{
+  display:inline-block; margin-top:26px; color:var(--paper); font-family:var(--mono); font-size:14px;
+  letter-spacing:1px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; background:none; border:none;
+}
+
+@media (max-width: 720px){
+  #wrap{padding:108px 10px 220px;}
+  #portrait{width:64px; height:64px;}
+  #hudStage{font-size:11px; letter-spacing:0.5px;}
+  #hud .hud-label{display:none;}
+  .hudbtn{padding:6px 8px; font-size:11px;}
+  .seat{width:40px; height:46px;}
+  .seat .face{width:27px; height:27px;}
+  #player{width:64px;}
+  #playerFace{width:46px; height:46px;}
+  #playerBody{width:38px; height:32px;}
+  #remedyGrid{gap:6px;}
+  .rbtn{min-height:56px; padding:7px 6px 6px;}
+  .rbtn .rname{font-size:11.5px;}
+  .rbtn .rsub{font-size:10px;}
+  #toast{bottom:216px;}
+  .filehead{font-size:9px; letter-spacing:0.5px; padding:8px 10px; gap:4px 8px;}
+  .screen{padding-top:56px;}
+}
+@media (max-width: 380px){
+  .filehead{font-size:8.5px; letter-spacing:0; padding:8px 6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HUD ================= -->
+<div id="hud" class="hidden">
+  <div class="hud-left">
+    <span class="hud-label">Hayat</span>
+    <span id="hearts" aria-label="Hayat: 3 von 3">♥♥♥</span>
+  </div>
+  <div id="hudStage">Der Gang</div>
+  <div class="hud-right">
+    <button class="hudbtn" id="soundBtn" type="button" aria-pressed="false">Ton: Aus</button>
+    <button class="hudbtn" id="pauseBtn" type="button">II Pause</button>
+  </div>
+</div>
+
+<!-- ================= Spielfeld ================= -->
+<main id="wrap" class="hidden">
+  <section id="levelBox" aria-label="Jetlag-Leiste">
+    <div id="levelHead">
+      <span id="levelLabel">Jetlag-Leiste · Berlin → Frankfurt</span>
+      <span id="levelVal">0 %</span>
+    </div>
+    <div id="levelBarOuter"><div id="levelBar"></div></div>
+    <div id="route" aria-hidden="true"></div>
+    <div id="scoreLine">Punkte: <b id="scoreVal">0</b> · Hayat heißt Leben.</div>
+  </section>
+
+  <!-- Phase 1 -->
+  <section class="phasebox" id="gangArea">
+    <div class="phase-kicker">Phase 1 · Der Gang</div>
+    <h2 class="phase-title">Ab durch den Wagen</h2>
+    <p class="phase-text">Einsteigen, durchatmen, los: Dein reservierter <b>Platz 47</b> wartet am anderen Ende des Wagens.
+      Geh den Gang entlang – und an den Blicken vorbei, die unterwegs auf dich warten.</p>
+    <div id="gangBox">
+      <div id="gangSign">↓ Platz 47</div>
+      <div id="rows"></div>
+      <div id="player"><img id="playerFace" src="protagonist-1.jpg" alt="Walid Malik"><div id="playerBody"></div></div>
+      <div id="glotzBadge" class="hidden"><b>👀 Glotz-Alarm</b><span id="glotzText"></span></div>
+    </div>
+    <div id="gangProgOuter"><div id="gangProg"></div></div>
+    <div id="gangControls">
+      <button id="fwdBtn" type="button">▲ Halten: Weitergehen</button>
+      <button id="kopfHochBtn" type="button">💪 Kopf hoch · 1×</button>
+    </div>
+    <div id="gangHint">Knopf gedrückt halten oder in den Gang tippen und halten.</div>
+  </section>
+
+  <!-- Phase 2 -->
+  <section class="phasebox hidden" id="fahrtArea">
+    <div class="phase-kicker">Phase 2 · Die Fahrt</div>
+    <h2 class="phase-title">Platz 47 – angekommen, fast</h2>
+    <div id="seatScene" aria-hidden="true"></div>
+    <div id="portraitRow">
+      <img id="portrait" src="protagonist-1.jpg" alt="Walid Malik">
+      <div id="sceneText">
+        <h2 id="sceneTitle"></h2>
+        <p id="sceneBody"></p>
+        <div id="faceRow"><span id="sceneFace"></span><span class="fname" id="sceneFaceName"></span></div>
+      </div>
+    </div>
+    <div id="choices"></div>
+    <div id="resultBox" class="hidden">
+      <span id="resultText"></span>
+      <div style="margin-top:6px;"><span class="delta" id="resultDelta"></span> <span class="pts" id="resultPts"></span></div>
+      <button class="bigbtn" id="nextBtn" type="button" style="margin-top:12px; padding:12px 28px; font-size:14px;">Weiter →</button>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Gegenmittel ================= -->
+<div id="remedies" class="hidden">
+  <div id="remediesInner">
+    <div id="remedyHint">
+      <span id="remedyHintText">Gegenmittel antippen, sobald der Jetlag steigt</span>
+      <span class="fx" id="fxLine"></span>
+    </div>
+    <div id="remedyGrid">
+      <button class="rbtn" id="btnKopf" type="button">
+        <span class="rkey">1</span><span class="rname">🎧 Kopfhörer</span>
+        <span class="rsub">Anstiege halbiert, 25 Sek.</span>
+      </button>
+      <button class="rbtn" id="btnChai" type="button">
+        <span class="rkey">2</span><span class="rname">🍵 Chai</span>
+        <span class="rsub">Jetlag −10 · noch 3×</span>
+      </button>
+      <button class="rbtn" id="btnAtem" type="button">
+        <span class="rkey">3</span><span class="rname">🌬️ Durchatmen</span>
+        <span class="rsub">Jetlag −6</span>
+      </button>
+      <button class="rbtn wide" id="btnKatzen" type="button">
+        <span class="rkey">4</span><span class="rname">🐱 Nasha-&amp;-Layla-Foto</span>
+        <span class="rsub">Jetlag −18 · noch 2×</span>
+      </button>
+      <button class="rbtn wide" id="btnTagebuch" type="button">
+        <span class="rkey">5</span><span class="rname">📖 KANAKESK-Tagebuch</span>
+        <span class="rsub">Jetlag −16 · noch 2×</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Overlays ================= -->
+<div id="vig"></div>
+<div id="attackFx" class="hidden">
+  <div class="abox">
+    <h2>Jetlag bei 100 %</h2>
+    <p>Zu viel auf einmal: Blicke, Sprüche, Doppelstandards. <b>1 Hayat verloren</b> – der Pegel sinkt auf 50 %. Kurz durchatmen. Die Fahrt geht weiter.</p>
+  </div>
+</div>
+
+<div id="catCard" class="hidden">
+  <img src="nasha-layla.jpg" alt="Nasha und Layla, Walids Katzen">
+  <p><b>Nasha &amp; Layla.</b><br>Ein Foto, zwei ruhige Katzen, null Misstrauen. Der Jetlag sinkt.</p>
+</div>
+
+<div id="diaryCard" class="hidden">
+  <div class="cover" role="img" aria-label="Cover des Kanakesk-Tagebuchs">
+    <div class="cov-top">Hayat heißt Leben</div>
+    <div class="cov-title">KANAK<i>ESK</i></div>
+    <div class="cov-line"></div>
+    <div class="cov-sub">Mein Reflexions- &amp; Empowerment-Tagebuch</div>
+    <div class="cov-sub2">Zum Schreiben, Skizzieren und Kraftschöpfen</div>
+    <div class="cov-brand">WALIDITY Studio</div>
+  </div>
+  <p><b>Ein Eintrag. Ein Atemzug.</b><br>Du schreibst die Szene ins KANAKESK-Tagebuch – aus Ohnmacht wird Material.</p>
+</div>
+<div id="toast" class="hidden"></div>
+
+<div id="pauseOverlay" class="hidden">
+  <div class="pbox">
+    <h2>Pause</h2>
+    <p>Der Zug fährt weiter – dein Jetlag nicht. Kurze Rast auf offener Strecke.</p>
+    <button class="bigbtn btn" id="resumeBtn" type="button">▶ Weiter</button>
+    <br>
+    <button class="exitlink" id="quitBtn" type="button">Spiel beenden</button>
+  </div>
+</div>
+
+<!-- ================= Startbildschirm ================= -->
+<div class="screen" id="startScreen">
+  <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: ICE-12 / Fernfahrt</span><span>Blatt 1 von 1</span></div>
+  <div class="kicker">Der Podcast</div>
+  <h1 class="logo"><span class="kanak">KANAK</span><span class="esk">ESK</span></h1>
+  <div class="gametitle">Die kanakeske Fahrt im ICE</div>
+  <div class="partline">Von Berlin nach Frankfurt - durch Sachsen-Anhalt</div>
+  <div class="credit">Ein fiktiver Schnellzug, ein reservierter Platz, sechs Szenen · von Walid Malik</div>
+  <img class="hero-portrait" src="protagonist-1.jpg" alt="Walid Malik">
+  <p class="instruction">
+    Berlin Hauptbahnhof, Gleis irgendwo: Du steigst ein und läufst den Gang entlang zu deinem <span class="hl">Platz 47</span> –
+    vorbei an Blicken, die einen Tick zu lange dauern. Danach: sechs Szenen zwischen Taschen, Telefonaten und Kontrollen.
+    Halte deinen <span class="hl">Jetlag unter 100 %</span> – bei 100 % kostet dich die Erschöpfung 1 Hayat, und der Pegel sinkt auf 50 %.
+    <span class="hl">Komm mit mindestens 1 Hayat in Frankfurt an.</span>
+  </p>
+  <p class="instruction">
+    Kurzer Hinweis vor Abfahrt: Das hier ist eine <span class="hl">fiktionalisierte Szene</span>, inspiriert von Alltagserfahrungen –
+    keine echte Bahn, keine echten Personen, keine echten Ansagen.
+  </p>
+  <p class="controls-hint" id="startHint">Steuerung: Weitergehen-Knopf halten · Gegenmittel antippen</p>
+  <button class="bigbtn" id="startBtn" type="button">▶ Fahrt starten</button>
+  <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
+  <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
+  <a class="backlink" href="index.html">← Zurück zur Übersicht</a>
+  <div class="hinweisbox">Hinweis: „Jetlag“ ist hier ein satirischer Pegel für die soziale und emotionale Erschöpfung auf einer Inlandsfahrt – ganz ohne Zeitzonenwechsel. Blicke, Mikroaggressionen und Doppelstandards füllen die Leiste; Humor, Haltung und kleine Pausen leeren sie wieder.</div>
+</div>
+
+<!-- ================= Sieg ================= -->
+<div class="screen hidden" id="winScreen">
+  <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: ICE-12 / Fernfahrt</span><span>Ankunft</span></div>
+  <div class="kicker">Der Podcast</div>
+  <h1 class="logo"><span class="kanak">KANAK</span><span class="esk">ESK</span></h1>
+  <div class="gametitle">Ankunft in Frankfurt</div>
+  <div class="partline">Frankfurt (Main) Hauptbahnhof · Endstation</div>
+  <img class="hero-portrait" src="protagonist-3.jpg" alt="Walid Malik">
+  <p class="endmsg">Du steigst aus, Rucksack auf dem Rücken, Kopf oben. Auf dem Bahnsteig kreuzt dich eine andere
+    rassifizierte Person – kein Wort, nur ein stilles, solidarisches Nicken. Du nickst zurück.
+    Die Fahrt war lang. Du bist länger da.</p>
+  <div class="statsline" id="winStats"></div>
+  <div class="powerlist" id="winPower"></div>
+  <button class="bigbtn" id="againBtn" type="button">↻ Nochmal fahren</button>
+  <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
+  <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
+  <a class="backlink" href="index.html">← Zurück zur Übersicht</a>
+</div>
+
+<!-- ================= Niederlage ================= -->
+<div class="screen hidden" id="overScreen">
+  <div class="filehead"><span><b>Akte</b> Kanakesk</span><span>Az.: ICE-12 / Fernfahrt</span><span>Fahrt endet</span></div>
+  <div class="kicker">Der Podcast</div>
+  <h1 class="logo"><span class="kanak">KANAK</span><span class="esk">ESK</span></h1>
+  <div class="gametitle">Zu viel Jetlag nach der Fahrt</div>
+  <div class="partline">Ausgestiegen, bevor Frankfurt kam</div>
+  <img class="hero-portrait" src="protagonist-2.jpg" alt="Walid Malik">
+  <p class="endmsg">Drei Hayat, drei Mal 100 Prozent: Irgendwann ist auch der stärkste Sitzplatz nur noch ein Sitzplatz.
+    Du steigst an irgendeinem Bahnhof aus, atmest kalte Luft und beschließt: Der Rest der Strecke fährt heute ohne dich.
+    Frankfurt läuft nicht weg – und der nächste Zug auch nicht.</p>
+  <div class="statsline" id="overStats"></div>
+  <button class="bigbtn" id="retryBtn" type="button">↻ Neuer Versuch</button>
+  <div class="footerline">Ein Kanakesk-Spiel von Walid Malik</div>
+  <div class="contactline">Kontakt: kanakesk(at)walidmalik.de</div>
+  <a class="backlink" href="index.html">← Zurück zur Übersicht</a>
+</div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ================= Erfundene Cartoon-Gesichter (Inline-SVG) ================= */
+function faceSVG(skin, hair, extra){
+  return '<svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" fill="#26272e" stroke="#3a3b44"/>' +
+    (hair || '') +
+    '<circle cx="26" cy="29" r="13" fill="' + skin + '"/>' +
+    '<circle cx="21.5" cy="28" r="1.7" fill="#141519"/><circle cx="30.5" cy="28" r="1.7" fill="#141519"/>' +
+    (extra || '') + '</svg>';
+}
+var HAIR = {
+  kurz:  '<path d="M13 22 Q14 9 26 9 Q38 9 39 22 L35 22 Q34 14 26 14 Q18 14 17 22 Z" fill="#3a3a42"/>',
+  grau:  '<path d="M13 22 Q14 9 26 9 Q38 9 39 22 L35 22 Q34 14 26 14 Q18 14 17 22 Z" fill="#8f8a7a"/>',
+  blond: '<path d="M13 22 Q14 9 26 9 Q38 9 39 22 L35 22 Q34 14 26 14 Q18 14 17 22 Z" fill="#d9a441"/>',
+  glatze:'<path d="M15 20 Q20 11 26 11 Q32 11 37 20 L34 20 Q31 15 26 15 Q21 15 18 20 Z" fill="#55565f"/>',
+  kopftuch:'<path d="M8 30 Q6 8 26 7 Q46 8 44 30 L38 30 Q40 16 26 15 Q12 16 14 30 Z" fill="#4F3CC9"/>',
+  cap:   '<path d="M13 21 Q15 10 26 10 Q37 10 39 21 L35 21 Q33 15 26 15 Q19 15 17 21 Z" fill="#2c3038"/><rect x="10" y="20" width="32" height="3.4" rx="1.6" fill="#141519"/>'
+};
+var MUND = {
+  flach: '<path d="M21 36 L31 36" stroke="#141519" stroke-width="1.8" stroke-linecap="round"/>',
+  grins: '<path d="M20.5 34.5 Q26 39 31.5 34.5" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  streng:'<path d="M21 37 Q26 34.5 31 37" stroke="#141519" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  offen: '<ellipse cx="26" cy="36.5" rx="3" ry="2.2" fill="#141519"/>'
+};
+var FACES = {
+  leser:   faceSVG("#e8b48c", HAIR.grau, MUND.flach + '<rect x="15.5" y="25.5" width="9" height="6" rx="2.5" fill="none" stroke="#141519" stroke-width="1.4"/><rect x="27.5" y="25.5" width="9" height="6" rx="2.5" fill="none" stroke="#141519" stroke-width="1.4"/>'),
+  dame:    faceSVG("#c68863", HAIR.kopftuch, MUND.grins),
+  mann:    faceSVG("#d9a077", HAIR.kurz, MUND.streng),
+  jung:    faceSVG("#8a5a3b", HAIR.blond, MUND.offen),
+  aelter:  faceSVG("#e8b48c", HAIR.glatze, MUND.flach),
+  kontrolleur: faceSVG("#d9a077", HAIR.cap, MUND.flach),
+  geschaeft: faceSVG("#c68863", HAIR.kurz, MUND.offen + '<rect x="36" y="30" width="5" height="9" rx="2" fill="#141519"/>'),
+  paar:    faceSVG("#e8b48c", HAIR.blond, MUND.offen)
+};
+/* Gesichter für die Sitzreihen im Gang (klein, ohne Namensschild) */
+var ROWFACES = ["leser", "mann", "dame", "aelter", "jung", "geschaeft"];
+
+/* Sitzszene Phase 2: Fenster, Landschaft, Sitzreihen – eigener Akten-Noir-Stil, keine Konzern-Optik */
+var SEATSCENE =
+  '<svg viewBox="0 0 560 150"><g stroke="#a49e8d" stroke-width="2" fill="none">' +
+  '<rect x="18" y="14" width="524" height="86" rx="10" fill="#101116"/>' +
+  '<rect x="34" y="26" width="150" height="62" rx="6" fill="#1d2733"/>' +
+  '<rect x="204" y="26" width="150" height="62" rx="6" fill="#1d2733"/>' +
+  '<rect x="374" y="26" width="150" height="62" rx="6" fill="#1d2733"/>' +
+  '<path d="M34 70 l38 -18 30 12 34 -22 48 28" stroke="#3f5a3a"/>' +
+  '<path d="M204 72 l30 -26 36 16 30 -14 54 24" stroke="#3f5a3a"/>' +
+  '<path d="M374 70 l40 -20 30 12 34 -18 46 26" stroke="#3f5a3a"/>' +
+  '<circle cx="492" cy="40" r="8" fill="#d9a441" stroke="none" opacity="0.8"/>' +
+  '<rect x="60" y="112" width="86" height="30" rx="7" fill="#22232b"/>' +
+  '<rect x="250" y="112" width="86" height="30" rx="7" fill="#22232b"/>' +
+  '<rect x="414" y="112" width="86" height="30" rx="7" fill="#c22f27" opacity="0.75"/>' +
+  '<text x="457" y="131" text-anchor="middle" font-family="Courier New" font-size="12" letter-spacing="1" fill="#e9e5da" stroke="none">PLATZ 47</text>' +
+  '</g></svg>';
+
+/* ================= Strecke ================= */
+var STOPS = [
+  { name:"Berlin", short:"Berlin", at:0 },
+  { name:"Lutherstadt Wittenberg", short:"Wittenberg", at:0.34 },
+  { name:"Halle (Saale)", short:"Halle", at:0.67 },
+  { name:"Frankfurt (Main)", short:"Frankfurt", at:1 }
+];
+
+/* ================= Phase 1: Gang-Reihen & Glotz-Momente ================= */
+/* dist = Position im Gang (0..1); glotz = Fahrgast checkt dich beim Vorbeigehen */
+var ROWS = [
+  { dist:0.10, faces:["leser", null, "mann", null] },
+  { dist:0.20, faces:[null, "dame", null, null], glotz:1, glotzText:"Die Dame gegenüber mustert dich einmal komplett – vom Scheitel bis zu den Schuhen." },
+  { dist:0.32, faces:["jung", null, null, "aelter"] },
+  { dist:0.44, faces:[null, null, "leser", null], glotz:2, glotzText:"Er senkt die Zeitung. Der Blick bleibt. Einen Tick zu lange." },
+  { dist:0.56, faces:["geschaeft", null, null, "mann"], glotz:3, glotzText:"Vom Laptop hochgeschaut, einmal durchgecheckt, weitergetippt. Du warst wohl der Systemcheck." },
+  { dist:0.68, faces:[null, "aelter", null, null] },
+  { dist:0.78, faces:["mann", null, "jung", null], glotz:0, glotzText:"Er dreht sich im Sitz halb um. Kompletter Rundum-Check, wie am Flughafen." },
+  { dist:0.88, faces:[null, null, "dame", "leser"], glotz:3, glotzText:"Kurz vor deinem Platz: ein letzter langer Blick über die Brille hinweg." }
+];
+var GLOTZ_DMG = 7;
+
+/* ================= Phase 2: Die 6 Szenen ================= */
+var SCENES = [
+  { face:"leser", fname:"Die Person gegenüber",
+    title:"Die Tasche gegenüber",
+    body:"Kaum sitzt du auf Platz 47, zieht die Person auf der anderen Gangseite ihre Tasche sichtbar eng an sich heran – und fixiert dich misstrauisch über den Rand ihrer Zeitung.",
+    amb:0,
+    choices:[
+      { power:true, t:"Mit trockenem Lächeln leicht die eigene Tasche zurechtrücken: „Keine Sorge, mein Rucksack beißt nicht – Ihrer?“", d:-6, p:40,
+        r:"Sie blinzelt. Dann muss sie fast selbst lachen. Die Tasche rutscht ein Stück zurück auf den Sitz – und dein Pegel gleich mit." },
+      { t:"Ruhig bleiben, Buch aufschlagen und die Sache ignorieren.", d:6, p:20,
+        r:"Du liest dieselbe Seite dreimal. Der Blick gegenüber bleibt eine Weile – aber du bleibst auch. Buch schlägt Blick." },
+      { t:"Zurückstarren und innerlich einen Vortrag über Vorurteile halten.", d:18, p:0,
+        r:"Der Vortrag ist brillant. Leider hältst du ihn nur in deinem Kopf – und er heizt ihn ordentlich auf." }
+    ]},
+  { face:"mann", fname:"Der volle Wagen",
+    title:"Freier Platz bleibt leer",
+    body:"Der Zug ist rappelvoll, im Gang stehen die Menschen Wand an Wand. Nur der Sitz direkt neben dir bleibt demonstrativ frei – als hätte er ein eigenes Warnschild.",
+    amb:9,
+    choices:[
+      { power:true, t:"Souverän Raum nehmen: Beine ausstrecken und trocken feiern – „VIP-Sitzplatz zum Sparpreis – danke für die Beinfreiheit!“", d:-8, p:40,
+        r:"Innerlich Konfetti. Du sitzt wie ein König: Fensterplatz, Gangplatz, Beinfreiheit. Der Pegel sinkt aus purem Stolz." },
+      { t:"Einer stehenden älteren Person mit einer freundlichen Geste den Platz anbieten.", d:2, p:25,
+        r:"Sie lehnt dankend ab – „Ich steige gleich aus, mein Lieber.“ Aber die Geste verändert die Luft im ganzen Wagen." },
+      { t:"Dich klein machen und entschuldigend zusammenrücken – obwohl niemand neben dir sitzt.", d:16, p:0,
+        r:"Du rückst und rückst – für niemanden. Der freie Platz bleibt. Das Gefühl leider auch." }
+    ]},
+  { face:"paar", fname:"Das Paar vor dir",
+    title:"Das Paar vor dir",
+    body:"Auf den Sitzen vor dir diskutiert ein Paar laut und ausführlich über angeblich „kriminelle Flüchtlinge“. Der ganze Wagen hört unfreiwillig mit. Niemand sagt etwas. Dein Nacken schon.",
+    amb:9,
+    choices:[
+      { power:true, t:"Ruhig, klar und hörbar dazwischenfunken: „Spannende These. Gibt's dazu echte Zahlen – oder nur Bauchgefühl?“", d:4, p:40,
+        r:"Stille. Dann ein Räuspern. Das Gesprächsthema wechselt schlagartig zum Wetter. Dein Herz klopft – aber aufrecht." },
+      { t:"Kopfhörer aufsetzen, Podcast an, Welt aus.", d:0, p:20,
+        r:"Die Stimmen werden zu Hintergrundrauschen. Nicht jede Schlacht ist deine – diese Ruhe hast du dir verdient." },
+      { t:"Mit zusammengebissenen Zähnen mithören und innerlich mitzählen.", d:20, p:0,
+        r:"Bei „die da“ Nummer neun bist du innerlich bei hundert. Dein Pegel leider auch fast." }
+    ]},
+  { face:"geschaeft", fname:"Ruhebereich · Wagen 12",
+    title:"Ruhebereich-Doppelstandard",
+    body:"Ruhebereich. Nebenan telefoniert jemand laut und ausführlich über Quartalszahlen – alle schweigen. Dann raschelt deine Snack-Tüte. Drei Köpfe drehen sich gleichzeitig zu dir um.",
+    amb:9,
+    choices:[
+      { power:true, t:"Blickkontakt ruhig halten und trocken sagen: „Verzeihung, meine Snack-Tüte war wohl lauter als das Geschäfts-Telefonat.“", d:-4, p:40,
+        r:"Einer der drei Köpfe muss grinsen. Und das Telefonat nebenan wird plötzlich deutlich, fast verdächtig leiser." },
+      { t:"Die Tüte leise schließen, Kopfhörer auf, Augen zu.", d:4, p:20,
+        r:"Du ziehst dich in deine Musik zurück. Der Doppelstandard bleibt im Wagen – deine Ruhe bleibt bei dir." },
+      { t:"Aus Trotz extra langsam und extra laut in die Tüte greifen.", d:18, p:0,
+        r:"Kurz befriedigend. Dann starren vier Köpfe. Und dein Pegel kommentiert das Ganze ungefragt mit." }
+    ]},
+  { face:"kontrolleur", fname:"Die Zugkontrolle",
+    title:"Ticket + Ausweis, bitte!",
+    body:"Die Kontrolle geht durch den Wagen: Ticket scannen, nicken, weiter. Bei allen Fahrgästen. Nur bei dir bleibt der Blick hängen: „Ticket UND Ihren Personalausweis, bitte – zum Abgleich.“",
+    amb:9,
+    choices:[
+      { power:true, t:"Eiskalt, ultra-deutsch und todernst antworten: „Nur bei mir? Alles klar – Anzeige ist raus.“", d:-2, p:50,
+        r:"Kurz Stille im Abteil. Dann ein unterdrücktes Lachen zwei Reihen weiter. Die Kontrolle scannt, nickt – und geht auffallend schnell weiter. Der Ausweis bleibt in deiner Tasche. Der Punkt sitzt." },
+      { t:"Ruhig nach dem Grund für die Ungleichbehandlung fragen – und dir Namen und Uhrzeit notieren.", d:6, p:30,
+        r:"Keine Szene, aber eine Akte: Name, Uhrzeit, Wagen, Platz. Sachlich ist auch eine Form von Widerstand – mit Aktenzeichen." },
+      { t:"Wortlos beides zeigen und den Rest der Fahrt innerlich kochen.", d:22, p:0,
+        r:"Du zeigst, lächelst – und kochst noch drei Stationen später. Der Pegel führt gewissenhaft Protokoll." }
+    ]},
+  { face:"dame", fname:"Kurz vor Frankfurt",
+    title:"Störung & Kompliment",
+    body:"Eine fiktive Durchsage krächzt etwas von Verzögerungen auf der Strecke – Sachsen-Anhalt zieht draußen vorbei, die Zeit drinnen auch. Dann lächelt dich die Dame gegenüber an: „Sie sprechen aber gut Deutsch!“",
+    amb:14,
+    choices:[
+      { power:true, t:"„Danke, Sie sprechen auch erstaunlich gut Deutsch! Und die Verspätung liegt heute ausnahmsweise nicht an mir.“", d:-6, p:40,
+        r:"Sie lacht laut auf – ehrlich überrascht und ehrlich amüsiert. Der halbe Wagen lacht kurz mit. Frankfurt rückt ein ganzes Stück näher." },
+      { t:"Trocken lächeln: „Ich bin ja auch nicht erst gestern in Berlin eingestiegen.“", d:-2, p:30,
+        r:"Ein Nicken, ein Schmunzeln. Die Szene löst sich in Wohlgefallen auf – fast. Frankfurt ist zum Glück näher als der Anfang dieser Fahrt." },
+      { t:"Verlegen lächeln und dich fast für deine Anwesenheit entschuldigen.", d:16, p:0,
+        r:"Das „Kompliment“ hängt noch im Abteil, als der Zug längst weiterfährt. Dein Pegel nimmt es vorsichtshalber mit bis Frankfurt." }
+    ]}
+];
+
+/* ================= Zustand ================= */
+var level = 0, hayat = 3, score = 0, phase = 0; /* phase: 0 = Start, 1 = Gang, 2 = Fahrt */
+var prog = 0, holdFwd = false, walking = false;
+var sceneIdx = 0, decided = true, powerCount = 0, powerList = [];
+var kopfT = 0, kopfCD = 0, freezeT = 0, catT = 0, diaryT = 0, attackT = 0, driftAcc = 0;
+var kopfHochUsed = false, empowT = 0;
+var cds = { chai:0, atem:0 };
+var uses = { chai:3, katzen:2, tagebuch:2 };
+var rowEls = [], glotzDone = {}, badgeT = 0;
+var running = false, paused = false, finished = false;
+var lastTs = 0, uiTimer = 0;
+
+var hudEl=$("hud"), wrapEl=$("wrap"), remEl=$("remedies"), heartsEl=$("hearts"),
+    hudStageEl=$("hudStage"), levelValEl=$("levelVal"), levelBarEl=$("levelBar"),
+    routeEl=$("route"), scoreValEl=$("scoreVal"), fxLineEl=$("fxLine"),
+    attackFxEl=$("attackFx"), catCardEl=$("catCard"), diaryCardEl=$("diaryCard"), toastEl=$("toast"),
+    gangAreaEl=$("gangArea"), fahrtAreaEl=$("fahrtArea"), rowsEl=$("rows"),
+    playerEl=$("player"), playerFaceEl=$("playerFace"), gangProgEl=$("gangProg"),
+    glotzBadgeEl=$("glotzBadge"), glotzTextEl=$("glotzText"), fwdBtnEl=$("fwdBtn"),
+    kopfHochBtnEl=$("kopfHochBtn"), gangHintEl=$("gangHint"),
+    portraitEl=$("portrait"), sceneTitleEl=$("sceneTitle"), sceneBodyEl=$("sceneBody"),
+    sceneFaceEl=$("sceneFace"), sceneFaceNameEl=$("sceneFaceName"), choicesEl=$("choices"),
+    resultBoxEl=$("resultBox"), resultTextEl=$("resultText"), resultDeltaEl=$("resultDelta"),
+    resultPtsEl=$("resultPts"), nextBtnEl=$("nextBtn"), vigEl=$("vig");
+
+/* ================= Anzeige ================= */
+function buildRoute(){
+  routeEl.innerHTML = "";
+  for (var i=0;i<STOPS.length;i++){
+    var d = document.createElement("div");
+    d.className = "route-stop"; d.id = "stop"+i;
+    d.innerHTML = '<div class="route-dot"></div><div class="route-name">'+STOPS[i].short+'</div>';
+    routeEl.appendChild(d);
+  }
+}
+function routeProgress(){
+  if (phase === 1) return 0;
+  if (phase === 2) return (sceneIdx + (decided ? 1 : 0)) / SCENES.length;
+  return 0;
+}
+function updateRoute(){
+  var p = routeProgress();
+  for (var i=0;i<STOPS.length;i++){
+    var el = $("stop"+i);
+    var done = p >= STOPS[i].at - 0.001 && i !== 0;
+    var now = !done && (i === 0 ? p < STOPS[1].at : (p >= STOPS[i].at - 0.001 || (p > STOPS[i-1].at && p < STOPS[i].at)));
+    if (i === 0 && p >= STOPS[1].at) { done = true; now = false; }
+    el.className = "route-stop" + (done ? " done" : (now ? " now" : ""));
+  }
+}
+function updateHearts(){
+  var s = "";
+  for (var i=0;i<3;i++) s += (i<hayat) ? "♥" : '<span class="off">♥</span>';
+  heartsEl.innerHTML = s;
+  heartsEl.setAttribute("aria-label", "Hayat: "+hayat+" von 3");
+}
+function toast(msg, ms){
+  toastEl.textContent = msg;
+  toastEl.classList.remove("hidden");
+  requestAnimationFrame(function(){ toastEl.classList.add("on"); });
+  setTimeout(function(){
+    toastEl.classList.remove("on");
+    setTimeout(function(){ toastEl.classList.add("hidden"); }, 380);
+  }, ms || 2200);
+}
+function setFx(msg){ fxLineEl.textContent = msg; }
+function refreshLevel(){
+  levelValEl.textContent = Math.round(level) + " %";
+  levelBarEl.style.width = Math.max(0, Math.min(100, level)) + "%";
+  scoreValEl.textContent = score;
+  vigEl.style.opacity = level >= 65 ? String(Math.min(0.9, (level - 65) / 45)) : "0";
+}
+
+/* ================= Jetlag-Logik ================= */
+function applyDelta(d, quelle){
+  var eff = d;
+  if (d > 0 && kopfT > 0) eff = Math.round(d * 0.5);
+  level = Math.max(0, level + eff);
+  if (level > 100) level = 100;
+  refreshLevel();
+  if (level >= 100 && running && !finished && attackT <= 0){ doAttack(quelle); }
+  return eff;
+}
+function doAttack(){
+  hayat--;
+  updateHearts();
+  attackT = 3.4;
+  wrapEl.classList.add("attacking");
+  attackFxEl.classList.remove("hidden");
+  playerFaceEl.src = "protagonist-2.jpg";
+  portraitEl.src = "protagonist-2.jpg";
+  setFx("Jetlag bei 100 %: −1 Hayat. Der Pegel sinkt auf 50 %.");
+}
+function endAttack(){
+  wrapEl.classList.remove("attacking");
+  attackFxEl.classList.add("hidden");
+  if (hayat <= 0){ gameOver(); return; }
+  level = 50;
+  refreshLevel();
+  updatePortrait();
+}
+function updatePortrait(){
+  var p = "protagonist-1.jpg";
+  if (empowT > 0) p = "protagonist-3.jpg";
+  else if (level >= 70 || hayat <= 1) p = "protagonist-2.jpg";
+  else if (phase === 2 && powerCount >= 3 && level < 55) p = "protagonist-3.jpg";
+  if (playerFaceEl.getAttribute("src") !== p) playerFaceEl.src = p;
+  if (portraitEl.getAttribute("src") !== p) portraitEl.src = p;
+}
+
+/* ================= Phase 1: Der Gang ================= */
+function buildRows(){
+  rowsEl.innerHTML = "";
+  rowEls = [];
+  for (var i=0;i<ROWS.length;i++){
+    var r = ROWS[i];
+    var row = document.createElement("div");
+    row.className = "gangrow";
+    var html = '<div class="seatpair">';
+    for (var s=0;s<2;s++) html += seatHTML(r.faces[s], i, s);
+    html += '</div><div class="seatpair">';
+    for (var s2=2;s2<4;s2++) html += seatHTML(r.faces[s2], i, s2);
+    html += '</div>';
+    row.innerHTML = html;
+    rowsEl.appendChild(row);
+    rowEls.push(row);
+  }
+  /* Ziel-Sitzreihe ganz vorn: Platz 47 */
+  var ziel = document.createElement("div");
+  ziel.className = "gangrow";
+  ziel.innerHTML = '<div class="seatpair"><div class="seat"></div><div class="seat"></div></div>' +
+    '<div class="seatpair"><div class="seat target"><div class="seatno">PLATZ 47</div></div><div class="seat"></div></div>';
+  rowsEl.appendChild(ziel);
+  rowEls.push(ziel);
+}
+function seatHTML(face, r, s){
+  var inner = "";
+  if (face) inner = '<div class="face" data-face="'+face+'">' + FACES[face] + '</div>';
+  return '<div class="seat" id="seat-'+r+'-'+s+'">' + inner + '</div>';
+}
+function layoutRows(){
+  var boxH = $("gangBox").clientHeight;
+  for (var i=0;i<rowEls.length;i++){
+    var dist = (i < ROWS.length) ? ROWS[i].dist : 1.02;
+    var rel = dist - prog;                 /* >0: noch vor dir, <0: schon vorbei */
+    var yPct = 74 - rel * 118;             /* Spieler steht bei ca. 74 % */
+    var row = rowEls[i];
+    if (yPct < -22 || yPct > 108){ row.style.display = "none"; continue; }
+    row.style.display = "flex";
+    row.style.top = (yPct / 100 * boxH - 30) + "px";
+    var sc = 0.45 + (yPct / 100) * 0.62;
+    if (sc < 0.3) sc = 0.3; if (sc > 1.05) sc = 1.05;
+    row.style.transform = "scale(" + sc.toFixed(2) + ")";
+    row.style.opacity = yPct < 4 ? String(Math.max(0, (yPct + 22) / 26)) : "1";
+    row.style.zIndex = String(2 + Math.round(yPct / 10));
+  }
+}
+function checkGlotz(){
+  for (var i=0;i<ROWS.length;i++){
+    var r = ROWS[i];
+    if (r.glotz === undefined || glotzDone[i]) continue;
+    if (prog >= r.dist){
+      glotzDone[i] = true;
+      var seat = $("seat-" + i + "-" + r.glotz);
+      if (seat) seat.classList.add("checking");
+      glotzTextEl.textContent = r.glotzText;
+      glotzBadgeEl.style.top = "16%";
+      glotzBadgeEl.style.left = (i % 2 === 0) ? "4%" : "auto";
+      glotzBadgeEl.style.right = (i % 2 === 0) ? "auto" : "4%";
+      glotzBadgeEl.classList.remove("hidden");
+      badgeT = 2.8;
+      var eff = applyDelta(GLOTZ_DMG, "glotz");
+      setFx("Glotz-Alarm: Jetlag +" + eff + " %");
+      gong(0.12);
+    }
+  }
+}
+function arriveSeat(){
+  phase = 2;
+  score += 50;
+  gangAreaEl.classList.add("hidden");
+  fahrtAreaEl.classList.remove("hidden");
+  hudStageEl.textContent = "Szene 1/" + SCENES.length + " · Berlin";
+  setFx("Platz 47 erreicht: +50 Punkte. Die Fahrt beginnt.");
+  toast("Platz 47 erreicht · +50", 1800);
+  gong(0.3);
+  sceneIdx = 0;
+  showScene();
+  updateRoute();
+}
+
+/* ================= Phase 2: Die Fahrt ================= */
+$("seatScene").innerHTML = SEATSCENE;
+function sceneOrt(){
+  var p = sceneIdx / SCENES.length;
+  if (p < 0.34) return "Berlin";
+  if (p < 0.67) return "Sachsen-Anhalt";
+  return "vor Frankfurt";
+}
+function showScene(){
+  var s = SCENES[sceneIdx];
+  decided = false;
+  hudStageEl.textContent = "Szene " + (sceneIdx + 1) + "/" + SCENES.length + " · " + sceneOrt();
+  sceneTitleEl.textContent = s.title;
+  sceneBodyEl.textContent = s.body;
+  sceneFaceEl.innerHTML = FACES[s.face];
+  sceneFaceNameEl.textContent = s.fname;
+  resultBoxEl.classList.add("hidden");
+  choicesEl.innerHTML = "";
+  s.choices.forEach(function(c, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "choice";
+    b.innerHTML = (c.power ? '<span class="power-tag">Power-Konter</span>' : '') + escapeHTML(c.t);
+    b.addEventListener("click", function(){ choose(i); });
+    choicesEl.appendChild(b);
+  });
+  updateRoute(); refreshButtons(); updatePortrait();
+}
+function escapeHTML(t){
+  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+function choose(i){
+  if (!running || paused || decided || attackT > 0) return;
+  decided = true;
+  var c = SCENES[sceneIdx].choices[i];
+  var eff = applyDelta(c.d, "szene");
+  score += c.p;
+  if (c.power){
+    powerCount++;
+    powerList.push(SCENES[sceneIdx].title);
+    empowT = 3.2;
+    gong(0.35);
+  }
+  var btns = choicesEl.querySelectorAll(".choice");
+  for (var j=0;j<btns.length;j++) btns[j].disabled = true;
+  resultTextEl.textContent = c.r;
+  if (eff > 0){ resultDeltaEl.textContent = "Jetlag +" + eff + " %"; resultDeltaEl.className = "delta up"; }
+  else if (eff < 0){ resultDeltaEl.textContent = "Jetlag " + eff + " %"; resultDeltaEl.className = "delta down"; }
+  else { resultDeltaEl.textContent = "Jetlag unverändert"; resultDeltaEl.className = "delta"; }
+  if (kopfT > 0 && c.d > 0 && eff < c.d) resultDeltaEl.textContent += " (Kopfhörer haben den Anstieg halbiert)";
+  resultPtsEl.textContent = c.p > 0 ? " · +" + c.p + " Punkte" : "";
+  nextBtnEl.textContent = sceneIdx >= SCENES.length - 1 ? "Ankunft in Frankfurt →" : "Weiter →";
+  resultBoxEl.classList.remove("hidden");
+  refreshLevel(); refreshButtons(); updatePortrait(); updateRoute();
+}
+nextBtnEl.addEventListener("click", function(){
+  if (!running || paused || !decided || attackT > 0) return;
+  sceneIdx += 1;
+  if (sceneIdx >= SCENES.length){ winGame(); return; }
+  var amb = SCENES[sceneIdx].amb;
+  if (amb > 0){
+    var eff = applyDelta(amb, "fahrt");
+    setFx(sceneIdx === SCENES.length - 1
+      ? "Durchsage, Verspätung, Weiterfahrt: Jetlag +" + eff + " %"
+      : "Die Fahrt zieht sich – Blicke, Geräusche, Stehen im Gang: Jetlag +" + eff + " %");
+    if (!running || finished) return;
+  }
+  applyDelta(2, "fahrt");
+  if (!running || finished) return;
+  showScene();
+});
+
+/* ================= Spielschleife ================= */
+function loop(ts){
+  if (!running) return;
+  requestAnimationFrame(loop);
+  if (!lastTs) lastTs = ts;
+  var dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (paused || finished) return;
+
+  if (attackT > 0){
+    attackT -= dt;
+    if (attackT <= 0) endAttack();
+    return;
+  }
+  /* Timer */
+  if (kopfT > 0){ kopfT -= dt; if (kopfT <= 0){ kopfT = 0; kopfCD = 10; applyMuffle(); setFx("Kopfhörer aus."); } }
+  if (kopfCD > 0) kopfCD -= dt;
+  if (cds.chai > 0) cds.chai -= dt;
+  if (cds.atem > 0) cds.atem -= dt;
+  if (freezeT > 0) freezeT -= dt;
+  if (empowT > 0){ empowT -= dt; if (empowT <= 0) updatePortrait(); }
+  if (catT > 0){ catT -= dt; if (catT <= 0) catCardEl.classList.add("hidden"); }
+  if (diaryT > 0){ diaryT -= dt; if (diaryT <= 0) diaryCardEl.classList.add("hidden"); }
+  if (badgeT > 0){ badgeT -= dt; if (badgeT <= 0) glotzBadgeEl.classList.add("hidden"); }
+
+  if (phase === 1){
+    walking = holdFwd && catT <= 0 && diaryT <= 0;
+    playerEl.classList.toggle("walking", walking);
+    if (walking){
+      prog += dt * 0.05;
+      var drift = 0.7 * dt * (kopfT > 0 ? 0.5 : 1);
+      if (freezeT <= 0) level = Math.min(99, level + drift);
+      checkGlotz();
+      if (prog >= 1){ prog = 1; arriveSeat(); }
+    }
+    gangProgEl.style.width = Math.min(100, prog * 100) + "%";
+    layoutRows();
+  } else if (phase === 2){
+    if (freezeT <= 0){
+      driftAcc += dt;
+      if (driftAcc >= 10){ driftAcc = 0; applyDelta(1, "drift"); }
+    }
+  }
+  uiTimer -= dt;
+  if (uiTimer <= 0){
+    uiTimer = 0.12;
+    refreshLevel();
+    updatePortrait();
+    refreshButtons();
+  }
+}
+
+/* ================= Gegenmittel ================= */
+function canAct(){ return running && !paused && !finished && attackT <= 0 && catT <= 0 && diaryT <= 0; }
+function dropLevel(v){
+  level = Math.max(0, level - v);
+  refreshLevel(); updatePortrait();
+}
+var SUBDEF = { kopf:"Anstiege halbiert, 25 Sek.", chai:"Jetlag −10", atem:"Jetlag −6" };
+function setSub(id, txt){ var s = $(id).querySelector(".rsub"); if (s) s.textContent = txt; }
+function cdText(sec){ return "Bereit in " + Math.ceil(sec) + " s"; }
+function refreshButtons(){
+  var locked = !canAct();
+  var bk = $("btnKopf");
+  bk.classList.toggle("active", kopfT > 0);
+  if (kopfT > 0){ bk.disabled = locked; setSub("btnKopf", "Aktiv: noch " + Math.ceil(kopfT) + " s · tippen = aus"); }
+  else if (kopfCD > 0){ bk.disabled = true; setSub("btnKopf", cdText(kopfCD)); }
+  else { bk.disabled = locked; setSub("btnKopf", SUBDEF.kopf); }
+  var bc = $("btnChai");
+  if (uses.chai <= 0){ bc.disabled = true; setSub("btnChai", "Thermoskanne leer"); }
+  else if (cds.chai > 0){ bc.disabled = true; setSub("btnChai", cdText(cds.chai)); }
+  else { bc.disabled = locked; setSub("btnChai", SUBDEF.chai + " · noch " + uses.chai + "×"); }
+  var ba = $("btnAtem");
+  if (cds.atem > 0){ ba.disabled = true; setSub("btnAtem", cdText(cds.atem)); }
+  else { ba.disabled = locked; setSub("btnAtem", SUBDEF.atem); }
+  var bz = $("btnKatzen");
+  bz.disabled = locked || uses.katzen <= 0;
+  setSub("btnKatzen", uses.katzen > 0 ? "Jetlag −18 · noch " + uses.katzen + "×" : "Jetlag −18 · aufgebraucht");
+  var bt = $("btnTagebuch");
+  bt.disabled = locked || uses.tagebuch <= 0;
+  setSub("btnTagebuch", uses.tagebuch > 0 ? "Jetlag −16 · noch " + uses.tagebuch + "×" : "Jetlag −16 · aufgebraucht");
+  kopfHochBtnEl.disabled = !running || paused || finished || phase !== 1 || kopfHochUsed || attackT > 0;
+}
+function useKopf(){
+  if (!running || paused || finished || attackT > 0 || catT > 0) return;
+  if (kopfT > 0){ kopfT = 0; kopfCD = 10; applyMuffle(); setFx("Kopfhörer aus."); }
+  else if (kopfCD <= 0){ kopfT = 25; applyMuffle(); setFx("Kopfhörer an: Anstiege halbiert für 25 Sek."); }
+  refreshButtons();
+}
+function useChai(){
+  if (!canAct() || uses.chai <= 0 || cds.chai > 0) return;
+  uses.chai--; cds.chai = 18; dropLevel(10);
+  setFx("Chai aus der Thermoskanne: Jetlag −10"); refreshButtons();
+}
+function useAtem(){
+  if (!canAct() || cds.atem > 0) return;
+  cds.atem = 10; dropLevel(6);
+  setFx("Einmal tief durchatmen: Jetlag −6"); refreshButtons();
+}
+function useKatzen(){
+  if (!canAct() || uses.katzen <= 0) return;
+  uses.katzen--; dropLevel(18); catT = 2.8; freezeT = Math.max(freezeT, 3);
+  catCardEl.classList.remove("hidden");
+  setFx("Nasha & Layla: Jetlag −18"); refreshButtons();
+}
+function useTagebuch(){
+  if (!canAct() || uses.tagebuch <= 0) return;
+  uses.tagebuch--; dropLevel(16); diaryT = 2.8; freezeT = Math.max(freezeT, 3);
+  diaryCardEl.classList.remove("hidden");
+  setFx("KANAKESK-Tagebuch: Jetlag −16"); refreshButtons();
+}
+function useKopfHoch(){
+  if (!running || paused || finished || phase !== 1 || kopfHochUsed || attackT > 0) return;
+  kopfHochUsed = true;
+  empowT = 2.6;
+  score += 20;
+  dropLevel(8);
+  setFx("Kopf hoch. Schultern runter. Weitergehen. Jetlag −8 · +20 Punkte");
+  gong(0.3);
+  refreshButtons(); updatePortrait();
+}
+
+/* ================= Spielsteuerung ================= */
+function resetGame(){
+  level = 0; hayat = 3; score = 0; phase = 1;
+  prog = 0; holdFwd = false; walking = false;
+  sceneIdx = 0; decided = true; powerCount = 0; powerList = [];
+  kopfT = 0; kopfCD = 0; freezeT = 0; catT = 0; diaryT = 0; attackT = 0; driftAcc = 0;
+  kopfHochUsed = false; empowT = 0;
+  cds = { chai:0, atem:0 };
+  uses = { chai:3, katzen:2, tagebuch:2 };
+  glotzDone = {}; badgeT = 0;
+  var seats = rowsEl.querySelectorAll(".seat.checking");
+  for (var i=0;i<seats.length;i++) seats[i].classList.remove("checking");
+  glotzBadgeEl.classList.add("hidden");
+  gangAreaEl.classList.remove("hidden");
+  fahrtAreaEl.classList.add("hidden");
+  hudStageEl.textContent = "Der Gang · Platz 47";
+  updateHearts(); refreshLevel(); updateRoute(); layoutRows();
+  catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
+  attackFxEl.classList.add("hidden");
+  wrapEl.classList.remove("attacking");
+  playerFaceEl.src = "protagonist-1.jpg";
+  portraitEl.src = "protagonist-1.jpg";
+  setFx(""); refreshButtons();
+}
+function startGame(){
+  resetGame();
+  $("startScreen").classList.add("hidden");
+  $("winScreen").classList.add("hidden");
+  $("overScreen").classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  hudEl.classList.remove("hidden"); wrapEl.classList.remove("hidden"); remEl.classList.remove("hidden");
+  running = true; paused = false; finished = false; lastTs = 0;
+  requestAnimationFrame(loop);
+  layoutRows();
+  toast("Los geht's: Berlin → Platz 47 → Frankfurt", 1800);
+}
+function showStart(){
+  running = false; paused = false;
+  hudEl.classList.add("hidden"); wrapEl.classList.add("hidden"); remEl.classList.add("hidden");
+  $("pauseOverlay").classList.add("hidden");
+  $("winScreen").classList.add("hidden");
+  $("overScreen").classList.add("hidden");
+  catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
+  attackFxEl.classList.add("hidden");
+  wrapEl.classList.remove("attacking");
+  $("startScreen").classList.remove("hidden");
+}
+function winGame(){
+  finished = true; running = false;
+  var bonus = hayat * 100 + Math.round(100 - level);
+  score += bonus;
+  $("winStats").innerHTML = "Punkte: <b>" + score + "</b> · Hayat übrig: <b>" + hayat + "</b> · End-Jetlag: <b>" + Math.round(level) + " %</b><br>Ankommens-Bonus: <b>" + bonus + "</b> · Power-Konter: <b>" + powerCount + " von " + SCENES.length + "</b>";
+  $("winPower").innerHTML = powerList.length
+    ? "Deine Power-Konter: <b>" + powerList.join("</b> · <b>") + "</b>"
+    : "Ohne einen einzigen Power-Konter durchgekommen – leise Souveränität zählt auch.";
+  hudEl.classList.add("hidden"); wrapEl.classList.add("hidden"); remEl.classList.add("hidden");
+  catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
+  $("winScreen").classList.remove("hidden");
+  gong(0.5);
+}
+function gameOver(){
+  finished = true; running = false;
+  var wo = phase === 1 ? "im Gang" : ("in Szene " + (sceneIdx + 1) + " von " + SCENES.length);
+  $("overStats").innerHTML = "Ausgestiegen: <b>" + wo + "</b> · Punkte: <b>" + score + "</b> · Power-Konter: <b>" + powerCount + "</b>";
+  hudEl.classList.add("hidden"); wrapEl.classList.add("hidden"); remEl.classList.add("hidden");
+  catCardEl.classList.add("hidden");
+  diaryCardEl.classList.add("hidden");
+  attackFxEl.classList.add("hidden");
+  wrapEl.classList.remove("attacking");
+  $("overScreen").classList.remove("hidden");
+}
+function togglePause(force){
+  if (!running || finished) return;
+  paused = (typeof force === "boolean") ? force : !paused;
+  $("pauseOverlay").classList.toggle("hidden", !paused);
+  if (AC.ctx){ if (paused) AC.ctx.suspend(); else if (AC.on) AC.ctx.resume(); }
+  refreshButtons();
+}
+
+/* ================= Audio: dezentes Zug-Brummen + Gong (Web Audio, offline erzeugt) ================= */
+var AC = { ctx:null, on:false, gain:null, filter:null };
+function audioInit(){
+  if (AC.ctx) return;
+  var C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return;
+  try {
+    AC.ctx = new C();
+    var len = 2 * AC.ctx.sampleRate;
+    var buf = AC.ctx.createBuffer(1, len, AC.ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    var last = 0;
+    for (var i = 0; i < len; i++){
+      var w = Math.random() * 2 - 1;
+      last = (last + 0.02 * w) / 1.02;
+      d[i] = last * 3.4;
+    }
+    var src = AC.ctx.createBufferSource();
+    src.buffer = buf; src.loop = true;
+    AC.filter = AC.ctx.createBiquadFilter();
+    AC.filter.type = "lowpass"; AC.filter.frequency.value = 380; AC.filter.Q.value = 0.4;
+    AC.gain = AC.ctx.createGain(); AC.gain.gain.value = 0;
+    src.connect(AC.filter); AC.filter.connect(AC.gain); AC.gain.connect(AC.ctx.destination);
+    src.start();
+    var lfo = AC.ctx.createOscillator(); lfo.frequency.value = 0.09;
+    var lg = AC.ctx.createGain(); lg.gain.value = 70;
+    lfo.connect(lg); lg.connect(AC.filter.frequency); lfo.start();
+  } catch (e) { AC.ctx = null; }
+}
+function applyMuffle(){
+  if (!AC.ctx || !AC.filter) return;
+  var t = AC.ctx.currentTime;
+  var f = (kopfT > 0) ? 150 : 380;
+  AC.filter.frequency.cancelScheduledValues(t);
+  AC.filter.frequency.linearRampToValueAtTime(f, t + 0.4);
+  if (AC.gain && AC.on){
+    AC.gain.gain.cancelScheduledValues(t);
+    AC.gain.gain.linearRampToValueAtTime(kopfT > 0 ? 0.03 : 0.05, t + 0.4);
+  }
+}
+function gong(vol){
+  if (!AC.on || !AC.ctx) return;
+  try {
+    var t = AC.ctx.currentTime;
+    [523.25, 783.99].forEach(function(fr, i){
+      var o = AC.ctx.createOscillator();
+      var g = AC.ctx.createGain();
+      o.type = "sine"; o.frequency.value = fr;
+      var start = t + i * 0.22;
+      g.gain.setValueAtTime(0, start);
+      g.gain.linearRampToValueAtTime(vol * 0.16, start + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, start + 1.1);
+      o.connect(g); g.connect(AC.ctx.destination);
+      o.start(start); o.stop(start + 1.2);
+    });
+  } catch (e) { /* Gong ist Dekoration – Fehler hier nie eskalieren */ }
+}
+function updateSoundBtn(){
+  var b = $("soundBtn");
+  b.textContent = AC.on ? "Ton: An" : "Ton: Aus";
+  b.setAttribute("aria-pressed", AC.on ? "true" : "false");
+}
+function toggleSound(){
+  if (!AC.on){
+    audioInit();
+    if (!AC.ctx){ toast("Ton wird von diesem Browser nicht unterstützt", 2200); return; }
+    AC.on = true;
+    AC.ctx.resume();
+  } else {
+    AC.on = false;
+  }
+  if (AC.gain){
+    var t = AC.ctx.currentTime;
+    AC.gain.gain.cancelScheduledValues(t);
+    AC.gain.gain.linearRampToValueAtTime(AC.on ? (kopfT > 0 ? 0.03 : 0.05) : 0.0, t + 0.5);
+  }
+  updateSoundBtn();
+}
+
+/* ================= Eingabe: Vorwärts halten (Touch / Maus / Tasten) ================= */
+function fwdOn(e, vomKnopf){
+  if (!vomKnopf && e && e.clientY !== undefined){
+    /* Gang-Tipps nahe am Bildschirmrand zaehlen nicht (HUD / Gegenmittel-Leiste) */
+    if (e.clientY < 40 || e.clientY > window.innerHeight - 40) return;
+  }
+  holdFwd = true;
+  fwdBtnEl.classList.add("held");
+  playerEl.classList.add("walking");
+}
+function fwdOff(){
+  holdFwd = false;
+  fwdBtnEl.classList.remove("held");
+}
+fwdBtnEl.addEventListener("pointerdown", function(e){ e.preventDefault(); fwdOn(e, true); });
+window.addEventListener("pointerup", fwdOff);
+window.addEventListener("pointercancel", fwdOff);
+$("gangBox").addEventListener("pointerdown", function(e){ fwdOn(e); });
+kopfHochBtnEl.addEventListener("click", useKopfHoch);
+
+/* ================= Eingabe-Modus: Touch vs. Tastatur (lokal, live) ================= */
+var inputMode = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ? "touch" : "keys";
+function applyMode(){
+  document.body.classList.toggle("mode-touch", inputMode === "touch");
+  document.body.classList.toggle("mode-keys", inputMode === "keys");
+  $("startHint").textContent = (inputMode === "touch")
+    ? "Steuerung: TIPPEN – Weitergehen-Knopf halten · Gegenmittel antippen"
+    : "Steuerung: W / ↑ / Leertaste halten zum Gehen · 1–3 = Antwort · Alt+1–5 = Gegenmittel · P = Pause";
+  gangHintEl.textContent = (inputMode === "touch")
+    ? "TIPPEN: Knopf gedrückt halten oder in den Gang tippen und halten."
+    : "W, Pfeil hoch oder Leertaste gedrückt halten – oder den Knopf mit der Maus halten.";
+  $("remedyHintText").textContent = (inputMode === "touch")
+    ? "Gegenmittel antippen, sobald der Jetlag steigt"
+    : "Alt+1–5 oder Buttons – Gegenmittel, sobald der Jetlag steigt";
+}
+function setMode(m){ if (m !== inputMode){ inputMode = m; } applyMode(); }
+window.addEventListener("pointerdown", function(e){ setMode(e.pointerType === "mouse" ? "keys" : "touch"); }, true);
+window.addEventListener("touchstart", function(){ setMode("touch"); }, { capture:true, passive:true });
+var fwdKeys = { "w":true, "W":true, "ArrowUp":true, " ":true };
+window.addEventListener("keydown", function(e){
+  setMode("keys");
+  if (fwdKeys[e.key] && phase === 1 && running && !paused){
+    holdFwd = true; fwdBtnEl.classList.add("held");
+    if (e.key === " " || e.key === "ArrowUp") e.preventDefault();
+  }
+  if (!running || finished) return;
+  if (e.key === "p" || e.key === "P" || e.key === "Escape"){ togglePause(); return; }
+  if (paused) return;
+  if (phase === 2 && !decided && (e.key === "1" || e.key === "2" || e.key === "3")){
+    var idx = parseInt(e.key, 10) - 1;
+    var btns = choicesEl.querySelectorAll(".choice");
+    if (btns[idx]) btns[idx].click();
+    return;
+  }
+  if (e.altKey){
+    var map = { "1":"btnKopf", "2":"btnChai", "3":"btnAtem", "4":"btnKatzen", "5":"btnTagebuch" };
+    if (map[e.key]){ e.preventDefault(); $(map[e.key]).click(); }
+  }
+}, true);
+window.addEventListener("keyup", function(e){
+  if (fwdKeys[e.key]){ holdFwd = false; fwdBtnEl.classList.remove("held"); }
+}, true);
+
+/* ================= Bindungen & Start ================= */
+$("startBtn").addEventListener("click", startGame);
+$("againBtn").addEventListener("click", startGame);
+$("retryBtn").addEventListener("click", startGame);
+$("pauseBtn").addEventListener("click", function(){ togglePause(); });
+$("resumeBtn").addEventListener("click", function(){ togglePause(false); });
+$("quitBtn").addEventListener("click", showStart);
+$("soundBtn").addEventListener("click", toggleSound);
+$("btnKopf").addEventListener("click", useKopf);
+$("btnChai").addEventListener("click", useChai);
+$("btnAtem").addEventListener("click", useAtem);
+$("btnKatzen").addEventListener("click", useKatzen);
+$("btnTagebuch").addEventListener("click", useTagebuch);
+
+buildRoute();
+buildRows();
+resetGame();
+applyMode();
+updateSoundBtn();
+</script>
+</body>
+</html>

@@ -135,6 +135,13 @@
     color:var(--paper-dim);
     letter-spacing:.02em;
   }
+  .hubline a{
+    color:inherit;
+    text-decoration:underline;
+    text-decoration-thickness:1px;
+    text-underline-offset:3px;
+  }
+  #tagebuch{scroll-margin-top:24px}
   main{flex:1;}
   .grid{
     display:grid;gap:18px;
@@ -222,7 +229,7 @@
   <h1 class="title">KANAK<span class="esk">ESK</span></h1>
   <div class="subtitle">Arcade</div>
   <p class="tagline">Hayat heißt Leben.</p>
-  <p class="hubline">Die Spiele zum Podcast und zum Tagebuch.</p>
+  <p class="hubline">Die Spiele zum Podcast und zum <a class="hub-anchor" href="#tagebuch">Tagebuch</a>.</p>
 </header>
 
 <main>
@@ -387,7 +394,7 @@
 <p>Die Endung „-esk“ bedeutet „in der Art von“ oder „typisch für“. „Kanakesk“ ist dabei eine bewusste Analogie zu „kafkaesk“ – nach Franz Kafka, dessen Texte absurde, undurchschaubare Situationen (oft mit Behörden) beschreiben.</p>
 <p>Gemeint ist damit nicht ein „typisches Verhalten“, sondern typische Alltagserfahrungen migrantischer Menschen und People of Color in Deutschland – insbesondere im Umgang mit Staat, Verwaltung und Mehrheitsgesellschaft. Ein dynamisches Erleben zwischen Ohnmacht, Humor und Widerstand.</p>
 </details>
-<details class="ak-card">
+<details class="ak-card" id="tagebuch">
 <summary><span class="ak-txt" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span style="display:inline-block;padding:5px 14px;border-radius:999px;background:#6a4fc3;color:#ffffff;font-size:13px;font-weight:700;font-family:var(--body)">Bald verfügbar</span><span><span style="white-space:nowrap">KANAK<em>ESK</em></span> Tagebuch</span></span><span class="ak-ic" aria-hidden="true"><span class="ak-plus">+</span><span class="ak-x">×</span></span></summary>
 <p>Das KANAKESK Tagebuch bietet einen geschützten Raum, um herausfordernde Alltagserfahrungen gezielt zu verarbeiten und zu sortieren – insbesondere solche, die im Umgang mit Verwaltung, Behörden und Bürokratie oder durch Diskriminierung entstehen. Die bewusste Verbindung von Skizzieren und Schreiben hilft dabei, Erlebtes greifbar zu machen, auch dann, wenn noch keine klaren Worte vorhanden sind, und Belastendes aus dem Kopf auf Papier zu bringen. Gleichzeitig versteht sich das Tagebuch als stilles Zeichen von Verbundenheit: Wer darin schreibt, steht nicht allein da, sondern ist Teil einer wachsenden Community, die ähnliche Realitäten teilt, dokumentiert und sich gegenseitig den Rücken stärkt.</p>
 </details>
@@ -418,5 +425,19 @@
   <p><a href="https://walidmalik.de/kanakesk">Zum Podcast: walidmalik.de/kanakesk</a></p>
 </footer>
 
+<script>
+document.querySelector(".hub-anchor").addEventListener("click", function (e) {
+  var d = document.getElementById("tagebuch");
+  if (d) {
+    e.preventDefault();
+    if (!d.open) { d.open = true; }
+    d.scrollIntoView();
+    history.replaceState(null, "", "#tagebuch");
+    var nachpruefen = function () { if (d.getBoundingClientRect().top > 40) { d.scrollIntoView(); } };
+    setTimeout(nachpruefen, 600);
+    setTimeout(nachpruefen, 1800);
+  }
+});
+</script>
 </body>
 </html>

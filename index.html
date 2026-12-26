@@ -433,7 +433,12 @@ document.querySelector(".hub-anchor").addEventListener("click", function (e) {
     if (!d.open) { d.open = true; }
     d.scrollIntoView();
     history.replaceState(null, "", "#tagebuch");
-    var nachpruefen = function () { if (d.getBoundingClientRect().top > 40) { d.scrollIntoView(); } };
+    var abgebrochen = false;
+    var abbrechen = function () { abgebrochen = true; };
+    window.addEventListener("wheel", abbrechen, { passive: true });
+    window.addEventListener("touchmove", abbrechen, { passive: true });
+    window.addEventListener("keydown", abbrechen);
+    var nachpruefen = function () { if (!abgebrochen) { if (d.getBoundingClientRect().top > 40) { d.scrollIntoView(); } } };
     setTimeout(nachpruefen, 600);
     setTimeout(nachpruefen, 1800);
   }

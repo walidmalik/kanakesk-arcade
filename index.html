@@ -141,7 +141,7 @@
     text-decoration-thickness:1px;
     text-underline-offset:3px;
   }
-  #tagebuch{scroll-margin-top:24px}
+  #tagebuch, #podcast{scroll-margin-top:24px}
   main{flex:1;}
   .grid{
     display:grid;gap:18px;
@@ -200,6 +200,14 @@
     color:var(--paper-dim);
   }
   .card:hover .play, .card:focus-visible .play{color:var(--paper);}
+  .card-mig{position:relative}
+  .card-mig:focus-within{background:#23242c;border-color:var(--paper-dim)}
+  .playrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+  .playrow a{color:inherit;text-decoration:none}
+  .mainlink::after{content:"";position:absolute;inset:0;border-radius:10px}
+  .betroffen{position:relative;z-index:2;font-size:.8rem;font-weight:600;letter-spacing:.4px;text-transform:none;color:var(--paper-faint)}
+  .betroffen:hover, .betroffen:focus-visible{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+  .betroffen:focus-visible{outline:2px dashed rgba(233,229,218,.75);outline-offset:2px}
   footer{
     text-align:center;
     padding:44px 10px 60px;
@@ -229,7 +237,7 @@
   <h1 class="title">KANAK<span class="esk">ESK</span></h1>
   <div class="subtitle">Arcade</div>
   <p class="tagline">Hayat heißt Leben.</p>
-  <p class="hubline">Die Spiele zum Podcast und zum <a class="hub-anchor" href="#tagebuch">Tagebuch</a>.</p>
+  <p class="hubline">Die Spiele zum <a class="hub-anchor" href="#podcast">Podcast</a> und zum <a class="hub-anchor" href="#tagebuch">Tagebuch</a>.</p>
 </header>
 
 <main>
@@ -317,22 +325,22 @@
       <span class="play">Spielen →</span>
     </a>
 
-    <a class="card" href="migraene-teil-1.html" target="_blank" rel="noopener">
+    <article class="card card-mig">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5 12 4l7 6.5"/><path d="M6.8 9.3v9.9h10.4V9.3"/><path d="M10.4 19.2v-4.6h3.2v4.6"/><path d="M2.8 21.4c2.2-.3 3.4-1.2 4.2-2.8" stroke-dasharray="2.2 2.6"/></svg>
       </span>
       <h2>Migräne als Migrant</h2>
       <p>Teil 1: Heimweg. Von Berlin-Mitte in den Kiez – halte deinen Reiz-Pegel unten und komm mit Hayat zuhause an.</p>
-      <span class="play">Spielen →</span>
-    </a>
-    <a class="card" href="migraene-teil-2.html" target="_blank" rel="noopener">
+      <span class="play playrow"><a class="mainlink" href="migraene-teil-1.html" target="_blank" rel="noopener">Spielen →</a><a class="betroffen" href="https://schmerzklinik.de/" target="_blank" rel="noopener noreferrer">Betroffen? →</a></span>
+    </article>
+    <article class="card card-mig">
       <span class="icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-5"/><path d="M12 16c0-3.2-4.2-3.6-4.2-7.2"/><path d="M12 16c0-3.2 4.2-3.6 4.2-7.2"/><path d="M5.2 11.2 7.8 8l2.6 3.2"/><path d="M13.4 11.2 16.2 8l2.6 3.2"/></svg>
       </span>
       <h2>Migräne als Migrant</h2>
       <p>Teil 2: Entscheidungen. Neun Szenen zwischen System, Familie und Kopfgewitter – triff deine Wahl und behalte dein Hayat.</p>
-      <span class="play">Spielen →</span>
-    </a>
+      <span class="play playrow"><a class="mainlink" href="migraene-teil-2.html" target="_blank" rel="noopener">Spielen →</a><a class="betroffen" href="https://schmerzklinik.de/" target="_blank" rel="noopener noreferrer">Betroffen? →</a></span>
+    </article>
 
   </div>
 </main>
@@ -382,6 +390,8 @@
   .ak-card[open] .ak-plus{display:none}
   .ak-card summary:focus-visible{outline:3px solid #e07b39;outline-offset:4px;border-radius:6px}
   .ak-card p{line-height:1.7;margin:16px 0 0}
+  .ak-card p a{color:#e9e5da;font-weight:700;text-decoration:none;border-bottom:1px solid #c22f27}
+  .ak-card p a:hover, .ak-card p a:focus-visible{color:#c22f27}
   @media (max-width:480px){.ak-card{padding:22px 20px}}
 </style>
 
@@ -393,6 +403,11 @@
 <p>„Kanake“ stammt ursprünglich aus dem Polynesischen (kanaka = „Mensch“) und wurde im Deutschen zu einer rassistischen Beleidigung für migrantische Menschen und People of Color. In Teilen von Popkultur und Aktivismus wird der Begriff heute im Sinne von Empowerment angeeignet.</p>
 <p>Die Endung „-esk“ bedeutet „in der Art von“ oder „typisch für“. „Kanakesk“ ist dabei eine bewusste Analogie zu „kafkaesk“ – nach Franz Kafka, dessen Texte absurde, undurchschaubare Situationen (oft mit Behörden) beschreiben.</p>
 <p>Gemeint ist damit nicht ein „typisches Verhalten“, sondern typische Alltagserfahrungen migrantischer Menschen und People of Color in Deutschland – insbesondere im Umgang mit Staat, Verwaltung und Mehrheitsgesellschaft. Ein dynamisches Erleben zwischen Ohnmacht, Humor und Widerstand.</p>
+</details>
+<details class="ak-card" id="podcast">
+<summary><span class="ak-txt" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span style="display:inline-block;padding:5px 14px;border-radius:999px;background:#6a4fc3;color:#ffffff;font-size:13px;font-weight:700;font-family:var(--body)">Bald verfügbar</span><span><span style="white-space:nowrap">KANAK<em>ESK</em></span> – Der Podcast</span></span><span class="ak-ic" aria-hidden="true"><span class="ak-plus">+</span><span class="ak-x">×</span></span></summary>
+<p>Walid spricht mit Gästen über ihre kanakesken Erfahrungen – in Deutschland und der Welt. Zwischen Veranderung und Empowerment.</p>
+<p>Ab 2027 auf Spotify &amp; Co. – mehr auf <a href="https://walidmalik.de/kanakesk" target="_blank" rel="noopener noreferrer">walidmalik.de</a></p>
 </details>
 <details class="ak-card" id="tagebuch">
 <summary><span class="ak-txt" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><span style="display:inline-block;padding:5px 14px;border-radius:999px;background:#6a4fc3;color:#ffffff;font-size:13px;font-weight:700;font-family:var(--body)">Bald verfügbar</span><span><span style="white-space:nowrap">KANAK<em>ESK</em></span> Tagebuch</span></span><span class="ak-ic" aria-hidden="true"><span class="ak-plus">+</span><span class="ak-x">×</span></span></summary>
@@ -426,23 +441,30 @@
 </footer>
 
 <script>
-document.querySelector(".hub-anchor").addEventListener("click", function (e) {
-  var d = document.getElementById("tagebuch");
-  if (d) {
-    e.preventDefault();
-    if (!d.open) { d.open = true; }
-    d.scrollIntoView();
-    history.replaceState(null, "", "#tagebuch");
+var aktivesZiel = null;
+function hubSprung(link) {
+  var ziel = document.querySelector(link.getAttribute("href"));
+  if (ziel) {
+    aktivesZiel = ziel;
+    if (!ziel.open) { ziel.open = true; }
+    ziel.scrollIntoView();
+    history.replaceState(null, "", link.getAttribute("href"));
     var abgebrochen = false;
     var abbrechen = function () { abgebrochen = true; };
     window.addEventListener("wheel", abbrechen, { passive: true });
     window.addEventListener("touchmove", abbrechen, { passive: true });
     window.addEventListener("keydown", abbrechen);
-    var nachpruefen = function () { if (!abgebrochen) { if (d.getBoundingClientRect().top > 40) { d.scrollIntoView(); } } };
+    var nachpruefen = function () { if (!abgebrochen) { if (ziel === aktivesZiel) { if (ziel.getBoundingClientRect().top > 40) { ziel.scrollIntoView(); } } } };
     setTimeout(nachpruefen, 600);
     setTimeout(nachpruefen, 1800);
   }
-});
+}
+var sprungLinks = document.querySelectorAll(".hub-anchor");
+for (var i = 0; i < sprungLinks.length; i++) {
+  (function (link) {
+    link.addEventListener("click", function (e) { e.preventDefault(); hubSprung(link); });
+  })(sprungLinks[i]);
+}
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Die kanakeske Fahrt im ICE · KANAKESK Arcade</title>
-<meta name="description" content="Ein Kanakesk-Spiel von Walid Malik: Von Berlin nach Frankfurt - durch Sachsen-Anhalt. Erst der Gang zum Platz 47, dann sechs kanakeske Szenen zwischen Blicke, Doppelstandards und Power-Kontern.">
+<meta name="description" content="Ein Kanakesk-Spiel von Walid Malik: Von Berlin nach Frankfurt - durch Sachsen-Anhalt. Erst der Gang zum Platz 93, dann sechs kanakeske Szenen zwischen Blicke, Doppelstandards und Power-Kontern.">
 <style>
 @font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('poppins-600.woff2') format('woff2');}
 @font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('poppins-700.woff2') format('woff2');}
@@ -452,10 +452,10 @@ body.mode-touch .rkey{display:none;}
   <section class="phasebox" id="gangArea">
     <div class="phase-kicker">Phase 1 · Der Gang</div>
     <h2 class="phase-title">Ab durch den Wagen</h2>
-    <p class="phase-text">Einsteigen, durchatmen, los: Dein reservierter <b>Platz 47</b> wartet am anderen Ende des Wagens.
+    <p class="phase-text">Einsteigen, durchatmen, los: Dein reservierter <b>Platz 93</b> wartet am anderen Ende des Wagens.
       Geh den Gang entlang – und an den Blicken vorbei, die unterwegs auf dich warten.</p>
     <div id="gangBox">
-      <div id="gangSign">↓ Platz 47</div>
+      <div id="gangSign">↓ Platz 93</div>
       <div id="rows"></div>
       <div id="player"><img id="playerFace" src="protagonist-1.jpg" alt="Walid Malik"><div id="playerBody"></div></div>
       <div id="glotzBadge" class="hidden"><b>👀 Glotz-Alarm</b><span id="glotzText"></span></div>
@@ -471,7 +471,7 @@ body.mode-touch .rkey{display:none;}
   <!-- Phase 2 -->
   <section class="phasebox hidden" id="fahrtArea">
     <div class="phase-kicker">Phase 2 · Die Fahrt</div>
-    <h2 class="phase-title">Platz 47 – angekommen, fast</h2>
+    <h2 class="phase-title">Platz 93 – angekommen, fast</h2>
     <div id="seatScene" aria-hidden="true"></div>
     <div id="portraitRow">
       <img id="portrait" src="protagonist-1.jpg" alt="Walid Malik">
@@ -569,7 +569,7 @@ body.mode-touch .rkey{display:none;}
   <div class="credit">Ein fiktiver Schnellzug, ein reservierter Platz, sechs Szenen · von Walid Malik</div>
   <img class="hero-portrait" src="protagonist-1.jpg" alt="Walid Malik">
   <p class="instruction">
-    Berlin Hauptbahnhof, Gleis irgendwo: Du steigst ein und läufst den Gang entlang zu deinem <span class="hl">Platz 47</span> –
+    Berlin Hauptbahnhof, Gleis irgendwo: Du steigst ein und läufst den Gang entlang zu deinem <span class="hl">Platz 93</span> –
     vorbei an Blicken, die einen Tick zu lange dauern. Danach: sechs Szenen zwischen Taschen, Telefonaten und Kontrollen.
     Halte deinen <span class="hl">Jetlag unter 100 %</span> – bei 100 % kostet dich die Erschöpfung 1 Hayat, und der Pegel sinkt auf 50 %.
     <span class="hl">Komm mit mindestens 1 Hayat in Frankfurt an.</span>
@@ -676,7 +676,7 @@ var SEATSCENE =
   '<rect x="60" y="112" width="86" height="30" rx="7" fill="#22232b"/>' +
   '<rect x="250" y="112" width="86" height="30" rx="7" fill="#22232b"/>' +
   '<rect x="414" y="112" width="86" height="30" rx="7" fill="#c22f27" opacity="0.75"/>' +
-  '<text x="457" y="131" text-anchor="middle" font-family="Courier New" font-size="12" letter-spacing="1" fill="#e9e5da" stroke="none">PLATZ 47</text>' +
+  '<text x="457" y="131" text-anchor="middle" font-family="Courier New" font-size="12" letter-spacing="1" fill="#e9e5da" stroke="none">PLATZ 93</text>' +
   '</g></svg>';
 
 /* ================= Strecke ================= */
@@ -705,7 +705,7 @@ var GLOTZ_DMG = 7;
 var SCENES = [
   { face:"leser", fname:"Die Person gegenüber",
     title:"Die Tasche gegenüber",
-    body:"Kaum sitzt du auf Platz 47, zieht die Person auf der anderen Gangseite ihre Tasche sichtbar eng an sich heran – und fixiert dich misstrauisch über den Rand ihrer Zeitung.",
+    body:"Kaum sitzt du auf Platz 93, zieht die Person auf der anderen Gangseite ihre Tasche sichtbar eng an sich heran – und fixiert dich misstrauisch über den Rand ihrer Zeitung.",
     amb:0,
     choices:[
       { power:true, t:"Mit trockenem Lächeln leicht die eigene Tasche zurechtrücken: „Keine Sorge, mein Rucksack beißt nicht – Ihrer?“", d:-6, p:40,
@@ -904,11 +904,11 @@ function buildRows(){
     rowsEl.appendChild(row);
     rowEls.push(row);
   }
-  /* Ziel-Sitzreihe ganz vorn: Platz 47 */
+  /* Ziel-Sitzreihe ganz vorn: Platz 93 */
   var ziel = document.createElement("div");
   ziel.className = "gangrow";
   ziel.innerHTML = '<div class="seatpair"><div class="seat"></div><div class="seat"></div></div>' +
-    '<div class="seatpair"><div class="seat target"><div class="seatno">PLATZ 47</div></div><div class="seat"></div></div>';
+    '<div class="seatpair"><div class="seat target"><div class="seatno">PLATZ 93</div></div><div class="seat"></div></div>';
   rowsEl.appendChild(ziel);
   rowEls.push(ziel);
 }
@@ -960,8 +960,8 @@ function arriveSeat(){
   gangAreaEl.classList.add("hidden");
   fahrtAreaEl.classList.remove("hidden");
   hudStageEl.textContent = "Szene 1/" + SCENES.length + " · Berlin";
-  setFx("Platz 47 erreicht: +50 Punkte. Die Fahrt beginnt.");
-  toast("Platz 47 erreicht · +50", 1800);
+  setFx("Platz 93 erreicht: +50 Punkte. Die Fahrt beginnt.");
+  toast("Platz 93 erreicht · +50", 1800);
   gong(0.3);
   sceneIdx = 0;
   showScene();
@@ -1176,7 +1176,7 @@ function resetGame(){
   glotzBadgeEl.classList.add("hidden");
   gangAreaEl.classList.remove("hidden");
   fahrtAreaEl.classList.add("hidden");
-  hudStageEl.textContent = "Der Gang · Platz 47";
+  hudStageEl.textContent = "Der Gang · Platz 93";
   updateHearts(); refreshLevel(); updateRoute(); layoutRows();
   catCardEl.classList.add("hidden");
   diaryCardEl.classList.add("hidden");
@@ -1196,7 +1196,7 @@ function startGame(){
   running = true; paused = false; finished = false; lastTs = 0;
   requestAnimationFrame(loop);
   layoutRows();
-  toast("Los geht's: Berlin → Platz 47 → Frankfurt", 1800);
+  toast("Los geht's: Berlin → Platz 93 → Frankfurt", 1800);
 }
 function showStart(){
   running = false; paused = false;

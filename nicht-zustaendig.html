@@ -237,10 +237,12 @@ document.getElementById("overPortrait").src  = HEAD_SRC;
 /* ================= Canvas / Basis ================= */
 var canvas = document.getElementById("game");
 var ctx = canvas.getContext("2d");
-var W = 0, H = 0, VPx = 0, VPy = 0;
+var W = 0, H = 0, VPx = 0, VPy = 0, DPR = 1;
 function resize(){
   W = window.innerWidth; H = window.innerHeight;
-  canvas.width = W; canvas.height = H;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   VPx = W/2; VPy = H*0.44;
 }
 window.addEventListener("resize", resize);

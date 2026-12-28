@@ -47,7 +47,7 @@
   #hud.hud-hidden { visibility:hidden; }
   #hud .brand { font-weight:700; letter-spacing:1.5px; font-size:15px; color:#ffffff; white-space:nowrap; }
   #hud .brand .esk { color:var(--stamp); font-style:italic; }
-  #hud .stat { white-space:nowrap; }
+  #hud .stat { white-space:nowrap; min-width:0; overflow:hidden; }
   #hud .stat span { color:var(--paper); }
   #hud .stat span#hayat { color:var(--amber); letter-spacing:3px; font-size:17px; white-space:nowrap; }
   #pauseBtn {
@@ -141,13 +141,17 @@
   #walid svg { display:block; margin:-8px auto 0; }
   #walid .cap { font-family:var(--mono); font-size:10.5px; color:var(--paper-mute); font-weight:700; letter-spacing:1px; margin-top:1px; }
   @media (max-width:560px) {
-    #walid { width:78px; right:2px; }
-    #walid img { width:56px; height:56px; }
-    #walid svg { width:60px; height:62px; }
-    .field .fq { font-size:15px; }
+    #walid { width:72px; right:2px; }
+    #walid img { width:50px; height:50px; }
+    #walid svg { width:52px; height:54px; }
+    #walid .cap { font-size:8px; letter-spacing:0; }
+    .field .fq { font-size:15px; padding-right:64px; }
+    .field .flabel { padding-right:64px; }
     .field button { font-size:12.5px; }
-    #hud { font-size:13px; padding:10px 12px; }
-    #hud .brand { font-size:13px; }
+    #hud { font-size:13px; padding:10px 12px; gap:6px; }
+    #hud .brand { font-size:13px; letter-spacing:1px; }
+    #hud .stat { letter-spacing:.5px; }
+    #pauseBtn { padding:6px 5px; }
     #hayat { font-size:15px; letter-spacing:2px; }
   }
 

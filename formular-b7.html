@@ -443,8 +443,25 @@ function flash(text, color){
   flashEl.classList.add("show");
 }
 
+var STAMP_POOL = ["FALSCH AUSGEFÜLLT", "UNVOLLSTÄNDIG", "ABGELEHNT", "NICHT ZUSTÄNDIG", "FRIST VERSTRICHEN"];
+var stampBag = [];
+var stampLast = "";
+function nextStampText(){
+  if (!stampBag.length){
+    stampBag = STAMP_POOL.slice();
+    for (var i = stampBag.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = stampBag[i]; stampBag[i] = stampBag[j]; stampBag[j] = t;
+    }
+    if (stampBag[0] === stampLast) stampBag.push(stampBag.shift());
+  }
+  var text = stampBag.shift();
+  stampLast = text;
+  return text;
+}
 var stampTimeout = null;
 function slamStamp(text){
+  if (!text) text = nextStampText();
   bigstampText.textContent = text;
   bigstamp.classList.remove("show");
   void bigstamp.offsetWidth;
@@ -501,7 +518,7 @@ function answer(item, correct, el){
     el.classList.add("done");
     flash("+50 · GEPRÜFT", "#c22f27");
   } else {
-    slamStamp("FALSCH AUSGEFÜLLT");
+    slamStamp();
     removeItem(item);
     loseHayat();
   }
@@ -636,7 +653,7 @@ function loop(ts){
     it.el.style.top = it.y + "px";
     if (it.kind === "field" && !it.resolved && it.y < LINE_Y){
       it.resolved = true;
-      slamStamp("UNVOLLSTÄNDIG");
+      slamStamp();
       removeItem(it);
       loseHayat();
       if (over) return;

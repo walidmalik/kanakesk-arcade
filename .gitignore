@@ -1,0 +1,24 @@
+# Kanakesk Arcade – Schutz vor versehentlichen Uploads
+# Zugangsdaten & Umgebung
+.env
+.env.*
+*.key
+*.pem
+credentials*
+*secret*
+
+# Backups & Archive
+*.zip
+*.bak
+*.sql
+backup/
+backups/
+
+# Lokale Temp- & Editor-Dateien
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+*~
+.vscode/
+.idea/
